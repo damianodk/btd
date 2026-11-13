@@ -1,0 +1,16 @@
+# Zmienne środowiskowe i sekrety
+.env
+.env.local
+
+# Środowisko Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Lokalne wygenerowane pliki HTML (zawierające prywatne dane)
+dashboard.html
+
+# Systemowe
+.DS_Store
+Thumbs.db

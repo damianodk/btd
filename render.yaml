@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: btd-performance-os
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: BTD_USERNAME
+        value: damian
+      - key: BTD_PASSWORD
+        sync: false
+      - key: BTD_SECRET_KEY
+        generateValue: true
