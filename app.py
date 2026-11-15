@@ -1,79 +1,97 @@
 import os
 import json
+import urllib.request
 from functools import wraps
 from flask import Flask, render_template_string, request, redirect, url_for, session, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv(".env.local")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("BTD_SECRET_KEY", os.urandom(32))
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-# Dane logowania z zmiennych środowiskowych (hasło hashowane w pamięci algorytmem PBKDF2-SHA256)
 ADMIN_USER = os.environ.get("BTD_USERNAME", "damian")
 RAW_PASS = os.environ.get("BTD_PASSWORD", "btd2026")
 ADMIN_HASH = generate_password_hash(RAW_PASS, method="pbkdf2:sha256")
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
+ENV_GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+def sb_request(path, method="GET", payload=None, extra_headers=None):
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        return None
+    url = f"{SUPABASE_URL}/rest/v1/{path}"
+    headers = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "Content-Type": "application/json"
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=6) as res:
+            body = res.read().decode("utf-8")
+            return json.loads(body) if body else {"ok": True}
+    except Exception as e:
+        print(f"[Supabase Sync Error] {e}")
+        return None
+
+def sb_get_state(username):
+    rows = sb_request(f"btd_user_state?username=eq.{username}&select=state")
+    if isinstance(rows, list) and len(rows) > 0:
+        return rows[0].get("state", {})
+    return {}
+
+def sb_save_state(username, state_dict):
+    res = sb_request(
+        "btd_user_state",
+        method="POST",
+        payload={"username": username, "state": state_dict},
+        extra_headers={"Prefer": "resolution=merge-duplicates"}
+    )
+    return res is not None
 
 def login_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         if not session.get("logged_in"):
             if request.path.startswith("/api/"):
-                return jsonify({"error": "Unauthorized - zaloguj się, aby pobrać dane."}), 401
+                return jsonify({"error": "Unauthorized"}), 401
             return redirect(url_for("login"))
         return f(*args, **kwargs)
     return decorated
 
 LOGIN_HTML = """<!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTD Performance OS — Logowanie</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
-    background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%);
-    font-family: 'Inter', sans-serif; color: #F7F6F2;
-  }
-  .login-card {
-    background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297;
-    padding: 38px 34px; width: 100%; max-width: 390px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.55);
-  }
+  body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%); font-family: 'Inter', sans-serif; color: #F7F6F2; }
+  .login-card { background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297; padding: 38px 34px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); }
   .logo { text-align: center; font-family: Georgia, serif; font-size: 54px; color: #D4B297; margin: 0 0 6px; letter-spacing: -2px; }
   .sub { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #9EA0A4; margin-bottom: 28px; font-weight: 700; }
   label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #D4B297; margin-bottom: 6px; }
-  input {
-    width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C;
-    border: 1px solid #294138; color: #FFFFFF; font: inherit; outline: none;
-  }
+  input { width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C; border: 1px solid #294138; color: #FFFFFF; font: inherit; outline: none; }
   input:focus { border-color: #D4B297; }
-  button {
-    width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C;
-    border: none; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
-  }
-  button:hover { opacity: 0.92; }
+  button { width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C; border: none; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
   .err { background: rgba(244,63,94,0.15); border-left: 3px solid #F43F5E; padding: 10px 12px; font-size: 12.5px; margin-bottom: 16px; color: #FDA4AF; }
-</style>
-</head>
-<body>
+</style></head><body>
   <form class="login-card" method="POST" action="/login">
-    <div class="logo">btd</div>
-    <div class="sub">Personal Performance OS</div>
+    <div class="logo">btd</div><div class="sub">Personal Performance OS</div>
     {% if error %}<div class="err">{{ error }}</div>{% endif %}
-    <label>Użytkownik</label>
-    <input type="text" name="username" required autofocus>
-    <label>Hasło dostępu</label>
-    <input type="password" name="password" required>
+    <label>Użytkownik</label><input type="text" name="username" required autofocus>
+    <label>Hasło dostępu</label><input type="password" name="password" required>
     <button type="submit">Zaloguj do systemu</button>
   </form>
-</body>
-</html>"""
+</body></html>"""
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -93,24 +111,83 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+@app.route("/api/health")
+def api_health():
+    return jsonify({"status": "ok", "supabase_connected": bool(SUPABASE_URL and SUPABASE_KEY)})
+
+@app.route("/api/state", methods=["GET", "POST"])
+@login_required
+def api_state():
+    user = session.get("user", ADMIN_USER)
+    if request.method == "POST":
+        data = request.get_json(silent=True) or {}
+        ok = sb_save_state(user, data)
+        return jsonify({"saved": ok})
+    return jsonify(sb_get_state(user))
+
 @app.route("/api/data")
 @login_required
 def api_data():
-    """Zabezpieczony endpoint API — zwraca dane Garmin tylko po weryfikacji sesji na serwerze."""
     import btd
     return jsonify(btd.D)
 
 @app.route("/")
 @login_required
 def dashboard():
-    """Renderuje dashboard BTD tylko dla zalogowanego użytkownika."""
     import btd
-    # Wstrzykujemy pasek wylogowania i pobieramy dane z autoryzowanego sesją skryptu
+    user = session.get("user", ADMIN_USER)
+    cloud_state = json.dumps(sb_get_state(user), ensure_ascii=False)
+    db_connected = "true" if (SUPABASE_URL and SUPABASE_KEY) else "false"
+    env_gemini = json.dumps(ENV_GEMINI_KEY)
+
     html = btd.TEMPLATE.replace("__DATA__", json.dumps(btd.D, ensure_ascii=False).replace("</", "<\\/")).replace("__LOGO_B64__", btd.LOGO_B64)
+
+    sync_script = f"""<script>
+    window.BTD_CLOUD_CONNECTED = {db_connected};
+    (function() {{
+        const ENV_GEM = {env_gemini};
+        if (ENV_GEM && !localStorage.getItem('gemini_api_key')) {{
+            localStorage.setItem('gemini_api_key', ENV_GEM);
+        }}
+        const CLOUD = {cloud_state};
+        if (CLOUD && typeof CLOUD === 'object') {{
+            Object.keys(CLOUD).forEach(k => {{
+                if (CLOUD[k] !== undefined && CLOUD[k] !== null && CLOUD[k] !== '') {{
+                    localStorage.setItem(k, CLOUD[k]);
+                }}
+            }});
+        }}
+        const origSet = localStorage.setItem.bind(localStorage);
+        localStorage.setItem = function(k, v) {{
+            origSet(k, v);
+            const payload = {{}};
+            for (let i = 0; i < localStorage.length; i++) {{
+                const key = localStorage.key(i);
+                if (key) payload[key] = localStorage.getItem(key);
+            }}
+            fetch('/api/state', {{ method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(payload) }}).catch(()=>{{}});
+        }};
+    }})();
+    </script>"""
+    html = html.replace("<script>", sync_script + "\n<script>", 1)
+
     logout_btn = '<a href="/logout" style="display:block; text-align:center; padding:8px; margin-top:6px; font-size:11.5px; color:var(--text-dim); text-decoration:none; border:1px solid var(--ln);">Wyloguj się</a>'
-    html = html.replace('id="theme-btn"', 'id="theme-btn"')
     html = html.replace('</aside>', f'<div style="padding:0 12px 12px;">{logout_btn}</div></aside>', 1)
+
+    v3_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "v3_suite.html")
+    if os.path.exists(v3_path):
+        with open(v3_path, "r", encoding="utf-8") as vf:
+            v3_html = vf.read()
+        html = html.replace("</body>", v3_html + "\n</body>", 1)
+
     return html
+
+@app.after_request
+def add_no_cache_headers(response):
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
