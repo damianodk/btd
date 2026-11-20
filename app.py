@@ -1,5 +1,7 @@
 import os
+import sys
 import json
+import subprocess
 import urllib.request
 from functools import wraps
 from flask import Flask, render_template_string, request, redirect, url_for, session, jsonify
@@ -8,6 +10,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 load_dotenv(".env.local")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("BTD_SECRET_KEY", os.urandom(32))
@@ -22,6 +26,7 @@ SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
 ENV_GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
+
 def sb_request(path, method="GET", payload=None, extra_headers=None):
     if not SUPABASE_URL or not SUPABASE_KEY:
         return None
@@ -29,7 +34,7 @@ def sb_request(path, method="GET", payload=None, extra_headers=None):
     headers = {
         "apikey": SUPABASE_KEY,
         "Authorization": f"Bearer {SUPABASE_KEY}",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
     }
     if extra_headers:
         headers.update(extra_headers)
@@ -43,20 +48,23 @@ def sb_request(path, method="GET", payload=None, extra_headers=None):
         print(f"[Supabase Sync Error] {e}")
         return None
 
+
 def sb_get_state(username):
     rows = sb_request(f"btd_user_state?username=eq.{username}&select=state")
     if isinstance(rows, list) and len(rows) > 0:
         return rows[0].get("state", {})
     return {}
 
+
 def sb_save_state(username, state_dict):
     res = sb_request(
         "btd_user_state",
         method="POST",
         payload={"username": username, "state": state_dict},
-        extra_headers={"Prefer": "resolution=merge-duplicates"}
+        extra_headers={"Prefer": "resolution=merge-duplicates"},
     )
     return res is not None
+
 
 def login_required(f):
     @wraps(f)
@@ -68,20 +76,21 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated
 
+
 LOGIN_HTML = """<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTD Performance OS — Logowanie</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%); font-family: 'Inter', sans-serif; color: #F7F6F2; }
-  .login-card { background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297; padding: 38px 34px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); }
-  .logo { text-align: center; font-family: Georgia, serif; font-size: 54px; color: #D4B297; margin: 0 0 6px; letter-spacing: -2px; }
+  body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%); font-family: 'IBM Plex Sans', sans-serif; color: #F7F6F2; }
+  .login-card { background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297; padding: 38px 34px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); border-radius: 12px; }
+  .logo { text-align: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 54px; color: #D4B297; margin: 0 0 6px; letter-spacing: -1px; }
   .sub { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #9EA0A4; margin-bottom: 28px; font-weight: 700; }
   label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #D4B297; margin-bottom: 6px; }
-  input { width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C; border: 1px solid #294138; color: #FFFFFF; font: inherit; outline: none; }
+  input { width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C; border: 1px solid #294138; border-radius: 8px; color: #FFFFFF; font: inherit; outline: none; }
   input:focus { border-color: #D4B297; }
-  button { width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C; border: none; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+  button { width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C; border: none; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
   .err { background: rgba(244,63,94,0.15); border-left: 3px solid #F43F5E; padding: 10px 12px; font-size: 12.5px; margin-bottom: 16px; color: #FDA4AF; }
 </style></head><body>
   <form class="login-card" method="POST" action="/login">
@@ -92,6 +101,7 @@ LOGIN_HTML = """<!doctype html>
     <button type="submit">Zaloguj do systemu</button>
   </form>
 </body></html>"""
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -106,14 +116,32 @@ def login():
         error = "Nieprawidłowy login lub hasło."
     return render_template_string(LOGIN_HTML, error=error)
 
+
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("login"))
 
+
 @app.route("/api/health")
 def api_health():
     return jsonify({"status": "ok", "supabase_connected": bool(SUPABASE_URL and SUPABASE_KEY)})
+
+
+@app.route("/api/sync-garmin", methods=["POST"])
+@login_required
+def api_sync_garmin():
+    pull_script = os.path.join(HERE, "pull.py")
+    if not os.path.exists(pull_script):
+        return jsonify({"ok": False, "error": "Brak pliku pull.py w katalogu projektu."}), 404
+    try:
+        res = subprocess.run([sys.executable, pull_script], cwd=HERE, capture_output=True, text=True, timeout=90)
+        if res.returncode != 0:
+            return jsonify({"ok": False, "error": (res.stderr or res.stdout)[-400:]}), 500
+        return jsonify({"ok": True, "log": (res.stdout or "Zsynchronizowano pomyślnie.")[-300:]})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
 
 @app.route("/api/state", methods=["GET", "POST"])
 @login_required
@@ -125,22 +153,37 @@ def api_state():
         return jsonify({"saved": ok})
     return jsonify(sb_get_state(user))
 
+
 @app.route("/api/data")
 @login_required
 def api_data():
-    import btd
+    import importlib, btd
+    importlib.reload(btd)
     return jsonify(btd.D)
+
 
 @app.route("/")
 @login_required
 def dashboard():
-    import btd
+    import importlib, btd
+    importlib.reload(btd)
     user = session.get("user", ADMIN_USER)
     cloud_state = json.dumps(sb_get_state(user), ensure_ascii=False)
     db_connected = "true" if (SUPABASE_URL and SUPABASE_KEY) else "false"
     env_gemini = json.dumps(ENV_GEMINI_KEY)
 
-    html = btd.TEMPLATE.replace("__DATA__", json.dumps(btd.D, ensure_ascii=False).replace("</", "<\\/")).replace("__LOGO_B64__", btd.LOGO_B64)
+    html = (
+        btd.TEMPLATE
+        .replace("__DATA__", json.dumps(btd.D, ensure_ascii=False).replace("</", "<\\/"))
+        .replace("__LOGO_B64__", btd.LOGO_B64)
+    )
+
+    fonts_head = (
+        '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:'
+        'ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:'
+        'ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">'
+    )
+    html = html.replace("</head>", fonts_head + "\n</head>", 1)
 
     sync_script = f"""<script>
     window.BTD_CLOUD_CONNECTED = {db_connected};
@@ -165,22 +208,34 @@ def dashboard():
                 const key = localStorage.key(i);
                 if (key) payload[key] = localStorage.getItem(key);
             }}
-            fetch('/api/state', {{ method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(payload) }}).catch(()=>{{}});
+            fetch('/api/state', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify(payload)
+            }}).catch(() => {{}});
         }};
     }})();
     </script>"""
     html = html.replace("<script>", sync_script + "\n<script>", 1)
 
-    logout_btn = '<a href="/logout" style="display:block; text-align:center; padding:8px; margin-top:6px; font-size:11.5px; color:var(--text-dim); text-decoration:none; border:1px solid var(--ln);">Wyloguj się</a>'
-    html = html.replace('</aside>', f'<div style="padding:0 12px 12px;">{logout_btn}</div></aside>', 1)
+    sidebar_actions = """
+    <div style="padding:0 12px 12px; display:flex; flex-direction:column; gap:6px;">
+      <button type="button" id="btd-sync-garmin-btn" style="width:100%; padding:9px; border-radius:10px; background:#00423A; color:#FFFFFF; border:none; font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; font-weight:700; cursor:pointer; letter-spacing:0.3px;">↻ Pobierz z Garmina</button>
+      <a href="/logout" style="display:block; text-align:center; padding:8px; border-radius:10px; font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; color:var(--text-dim); text-decoration:none; border:1px solid var(--ln);">Wyloguj się</a>
+    </div>"""
+    html = html.replace("</aside>", sidebar_actions + "\n</aside>", 1)
 
-    v3_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "v3_suite.html")
+    v3_path = os.path.join(HERE, "v3_suite.html")
     if os.path.exists(v3_path):
         with open(v3_path, "r", encoding="utf-8") as vf:
             v3_html = vf.read()
-        html = html.replace("</body>", v3_html + "\n</body>", 1)
+        if "</body>" in html:
+            html = html.replace("</body>", v3_html + "\n</body>", 1)
+        else:
+            html += v3_html
 
     return html
+
 
 @app.after_request
 def add_no_cache_headers(response):
@@ -188,6 +243,7 @@ def add_no_cache_headers(response):
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
     return response
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))

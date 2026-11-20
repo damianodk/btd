@@ -1,60 +1,310 @@
-<!-- ================= BTD FULL SUITE V3.3 ================= -->
+<!-- ================= BTD FULL SUITE V4.0 (FIXED) ================= -->
 <style>
+  /* 1. JEDNOLITA CZCIONKA IBM PLEX SANS W CAŁYM RAPORCIE (Z WYJĄTKIEM LOGO BTD) */
+  html, body, input, select, textarea, button, table, td, th, label, small, span, div, p, a,
+  h1, h2, h3, h4, .btd-v3-kpi-val, .btd-v3-kicker, .big, .val, .kpi-val, .kicker, .card-title, .sec-title, .sub, .note, .dim, .hint {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  .logo {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+  }
+
+  aside button, aside a, aside [data-tab], aside [data-sec], aside [data-btd-v3-tab] {
+    border-radius: 10px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+
   .btd-v3-view {
     --btd-surface: #FFFFFF; --btd-canvas: #F7F6F2; --btd-ink: #112222;
     --btd-muted: #5C6662; --btd-border: #E2E0D8; --btd-forest: #00423A; --btd-sand: #D4B297;
-    color: var(--btd-ink);
-    padding-top: 4px;
+    color: var(--btd-ink); padding-top: 4px;
   }
-  body.dark .btd-v3-view, [data-theme="dark"] .btd-v3-view {
+  .btd-v3-view.btd-is-dark {
     --btd-surface: #142425; --btd-canvas: #0E1B1C; --btd-ink: #F7F6F2;
-    --btd-muted: #9EA0A4; --btd-border: #294138;
+    --btd-muted: #B2B8B5; --btd-border: #294138;
   }
   .btd-v3-card {
     background: var(--btd-surface); border: 1px solid var(--btd-border);
     border-radius: 12px; padding: 20px 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 16px;
   }
   .btd-v3-kicker {
-    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
     color: #00423A; margin-bottom: 12px;
   }
-  body.dark .btd-v3-kicker, [data-theme="dark"] .btd-v3-kicker { color: #D4B297; }
+  .btd-is-dark .btd-v3-kicker { color: #D4B297; }
+
   .btd-streak-banner {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-    background: #FFFFFF; border: 1px solid #E2E0D8; border-left: 4px solid #00423A;
-    border-radius: 12px; padding: 14px 20px; margin-bottom: 16px; color: #112222;
+    background: var(--btd-surface, #FFFFFF); border: 1px solid var(--btd-border, #E2E0D8); border-left: 4px solid #00423A;
+    border-radius: 12px; padding: 14px 20px; margin-bottom: 16px; color: var(--btd-ink, #112222);
   }
-  body.dark .btd-streak-banner, [data-theme="dark"] .btd-streak-banner {
+  .btd-streak-banner.btd-is-dark {
     background: #142425; border-color: #294138; border-left-color: #D4B297; color: #F7F6F2;
   }
+
   .btd-v3-grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
   .btd-v3-grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .btd-v3-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
   @media (max-width: 1024px) { .btd-v3-grid-2, .btd-v3-grid-equal { grid-template-columns: 1fr; } }
+
   .btd-v3-kpi { background: var(--btd-surface); border: 1px solid var(--btd-border); border-radius: 10px; padding: 15px 18px; }
-  .btd-v3-kpi-val { font-size: 24px; font-weight: 800; color: #00423A; margin-top: 4px; }
-  body.dark .btd-v3-kpi-val, [data-theme="dark"] .btd-v3-kpi-val { color: #D4B297; }
+  .btd-v3-kpi-val { font-size: 25px; font-weight: 700; color: #00423A; margin-top: 4px; }
+  .btd-is-dark .btd-v3-kpi-val { color: #D4B297; }
   .btd-v3-item { background: var(--btd-surface); border: 1px solid var(--btd-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
   .btd-v3-item:hover { border-color: #00423A; }
-  .btd-v3-label { display: block; font-size: 11px; font-weight: 700; color: var(--btd-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .btd-v3-label { display: block; font-size: 11px; font-weight: 600; color: var(--btd-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
   .btd-v3-input {
     width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--btd-border);
-    background: var(--btd-canvas); color: var(--btd-ink) !important; font: inherit; font-size: 13px; outline: none;
+    background: var(--btd-canvas); color: var(--btd-ink) !important; font-size: 13px; outline: none;
   }
   .btd-v3-input:focus { border-color: #00423A; background: var(--btd-surface); }
-  .btd-v3-btn-forest { background: #00423A; color: #FFFFFF !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
-  .btd-v3-btn-sand { background: #D4B297; color: #0E1B1C !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+  .btd-v3-btn-forest { background: #00423A; color: #FFFFFF !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; cursor: pointer; }
+  .btd-v3-btn-sand { background: #D4B297; color: #0E1B1C !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
   .btd-v3-btn-ghost { background: var(--btd-surface); color: var(--btd-ink) !important; border: 1px solid var(--btd-border); border-radius: 8px; padding: 8px 13px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .btd-v3-btn-danger { background: transparent; color: #E11D48 !important; border: 1px solid rgba(225,29,72,0.35); border-radius: 8px; padding: 7px 11px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .btd-v3-pill { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; margin-right: 5px; }
-  .btd-v3-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .btd-v3-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--btd-border); color: var(--btd-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .btd-v3-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .btd-v3-table th { text-align: left; padding: 11px 12px; background: rgba(0,66,58,0.06); border-bottom: 2px solid var(--btd-border); color: var(--btd-forest); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .btd-is-dark .btd-v3-table th { background: rgba(212,178,151,0.1); color: #D4B297; }
   .btd-v3-table td { padding: 11px 12px; border-bottom: 1px solid var(--btd-border); vertical-align: middle; }
-  .btd-ai-box { background: var(--btd-canvas); border-left: 4px solid #00423A; border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; margin-top: 12px; }
+  .btd-ai-box { background: var(--btd-canvas); border-left: 4px solid #00423A; border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.65; margin-top: 12px; }
+  .btd-is-dark .btd-ai-box { border-left-color: #D4B297; }
+
+  /* 5. CZYTELNY KALENDARZ (BEZ UCINANIA SŁÓW) */
+  .cal-cell { min-height: 120px !important; }
+  .cal-tag {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.28 !important;
+    padding: 4px 6px !important;
+    font-size: 10.5px !important;
+    word-break: break-word !important;
+  }
+  /* 6. NOWOCZESNE KARTY RUN CLUBÓW I WYZWAŃ */
+  .btd-club-card {
+    background: var(--btd-surface); border: 1px solid var(--btd-border);
+    border-left: 4px solid #00423A; border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 12px; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btd-is-dark .btd-club-card { border-left-color: #D4B297; }
+  .btd-club-card:hover { transform: translateY(-1px); border-color: #00423A; }
+  .btd-prog-track { height: 8px; background: var(--btd-border); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .btd-prog-fill { height: 100%; background: linear-gradient(90deg, #00423A, #5C8D89); border-radius: 99px; transition: width 0.35s ease; }
+  .btd-is-dark .btd-prog-fill { background: linear-gradient(90deg, #D4B297, #74A892); }
+
+  /* 7. POZIOME PODZAKŁADKI (SUB-TABS) W JEDNEJ LINII Z KONTEKSTEM DNIA */
+  .top-bar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+  }
+  .top-bar .global-date {
+    margin-left: auto !important;
+  }
+  #btd-subnav-bar {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 !important;
+    padding: 4px 6px;
+    background: var(--card, #FFFFFF);
+    border: 1px solid var(--ln, #E2E0D8);
+    border-radius: 10px;
+    width: fit-content;
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.06));
+  }
+  .btd-subtab-btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: var(--text-mut, #5C6662) !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+  }
+  .btd-subtab-btn:hover {
+    background: rgba(0, 66, 58, 0.08) !important;
+    color: var(--text-main, #112222) !important;
+  }
+  body.dark-mode .btd-subtab-btn:hover {
+    background: rgba(212, 178, 151, 0.14) !important;
+    color: #FFFFFF !important;
+  }
+  .btd-subtab-btn.active {
+    background: #00423A !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+  }
+  body.dark-mode .btd-subtab-btn.active {
+    background: #D4B297 !important;
+    color: #0E1B1C !important;
+  }
 </style>
 
 <script>
 (function() {
+  const customTabs = [];
+
+  function isDarkMode() {
+    if (document.body.classList.contains('dark-mode') || document.body.classList.contains('dark')) return true;
+    if (localStorage.getItem('bdt_theme') === 'dark') return true;
+    const bg = window.getComputedStyle(document.body).backgroundColor || '';
+    const m = bg.match(/\d+/g);
+    if (m && m.length >= 3) {
+      const lum = (Number(m[0]) * 299 + Number(m[1]) * 587 + Number(m[2]) * 114) / 1000;
+      return lum < 110;
+    }
+    return false;
+  }
+
+  // 2. WIDOCZNOŚĆ 3 ZAKŁADEK W TRYBIE CIEMNYM (DYNAMICZNE DZIEDZICZENIE Z PRZYCISKU CIAŁO)
+  function syncThemeAcrossV3() {
+    const dark = isDarkMode();
+    document.querySelectorAll('.btd-v3-view, .btd-streak-banner').forEach(el => {
+      el.classList.toggle('btd-is-dark', dark);
+    });
+    document.querySelectorAll('aside [data-btd-v3-tab]').forEach(btn => {
+      if (btn.classList.contains('btd-v3-current')) {
+        btn.style.setProperty('background', dark ? '#D4B297' : '#00423A', 'important');
+        btn.style.setProperty('color', dark ? '#0E1B1C' : '#FFFFFF', 'important');
+      } else {
+        btn.style.setProperty('background', 'transparent', 'important');
+        btn.style.setProperty('color', dark ? '#FFFFFF' : '#333333', 'important');
+      }
+    });
+  }
+
+  // 3. GLOBALNA PALETA ECHARTS (BANISTER PMC, KOMPOZYCJA CIAŁA, RHR SHADOW, PROFIL TRASY, LOAD)
+  function patchECharts() {
+    if (typeof echarts === 'undefined' || echarts._btdPatched41) return;
+    echarts._btdPatched41 = true;
+    const origInit = echarts.init.bind(echarts);
+    echarts.init = function(dom, theme, opts) {
+      const instance = origInit(dom, theme, opts);
+      const origSetOption = instance.setOption.bind(instance);
+      instance.setOption = function(opt, notMerge, lazyUpdate) {
+        if (opt && typeof opt === 'object' && Array.isArray(opt.series)) {
+          const dark = isDarkMode();
+
+          // A. Wykres "Skumulowane Obciążenie (Load)" — wyraźnie odróżniające się kolory dyscyplin
+          const loadColors = {
+            'bieganie': dark ? '#2D8A7B' : '#00423A',
+            'rower': '#D4B297',
+            'piłka nożna': '#A67F5E',
+            'siłownia': dark ? '#64748B' : '#2C3E50',
+            'inne': dark ? '#A799B7' : '#8B7E9A'
+          };
+
+          opt.series.forEach(s => {
+            const sName = String(s.name || '').toLowerCase();
+
+            // 8. Skumulowane Obciążenie (stack: 'T')
+            if (s.stack === 'T' && loadColors[sName]) {
+              s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: loadColors[sName] });
+              return;
+            }
+
+            // 2. Kompozycja Ciała: Tkanka Tłuszczowa (%) w odróżniającym się kolorze od Wagi Ciała
+            if (sName.includes('tkanka tłuszczowa')) {
+              const fatColor = dark ? '#74A892' : '#A67F5E';
+              s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: fatColor });
+              s.lineStyle = Object.assign({}, s.lineStyle || {}, { color: fatColor, width: 3, type: 'dashed' });
+              if (s.label) s.label.color = fatColor;
+              if (Array.isArray(opt.yAxis) && opt.yAxis[2]) {
+                if (opt.yAxis[2].nameTextStyle) opt.yAxis[2].nameTextStyle.color = fatColor;
+                if (opt.yAxis[2].axisLabel) opt.yAxis[2].axisLabel.color = fatColor;
+              }
+            }
+
+            // 3. Tętno Spoczynkowe (RHR) — wyraźny shadow (areaStyle) w trybie ciemnym
+            if (dark && sName.includes('rhr')) {
+              s.areaStyle = {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(212, 178, 151, 0.30)' },
+                  { offset: 1, color: 'rgba(212, 178, 151, 0.02)' }
+                ])
+              };
+            }
+
+            // 4. Profil Odcinków Trasy (Tempo & Tętno) — wygląd spójny z wykresem Banistera
+            if (dom && (dom.id === 'chart-map-profile' || dom.id === 'modal-chart-laps')) {
+              if (s.type === 'bar') {
+                s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: dark ? '#5C8D89' : '#00423A' });
+              }
+              if (s.type === 'line') {
+                s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: '#D4B297' });
+                s.lineStyle = Object.assign({}, s.lineStyle || {}, { color: '#D4B297', width: 2.5 });
+              }
+              if (dark && Array.isArray(opt.yAxis)) {
+                opt.yAxis.forEach(ax => {
+                  if (ax.splitLine && ax.splitLine.show !== false) {
+                    ax.splitLine = { lineStyle: { color: 'rgba(255,255,255,0.08)' } };
+                  }
+                });
+              }
+            }
+
+            // Zamiana ewentualnych pozostałości terakoty na ciemniejszy piaskowy (#A67F5E)
+            if (s.itemStyle && typeof s.itemStyle.color === 'string') {
+              const sc = s.itemStyle.color.toLowerCase();
+              if (sc === '#af523d' || sc === '#c85a3f') s.itemStyle.color = '#A67F5E';
+            }
+            if (s.lineStyle && typeof s.lineStyle.color === 'string') {
+              const lc = s.lineStyle.color.toLowerCase();
+              if (lc === '#af523d' || lc === '#c85a3f') s.lineStyle.color = '#A67F5E';
+            }
+
+            if (dark) {
+              // Banister PMC: ujemne słupki TSB
+              if (sName.includes('tsb') || sName.includes('świeżość') || sName.includes('forma')) {
+                if (Array.isArray(s.data)) {
+                  s.data = s.data.map(pt => {
+                    const val = (pt && typeof pt === 'object') ? pt.value : pt;
+                    const num = parseFloat(val);
+                    if (!isNaN(num) && num < 0) return { value: num, itemStyle: { color: '#5C8D89' } };
+                    return pt;
+                  });
+                }
+                if (s.itemStyle && typeof s.itemStyle.color === 'function') {
+                  s.itemStyle.color = p => (p.value >= 0 ? '#D4B297' : '#5C8D89');
+                }
+              }
+              // Banister PMC: linia Fitness / Baza (CTL)
+              if (sName.includes('ctl') || sName.includes('fitness') || sName.includes('baza')) {
+                s.lineStyle = Object.assign({}, s.lineStyle || {}, { color: '#74A892', width: 2.5 });
+                s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: '#74A892' });
+                if (s.areaStyle) s.areaStyle.color = 'rgba(116, 168, 146, 0.16)';
+              }
+              // Pozostałe ciemnozielone słupki w trybie ciemnym
+              if (s.itemStyle && typeof s.itemStyle.color === 'string') {
+                const c = s.itemStyle.color.toLowerCase();
+                if (c === '#00423a' || c === '#0b3d35' || c === '#064e3b' || c === 'rgb(0, 66, 58)') {
+                  s.itemStyle.color = '#5C8D89';
+                }
+              }
+              if (s.lineStyle && typeof s.lineStyle.color === 'string') {
+                const lc = s.lineStyle.color.toLowerCase();
+                if (lc === '#00423a' || lc === '#0b3d35') {
+                  s.lineStyle.color = '#74A892';
+                }
+              }
+            }
+          });
+        }
+        return origSetOption(opt, notMerge, lazyUpdate);
+      };
+      return instance;
+    };
+  }
+  patchECharts();
+
   function parseFlexibleDate(val) {
     if (!val) return null;
     const s = String(val).trim();
@@ -70,15 +320,7 @@
     for (const c of [D.acts, D.activities, D.all, D.workouts, D.items]) {
       if (Array.isArray(c) && c.length > 0) return c;
     }
-    let best = [];
-    for (const key of Object.keys(D)) {
-      const val = D[key];
-      if (Array.isArray(val) && val.length > best.length && val[0] && typeof val[0] === 'object') {
-        const s = val[0];
-        if (s.day || s.date || s.dt || s.start_date || s.startTimeLocal || s.name || s.title) best = val;
-      }
-    }
-    return best;
+    return [];
   }
 
   function getActDate(a) {
@@ -87,13 +329,26 @@
       const p = parseFlexibleDate(a[k]);
       if (p) return p;
     }
-    for (const val of Object.values(a)) {
-      if (typeof val === 'string' && val.length >= 10 && val.length <= 25) {
-        const p = parseFlexibleDate(val);
-        if (p) return p;
-      }
-    }
     return null;
+  }
+
+  function parseKm(act) {
+    if (!act || typeof act !== 'object') return 0;
+    if (typeof act.km === 'number' && isFinite(act.km) && act.km > 0 && act.km < 300) {
+      return Number(act.km.toFixed(2));
+    }
+    const candidates = [act.dist_km, act.distance_km, act.distance, act.dist, act.totalDistance, act.d];
+    for (const raw of candidates) {
+      if (raw === undefined || raw === null || raw === '') continue;
+      const str = String(raw).replace(',', '.').trim();
+      const m = str.match(/[\d.]+/);
+      if (!m) continue;
+      let n = parseFloat(m[0]);
+      if (isNaN(n) || n <= 0) continue;
+      if (n > 250) n = n / 1000;
+      return Number(n.toFixed(2));
+    }
+    return 0;
   }
 
   function fmtHMS(sec) {
@@ -111,110 +366,6 @@
     if (!Array.isArray(raw)) return [];
     return raw.map(p => Array.isArray(p) ? [parseFloat(p[0]), parseFloat(p[1])] : [parseFloat(p.lat || p.latitude), parseFloat(p.lon || p.lng || p.longitude)])
               .filter(c => c && !isNaN(c[0]) && !isNaN(c[1]));
-  }
-
-  // WYKRYWANIE KLUCZA GEMINI API I SYNCHRONIZACJA Z ZAKŁADKĄ CARTER
-  function findGeminiKeyAndModel() {
-    let apiKey = '';
-    const inputs = Array.from(document.querySelectorAll('input[type="password"], input[placeholder*="klucz" i], input[placeholder*="API" i], input[id*="key" i], input[id*="gemini" i]'));
-    for (const inp of inputs) {
-      const val = (inp.value || '').trim();
-      const m = val.match(/AIza[0-9A-Za-z_-]{25,}/);
-      if (m) { apiKey = m[0]; break; }
-      if (val.length >= 25 && !val.includes(' ') && !val.includes('•')) { apiKey = val; break; }
-    }
-    if (!apiKey) {
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i) || '';
-        const v = localStorage.getItem(k) || '';
-        const m = v.match(/AIza[0-9A-Za-z_-]{25,}/);
-        if (m) { apiKey = m[0]; break; }
-        if (/gemini.*key|api.*key|carter.*key|bdt_key|btd_key/i.test(k) && v.trim().length >= 25) {
-          apiKey = v.replace(/^["']|["']$/g, '').trim();
-          break;
-        }
-      }
-    }
-    if (apiKey) {
-      localStorage.setItem('gemini_api_key', apiKey);
-      inputs.forEach(inp => { if (!inp.value) inp.value = apiKey; });
-    }
-
-    let model = localStorage.getItem('gemini_model') || '';
-    if (!model) {
-      const sel = document.querySelector('select[id*="model" i]');
-      if (sel && sel.value) model = sel.value;
-    }
-    if (!model) model = 'gemini-2.5-flash';
-    return { apiKey, model };
-  }
-
-  async function askCoachCarter(promptText) {
-    const { apiKey, model } = findGeminiKeyAndModel();
-    if (!apiKey) return '__NO_KEY__';
-
-    const recent = getActs().slice(-25).map(a => `${getActDate(a) || ''}: ${a.name || a.title || 'Trening'} (${a.km || a.dist || 0} km, HR ${a.hr || a.avgHr || '-'}, Load ${a.load || a.trimp || '-'})`).join('\n');
-    const surveys = localStorage.getItem('bdt_surveys') || '{}';
-    const fullPrompt = `Jesteś Coach Carter (BTD Performance OS). Odpowiadaj konkretnie, merytorycznie, po polsku na podstawie historii treningów zawodnika z Garmina:\n${recent}\n\nAnkiety potreningowe:\n${surveys.slice(0, 600)}\n\nZADANIE:\n${promptText}`;
-
-    const modelsToTry = Array.from(new Set([model, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']));
-    let lastErr = '';
-    for (const m of modelsToTry) {
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
-        });
-        const j = await res.json();
-        if (!j.error && j.candidates?.[0]?.content?.parts?.[0]?.text) {
-          return j.candidates[0].content.parts[0].text;
-        }
-        if (j.error) lastErr = j.error.message;
-      } catch (e) { lastErr = e.message; }
-    }
-    return 'Błąd odpowiedzi Gemini API: ' + (lastErr || 'Sprawdź klucz API w zakładce Carter.');
-  }
-
-  function renderKeyPromptBox(containerEl, retryCallback) {
-    containerEl.innerHTML = `
-      <div class="btd-ai-box" style="border-left-color:#D97706;">
-        <div style="font-weight:700;margin-bottom:6px;">Wklej jednorazowo swój klucz Google Gemini API (zostanie automatycznie wpisany także w zakładce Carter):</div>
-        <div style="display:flex;gap:8px;max-width:520px;">
-          <input type="password" id="btd-inline-gem-key" class="btd-v3-input" placeholder="AIzaSy...">
-          <button type="button" id="btd-inline-gem-save" class="btd-v3-btn-forest">Zapisz i uruchom</button>
-        </div>
-      </div>`;
-    containerEl.querySelector('#btd-inline-gem-save').onclick = () => {
-      const val = containerEl.querySelector('#btd-inline-gem-key').value.trim();
-      if (!val) return;
-      // Zapisz pod wszystkimi używanymi kluczami w BTD, żeby zakładka Carter również od razu działała
-      ['gemini_api_key', 'bdt_gemini_key', 'gemini_key', 'api_key'].forEach(k => localStorage.setItem(k, val));
-      document.querySelectorAll('input[type="password"], input[placeholder*="klucz" i]').forEach(inp => { inp.value = val; });
-      retryCallback();
-    };
-  }
-
-  // FAZA 1: Uniwersalne etykiety + Licznik Tygodniowego Streaku
-  function startLabelObserver() {
-    const map = [
-      ['Priorytet Rehabilitacyjny ACL', 'Priorytet Profilaktyki & Regeneracji'],
-      ['Komfort kolana ACL', 'Komfort stawów i ścięgien'],
-      ['Stan dwugłowego', 'Świeżość mięśniowa (DOMS)'],
-      ['Rehabilitacja ACL', 'Profilaktyka & Regeneracja'],
-      ['Core/ACL', 'Core / Stabilizacja']
-    ];
-    const clean = () => {
-      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-      let n;
-      while ((n = w.nextNode())) {
-        let v = n.nodeValue, ch = false;
-        map.forEach(([a, b]) => { if (v.includes(a)) { v = v.replaceAll(a, b); ch = true; } });
-        if (ch) n.nodeValue = v;
-      }
-    };
-    clean();
-    let t = null;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(clean, 150); }).observe(document.body, { childList: true, subtree: true });
   }
 
   function getISOWeek(dateStr) {
@@ -253,18 +404,14 @@
     return { streak, doneNow, thisWkCnt, totalWeeks: weeks.size };
   }
 
-  // ZNAJDOWANIE KONTENERA WIDOKÓW (DZIĘKI TEMU CARTER I INNE ZAKŁADKI DZIAŁAJĄ BEZ ZAKŁÓCEŃ)
   function getViewsContainer() {
-    // Szukamy sekcji Cartera lub Dzisiaj po zawartości
-    const allSecs = Array.from(document.querySelectorAll('main > *, .main > *, #main > *, section, .sec, .page, .tab-pane, [id^="sec-"], [id^="tab-"], [id^="page-"]'));
+    const mainEl = document.querySelector('main');
+    if (mainEl) return mainEl;
+    const allSecs = Array.from(document.querySelectorAll('.tab-content, section, .page'));
     for (const el of allSecs) {
-      if (el.tagName !== 'ASIDE' && el.tagName !== 'MAIN' && el.textContent && el.textContent.includes('PANEL STEROWANIA COACH CARTER')) {
-        if (el.parentElement && el.parentElement.children.length >= 5) {
-          return el.parentElement;
-        }
-      }
+      if (el.parentElement && el.parentElement.children.length >= 5) return el.parentElement;
     }
-    return document.querySelector('main') || document.querySelector('.main') || document.querySelector('#main');
+    return document.body;
   }
 
   function injectStreakBadges() {
@@ -275,7 +422,7 @@
     const html = `
       <div class="btd-streak-banner">
         <div style="display:flex;align-items:center;gap:16px;">
-          <div style="background:#00423A;color:#D4B297;font-weight:800;font-size:20px;padding:8px 14px;border-radius:8px;">${st.streak} TYG.</div>
+          <div style="background:#00423A;color:#D4B297;font-weight:700;font-size:19px;padding:8px 14px;border-radius:8px;">${st.streak} TYG.</div>
           <div>
             <div style="font-weight:700;font-size:13.5px;">Seria tygodniowej aktywności z rzędu (cel: min. 1 trening / tydz.)</div>
             <div style="font-size:12px;opacity:0.75;margin-top:2px;">Bieżący tydzień: <b>${st.thisWkCnt}</b> akt. · Łącznie aktywnych tygodni w bazie: <b>${st.totalWeeks}</b></div>
@@ -286,43 +433,98 @@
           ${db}
         </div>
       </div>`;
-    const vp = getViewsContainer();
-    if (!vp) return;
-    Array.from(vp.children).forEach(ch => {
-      const txt = ch.textContent || '';
-      if ((txt.includes('GOTOWOŚĆ DNIA') || txt.includes('WSZYSTKIE AKTYWNOŚCI')) && !ch.querySelector('.btd-streak-banner')) {
-        ch.insertAdjacentHTML('afterbegin', html);
-      }
-    });
+    const todayTab = document.getElementById('tab-today');
+    if (todayTab && !todayTab.querySelector('.btd-streak-banner')) {
+      todayTab.insertAdjacentHTML('afterbegin', html);
+    }
   }
 
-  // SYSTEM ZAKŁADEK (SIDEBAR W FORMACIE "CIAŁO" BEZ DUŻYCH ODSTĘPÓW + EKRAN POWITALNY WELCOME PAGE)
-  const customTabs = [];
+  function findGeminiKeyAndModel() {
+    let apiKey = '';
+    const inputs = Array.from(document.querySelectorAll('input[type="password"], input[placeholder*="klucz" i], input[id*="gemini" i]'));
+    for (const inp of inputs) {
+      const val = (inp.value || '').trim();
+      const m = val.match(/AIza[0-9A-Za-z_-]{25,}/);
+      if (m) { apiKey = m[0]; break; }
+      if (val.length >= 25 && !val.includes(' ') && !val.includes('•')) { apiKey = val; break; }
+    }
+    if (!apiKey) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        const v = localStorage.getItem(k) || '';
+        const m = v.match(/AIza[0-9A-Za-z_-]{25,}/);
+        if (m) { apiKey = m[0]; break; }
+        if (/gemini.*key|api.*key|carter.*key|bdt_key|btd_key/i.test(k) && v.trim().length >= 25) {
+          apiKey = v.replace(/^["']|["']$/g, '').trim();
+          break;
+        }
+      }
+    }
+    if (apiKey) localStorage.setItem('gemini_api_key', apiKey);
+    const model = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+    return { apiKey, model };
+  }
+
+  async function askCoachCarter(promptText) {
+    const { apiKey, model } = findGeminiKeyAndModel();
+    if (!apiKey) return '__NO_KEY__';
+    const recent = getActs().slice(0, 25).map(a => `${getActDate(a) || ''}: ${a.activityName || a.name || 'Trening'} (${parseKm(a)} km, HR ${a.averageHR || a.hr || '-'}, Load ${Math.round(a.activityTrainingLoad || a.load || 0)})`).join('\n');
+    const surveys = localStorage.getItem('bdt_surveys') || '{}';
+    const fullPrompt = `Jesteś wybitnym trenerem endurance i dietetykiem sportowym (Coach Carter, BTD Performance OS). Opieraj się na standardach Jacka Danielsa i Hansons Marathon Method. Odpowiadaj w pełni po polsku na podstawie historii treningów zawodnika z Garmina:\n${recent}\n\nAnkiety potreningowe:\n${surveys.slice(0, 600)}\n\nZADANIE:\n${promptText}`;
+
+    const modelsToTry = Array.from(new Set([model, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']));
+    let lastErr = '';
+    for (const m of modelsToTry) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
+        });
+        const j = await res.json();
+        if (!j.error && j.candidates?.[0]?.content?.parts?.[0]?.text) return j.candidates[0].content.parts[0].text;
+        if (j.error) lastErr = j.error.message;
+      } catch (e) { lastErr = e.message; }
+    }
+    return 'Błąd odpowiedzi Gemini API: ' + (lastErr || 'Sprawdź klucz API w zakładce Carter.');
+  }
+
+  function renderKeyPromptBox(containerEl, retryCallback) {
+    containerEl.innerHTML = `
+      <div class="btd-ai-box" style="border-left-color:#D97706;">
+        <div style="font-weight:700;margin-bottom:6px;">Wklej jednorazowo swój klucz Google Gemini API:</div>
+        <div style="display:flex;gap:8px;max-width:520px;">
+          <input type="password" id="btd-inline-gem-key" class="btd-v3-input" placeholder="AIzaSy...">
+          <button type="button" id="btd-inline-gem-save" class="btd-v3-btn-forest">Zapisz i uruchom</button>
+        </div>
+      </div>`;
+    containerEl.querySelector('#btd-inline-gem-save').onclick = () => {
+      const val = containerEl.querySelector('#btd-inline-gem-key').value.trim();
+      if (!val) return;
+      ['gemini_api_key', 'bdt_gemini_key', 'gemini_key', 'api_key'].forEach(k => localStorage.setItem(k, val));
+      retryCallback();
+    };
+  }
+
   function registerTab(id, label, onOpen) {
     const vp = getViewsContainer();
-    const sidebarBtns = Array.from(document.querySelectorAll('aside button, aside a, aside [data-tab], aside [data-sec]'));
-    const carterSidebarBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase() === 'carter') || sidebarBtns[sidebarBtns.length - 1];
-    // Klonujemy przycisk "Ciało" (zamiast "Carter"), aby nie miał linii oddzielających i dużych odstępów
-    const cialoSidebarBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase().includes('cia')) || sidebarBtns[Math.max(0, sidebarBtns.length - 2)];
-    if (!vp || !carterSidebarBtn || !cialoSidebarBtn) return null;
+    const sidebarNav = document.getElementById('sidebar-nav') || document.querySelector('aside nav');
+    const sidebarBtns = Array.from((sidebarNav || document).querySelectorAll('button.nav-btn, aside button, aside a'));
+    const carterBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase() === 'carter') || sidebarBtns[sidebarBtns.length - 1];
+    const cialoBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase().includes('cia')) || sidebarBtns[Math.max(0, sidebarBtns.length - 2)];
+    if (!vp || !carterBtn || !cialoBtn) return null;
 
-    // Ujednolicenie przycisku Carter, aby miał ten sam zwarty format co Ciało
-    carterSidebarBtn.style.borderTop = 'none';
-    carterSidebarBtn.style.marginTop = '0';
-    carterSidebarBtn.style.paddingTop = cialoSidebarBtn.style.paddingTop || '';
+    carterBtn.style.borderTop = 'none';
+    carterBtn.style.marginTop = '0';
+    carterBtn.style.borderRadius = '10px';
 
-    const btn = cialoSidebarBtn.cloneNode(true);
+    const btn = cialoBtn.cloneNode(true);
     btn.textContent = label;
-    btn.removeAttribute('onclick');
-    btn.removeAttribute('href');
-    btn.removeAttribute('data-tab');
-    btn.removeAttribute('data-sec');
+    btn.removeAttribute('onclick'); btn.removeAttribute('href'); btn.removeAttribute('data-target');
     btn.setAttribute('data-btd-v3-tab', id);
-    btn.classList.remove('active', 'on', 'sel', 'selected');
-    btn.style.borderTop = 'none';
-    btn.style.marginTop = '0';
+    btn.classList.remove('active', 'on', 'sel', 'selected', 'btd-v3-current');
+    btn.style.borderTop = 'none'; btn.style.marginTop = '0'; btn.style.borderRadius = '10px';
 
-    const prev = customTabs.length ? customTabs[customTabs.length - 1].btn : carterSidebarBtn;
+    const prev = customTabs.length ? customTabs[customTabs.length - 1].btn : carterBtn;
     prev.parentNode.insertBefore(btn, prev.nextSibling);
 
     const view = document.createElement('div');
@@ -332,73 +534,61 @@
     vp.appendChild(view);
 
     function activateCustomTab() {
-      // Ukryj oryginalne sekcje (zapisując informację, by móc je czysto przywrócić)
-      Array.from(vp.children).forEach(c => {
-        if (c.tagName === 'SCRIPT' || c.tagName === 'STYLE') return;
-        if (c.textContent && c.textContent.includes('KONTEKST DNIA') && c.offsetHeight < 120) return;
-        if (c.classList.contains('btd-v3-view')) {
-          c.style.display = (c.id === 'btd-v3-' + id) ? 'block' : 'none';
-        } else {
-          c.setAttribute('data-btd-temp-hide', '1');
-          c.style.display = 'none';
-        }
+      document.querySelectorAll('.tab-content').forEach(c => {
+        c.classList.remove('active');
+        c.style.display = 'none';
       });
-      document.querySelectorAll('aside button, aside a, aside [data-tab], aside [data-sec], aside [data-btd-v3-tab]').forEach(b => {
-        b.classList.remove('active', 'on', 'sel', 'selected');
+      customTabs.forEach(t => {
+        t.view.style.display = (t.id === id) ? 'block' : 'none';
+        t.btn.classList.remove('btd-v3-current', 'active');
       });
-      btn.classList.add('active');
+      document.querySelectorAll('aside .nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('btd-v3-current');
+      const chipsEl = document.getElementById('chips');
+      const topBarEl = document.querySelector('.top-bar');
+      if (chipsEl) chipsEl.style.display = 'none';
+      if (topBarEl) topBarEl.classList.remove('with-chips');
+      syncThemeAcrossV3();
       if (onOpen) onOpen();
     }
 
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      activateCustomTab();
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); activateCustomTab(); });
+    btn.addEventListener('mouseenter', () => {
+      if (!btn.classList.contains('btd-v3-current')) {
+        btn.style.setProperty('background', isDarkMode() ? 'rgba(212,178,151,0.14)' : 'rgba(0,66,58,0.08)', 'important');
+      }
     });
+    btn.addEventListener('mouseleave', () => syncThemeAcrossV3());
 
-    // Dodanie zakładki również na ekranie powitalnym (Welcome Page) obok CARTER
-    const allCarterEls = Array.from(document.querySelectorAll('a, button, span, div, li')).filter(el =>
-      !el.closest('aside') &&
-      el.children.length === 0 &&
-      el.textContent.trim().toUpperCase() === 'CARTER'
-    );
-    allCarterEls.forEach(welcomeCarter => {
-      const wBtn = welcomeCarter.cloneNode(true);
-      wBtn.textContent = label.toUpperCase();
-      wBtn.removeAttribute('onclick');
-      wBtn.style.cursor = 'pointer';
-      welcomeCarter.parentNode.appendChild(wBtn);
-      wBtn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        // Wywołaj zamknięcie ekranu powitalnego przez oryginalny przycisk, a następnie przełącz na naszą zakładkę
-        welcomeCarter.click();
-        setTimeout(() => activateCustomTab(), 30);
-      });
-    });
+    // Dodanie przycisku też na ekranie powitalnym (Welcome Screen)
+    const welcomeNav = document.querySelector('.welcome-top-nav');
+    if (welcomeNav) {
+      const wBtn = document.createElement('button');
+      wBtn.className = 'welcome-nav-btn';
+      wBtn.textContent = label;
+      wBtn.onclick = () => {
+        const w = document.getElementById('welcome-screen');
+        if (w) w.classList.add('hidden');
+        activateCustomTab();
+      };
+      welcomeNav.appendChild(wBtn);
+    }
 
     customTabs.push({ id, btn, view, activateCustomTab });
 
-    // Gdy użytkownik kliknie dowolną oryginalną zakładkę (np. Carter, Dzisiaj, Trening), przywróć jej natywną widoczność!
+    // Ukrywanie widoków V3 przy kliknięciu standardowej zakładki
     sidebarBtns.forEach(orig => {
-      if (!orig.dataset.v3restoreBound) {
-        orig.dataset.v3restoreBound = '1';
+      if (!orig.dataset.v3res && !orig.hasAttribute('data-btd-v3-tab')) {
+        orig.dataset.v3res = '1';
         orig.addEventListener('click', () => {
           customTabs.forEach(t => {
             t.view.style.display = 'none';
-            t.btn.classList.remove('active', 'on', 'sel', 'selected');
+            t.btn.classList.remove('btd-v3-current', 'active');
           });
-          Array.from(vp.children).forEach(c => {
-            if (c.getAttribute('data-btd-temp-hide') === '1') {
-              c.removeAttribute('data-btd-temp-hide');
-              c.style.removeProperty('display');
-            }
-          });
-        }, true); // capture=true gwarantuje przywrócenie PRZED wykonaniem natywnego przełącznika btd.py
+          setTimeout(syncThemeAcrossV3, 30);
+        }, true);
       }
     });
-
     return view;
   }
 
@@ -415,37 +605,34 @@
       formoza: { label: 'Formoza Challenge', bg: '#9F1239', fg: '#FFF' }
     };
     const loadRaces = () => {
-      try {
-        const arr = JSON.parse(localStorage.getItem('btd_races_library') || '[]');
-        return arr.filter(r => r.id !== 'race-demo-1' && r.id !== 'race-demo-2');
-      } catch (e) { return []; }
+      try { return JSON.parse(localStorage.getItem('btd_races_library') || '[]'); } catch (e) { return []; }
     };
     const saveRaces = list => localStorage.setItem('btd_races_library', JSON.stringify(list));
 
-    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [];
+    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [], editingId = null;
     const view = registerTab('starty', 'Starty', () => setTimeout(() => { render(); if (map) map.invalidateSize(); }, 60));
     if (!view) return;
 
     view.innerHTML = `
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="btd-v3-kicker" style="margin-bottom:4px;">Starty — Oficjalna Biblioteka Zawodów & Mapa Wyzwań</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Wybierz bieg lub wyścig bezpośrednio ze swojej historii Garmina (automatycznie pobierze wynik i trasę GPS) lub dopisz historyczne zawody ręcznie.</div>
+          <div class="btd-v3-kicker" style="margin-bottom:4px;">Starty — Oficjalna Biblioteka Zawodów & Paszport GPS</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Wybierz zawody z Garmina lub dopisz wstecz. Generuj Kartę 9:16 z mapą trasy i planuj strategię startową.</div>
         </div>
         <button type="button" id="r-open-btn" class="btd-v3-btn-forest">+ Dodaj start (z Garmina lub ręcznie)</button>
       </div>
 
       <div id="r-form" class="btd-v3-card" style="display:none;border:2px solid #00423A;">
-        <div class="btd-v3-kicker">Dodaj zawody do biblioteki Startów</div>
+        <div class="btd-v3-kicker" id="r-form-title">Dodaj zawody do biblioteki Startów</div>
         <div style="background:var(--btd-canvas);border:1px solid var(--btd-border);border-radius:8px;padding:14px;margin-bottom:14px;">
-          <label class="btd-v3-label" style="color:#00423A;">OPCJA 1: Wybierz trening z historii Garmina (np. Bieg Niepodległości, Półmaraton w Krakowie):</label>
+          <label class="btd-v3-label">Wybierz trening z historii Garmina:</label>
           <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
-            <input id="r-g-search" class="btd-v3-input" placeholder="Szukaj po nazwie lub dacie...">
+            <input id="r-g-search" class="btd-v3-input" placeholder="Szukaj po nazwie...">
             <select id="r-g-sel" class="btd-v3-input"></select>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-          <div><label class="btd-v3-label">Nazwa zawodów *</label><input id="r-name" class="btd-v3-input" placeholder="np. Bieg Niepodległości"></div>
+          <div><label class="btd-v3-label">Nazwa zawodów *</label><input id="r-name" class="btd-v3-input" placeholder="np. Półmaraton Poznański"></div>
           <div><label class="btd-v3-label">Kategoria</label>
             <select id="r-type" class="btd-v3-input">
               <option value="run_road">Bieg uliczny</option><option value="run_trail">Bieg górski / Trail</option>
@@ -455,7 +642,7 @@
             </select>
           </div>
           <div><label class="btd-v3-label">Data startu</label><input id="r-date" type="date" class="btd-v3-input"></div>
-          <div><label class="btd-v3-label">Miasto</label><input id="r-city" class="btd-v3-input" placeholder="np. Kraków, Poznań"></div>
+          <div><label class="btd-v3-label">Miasto</label><input id="r-city" class="btd-v3-input" placeholder="np. Poznań"></div>
           <div><label class="btd-v3-label">Dystans (km)</label><input id="r-dist" class="btd-v3-input" placeholder="np. 21.1 km"></div>
           <div><label class="btd-v3-label">Wynik netto (GG:MM:SS)</label><input id="r-time" class="btd-v3-input" placeholder="np. 01:36:45"></div>
           <div><label class="btd-v3-label">Miejsce Open</label><input id="r-place" type="number" class="btd-v3-input" placeholder="np. 140"></div>
@@ -463,8 +650,8 @@
         </div>
         <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap;">
           <label style="font-size:12.5px;font-weight:700;cursor:pointer;"><input type="checkbox" id="r-pb"> Rekord życiowy (PB)</label>
-          <input id="r-notes" class="btd-v3-input" style="max-width:380px;" placeholder="Notatka (tętno, strategia, odczucia)...">
-          <button type="button" id="r-save" class="btd-v3-btn-forest">Zapisz w Startach</button>
+          <input id="r-notes" class="btd-v3-input" style="max-width:380px;" placeholder="Notatka (warunki, sprzęt, stacje)...">
+          <button type="button" id="r-save" class="btd-v3-btn-forest">Zapisz start</button>
           <button type="button" id="r-cancel" class="btd-v3-btn-ghost">Anuluj</button>
         </div>
       </div>
@@ -484,7 +671,7 @@
               <div><label class="btd-v3-label">Docelowy start</label><input id="s-goal" class="btd-v3-input" value="Półmaraton 21.1 km"></div>
               <div><label class="btd-v3-label">Dystans (km)</label><input id="s-dist" type="number" step="0.1" class="btd-v3-input" value="21.1"></div>
               <div><label class="btd-v3-label">Cel czasowy (min)</label><input id="s-mins" type="number" class="btd-v3-input" value="95"></div>
-              <div><label class="btd-v3-label">Tygodni do startu</label><input id="s-wks" type="number" class="btd-v3-input" value="6"></div>
+              <div><label class="btd-v3-label">Data zawodów</label><input id="s-date" type="date" class="btd-v3-input" value="${new Date(Date.now() + 42*864e5).toISOString().slice(0,10)}"></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
               <button type="button" id="s-ai-strat" class="btd-v3-btn-forest">Strategia tempa i żywienia (Carter AI)</button>
@@ -510,27 +697,22 @@
       </div>
 
       <div class="btd-v3-grid-equal">
-        <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Statystyki Startów (Rozkład dyscyplin i kilometrażu)</div>
-          <div id="r-chart" style="height:260px;"></div>
-        </div>
-        <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Ranking Rekordów Życiowych (PB) & Miejsc Open</div>
-          <div id="r-rank"></div>
-        </div>
+        <div class="btd-v3-card"><div class="btd-v3-kicker">Statystyki Startów (Rozkład dyscyplin)</div><div id="r-chart" style="height:260px;"></div></div>
+        <div class="btd-v3-card"><div class="btd-v3-kicker">Ranking Rekordów Życiowych (PB) & Miejsc Open</div><div id="r-rank"></div></div>
       </div>
     `;
 
     function fillGarminList(q = '') {
       const sel = document.getElementById('r-g-sel');
-      const acts = [...getActs()].reverse().filter(a => !q || ((a.name || a.title || '') + ' ' + (getActDate(a) || '')).toLowerCase().includes(q.toLowerCase()));
+      const acts = [...getActs()].filter(a => !q || ((a.activityName || a.name || '') + ' ' + (getActDate(a) || '')).toLowerCase().includes(q.toLowerCase()));
       sel.innerHTML = `<option value="">-- Wybierz trening z bazy Garmina (${acts.length} aktywności) --</option>`;
       acts.slice(0, 150).forEach((a, i) => {
         const opt = document.createElement('option');
         opt.value = i;
         opt.dataset.act = JSON.stringify(a);
-        const dur = fmtHMS(a.dur || a.sec || a.duration);
-        opt.textContent = `${getActDate(a) || ''} | ${a.name || a.title || 'Trening'} (${a.km || a.dist || 0} km${dur ? ', ' + dur : ''})`;
+        const km = parseKm(a);
+        const dur = fmtHMS(a.duration || a.dur || a.sec);
+        opt.textContent = `${getActDate(a) || ''} | ${a.activityName || a.name || 'Trening'} (${km > 0 ? km + ' km' : 'brak km'}${dur ? ', ' + dur : ''})`;
         sel.appendChild(opt);
       });
     }
@@ -541,11 +723,13 @@
       if (!opt || !opt.dataset.act) return;
       const a = JSON.parse(opt.dataset.act);
       garminCoords = extractCoords(a);
-      document.getElementById('r-name').value = a.name || a.title || '';
+      document.getElementById('r-name').value = a.activityName || a.name || '';
       document.getElementById('r-date').value = getActDate(a) || '';
-      if (a.km || a.dist) document.getElementById('r-dist').value = (a.km || a.dist) + ' km';
-      if (a.dur || a.sec || a.duration) document.getElementById('r-time').value = fmtHMS(a.dur || a.sec || a.duration);
-      if (a.hr || a.avgHr) document.getElementById('r-notes').value = `Import z Garmina · Śr. tętno: ${a.hr || a.avgHr} bpm`;
+      const km = parseKm(a);
+      document.getElementById('r-dist').value = km > 0 ? (km + ' km') : '';
+      const dur = a.duration || a.dur || a.sec;
+      if (dur) document.getElementById('r-time').value = fmtHMS(dur);
+      if (a.averageHR || a.hr) document.getElementById('r-notes').value = `Import z Garmina · Śr. tętno: ${Math.round(a.averageHR || a.hr)} bpm`;
     };
 
     function focusMap(r) {
@@ -560,15 +744,62 @@
     function shareCard(r) {
       const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0E1B1C'; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.fillStyle = '#00423A'; ctx.fillRect(70, 90, 940, 14);
-      ctx.fillStyle = '#D4B297'; ctx.font = 'bold 88px Georgia, serif'; ctx.fillText('btd', 80, 210);
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 58px Inter, sans-serif'; ctx.fillText(r.event_name.slice(0, 28), 80, 410);
-      ctx.fillStyle = '#D4B297'; ctx.font = '600 34px Inter, sans-serif'; ctx.fillText(`${r.city} · ${r.event_date}`, 80, 475);
-      ctx.fillStyle = '#142425'; ctx.fillRect(80, 1240, 920, 400);
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 92px Inter, sans-serif'; ctx.fillText(r.official_result_str || 'UKOŃCZONO', 130, 1410);
-      ctx.fillStyle = '#D4B297'; ctx.font = '700 32px Inter, sans-serif'; ctx.fillText(`Dystans: ${r.distance_label || '-'} · Seria: ${computeStreak().streak} tyg.`, 130, 1500);
-      const a = document.createElement('a'); a.download = `BTD_${r.event_name.replace(/[^a-zA-Z0-9]/g,'_')}.png`; a.href = c.toDataURL(); a.click();
+      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+      grad.addColorStop(0, '#0E1B1C'); grad.addColorStop(0.5, '#112625'); grad.addColorStop(1, '#091314');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = '#00423A'; ctx.fillRect(70, 80, 940, 16);
+      ctx.fillStyle = '#D4B297'; ctx.font = 'bold 96px Georgia, serif'; ctx.fillText('btd', 80, 200);
+      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 24px "IBM Plex Sans", sans-serif'; ctx.fillText('PERSONAL PERFORMANCE OS · PASZPORT STARTOWY', 80, 250);
+
+      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 52px "IBM Plex Sans", sans-serif';
+      const lines = r.event_name.length > 26 ? [r.event_name.slice(0, 26), r.event_name.slice(26, 54)] : [r.event_name];
+      lines.forEach((l, i) => ctx.fillText(l, 80, 365 + (i * 64)));
+
+      ctx.fillStyle = '#D4B297'; ctx.font = '600 32px "IBM Plex Sans", sans-serif';
+      ctx.fillText(`${r.city || 'Polska'}  ·  ${r.event_date}`, 80, 380 + (lines.length * 64));
+
+      ctx.fillStyle = 'rgba(20, 36, 37, 0.9)'; ctx.strokeStyle = '#294138'; ctx.lineWidth = 3;
+      ctx.fillRect(80, 560, 920, 620); ctx.strokeRect(80, 560, 920, 620);
+
+      const coords = r.route_coords || [];
+      if (coords.length > 1) {
+        const lats = coords.map(pt => pt[0]), lngs = coords.map(pt => pt[1]);
+        const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+        const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+        const dLat = (maxLat - minLat) || 0.001, dLng = (maxLng - minLng) || 0.001;
+
+        ctx.strokeStyle = '#D4B297'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        coords.forEach((pt, idx) => {
+          const x = 150 + ((pt[1] - minLng) / dLng) * 780;
+          const y = 1110 - ((pt[0] - minLat) / dLat) * 480;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#D4B297'; ctx.font = 'bold 42px "IBM Plex Sans", sans-serif';
+        ctx.fillText((META[r.event_type]?.label || 'WYZWANIE BTD').toUpperCase(), 140, 860);
+        ctx.fillStyle = '#9EA0A4'; ctx.font = '500 26px "IBM Plex Sans", sans-serif';
+        ctx.fillText(`Lokalizacja: ${r.city || 'Polska'}`, 140, 915);
+      }
+
+      ctx.fillStyle = '#142425'; ctx.strokeStyle = '#00423A'; ctx.lineWidth = 4;
+      ctx.fillRect(80, 1240, 920, 440); ctx.strokeRect(80, 1240, 920, 440);
+      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 26px "IBM Plex Sans", sans-serif'; ctx.fillText('OFICJALNY WYNIK NETTO', 130, 1320);
+      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 90px "IBM Plex Sans", sans-serif'; ctx.fillText(r.official_result_str || 'UKOŃCZONO', 130, 1430);
+
+      ctx.fillStyle = '#D4B297'; ctx.font = '700 32px "IBM Plex Sans", sans-serif';
+      let subInfo = `Dystans: ${r.distance_label || '-'}   ·   Seria: ${computeStreak().streak} tyg.`;
+      if (r.place_open) subInfo += `   ·   Open: #${r.place_open}`;
+      ctx.fillText(subInfo, 130, 1520);
+
+      if (r.is_pb) {
+        ctx.fillStyle = '#10B981'; ctx.font = 'bold 30px "IBM Plex Sans", sans-serif';
+        ctx.fillText('★ NOWY REKORD ŻYCIOWY (PB)', 130, 1595);
+      }
+
+      const a = document.createElement('a'); a.download = `BTD_Karta_${r.event_name.replace(/[^a-zA-Z0-9]/g,'_')}.png`; a.href = c.toDataURL('image/png'); a.click();
     }
 
     function render() {
@@ -589,7 +820,7 @@
       if (markersL) markersL.clearLayers();
       const list = all.filter(r => filter === 'all' || (filter === 'run' && r.event_type.startsWith('run_')) || (filter === 'bike' && r.event_type.startsWith('bike_')) || (filter === 'ocr' && ['hyrox','runmageddon','formoza'].includes(r.event_type)));
       const box = document.getElementById('r-list');
-      box.innerHTML = list.length ? '' : '<div style="padding:24px;text-align:center;color:var(--btd-muted);font-size:13px;">Brak zapisanych startów. Kliknij <b>+ Dodaj start (z Garmina lub ręcznie)</b> w prawym górnym rogu.</div>';
+      box.innerHTML = list.length ? '' : '<div style="padding:24px;text-align:center;color:var(--btd-muted);font-size:13px;">Brak zapisanych startów. Kliknij <b>+ Dodaj start</b> powyżej.</div>';
       list.forEach(r => {
         const m = META[r.event_type] || { label: r.event_type, bg: '#00423A', fg: '#FFF' };
         if (markersL && r.lat && r.lng) L.circleMarker([r.lat, r.lng], { radius: 9, fillColor: m.bg, color: '#D4B297', weight: 2, fillOpacity: 0.95 }).bindPopup(`<b>${r.event_name}</b><br>${r.official_result_str || ''}`).addTo(markersL);
@@ -600,19 +831,37 @@
             <div>
               <span class="btd-v3-pill" style="background:${m.bg};color:${m.fg};">${m.label}</span>
               ${r.is_pb ? '<span class="btd-v3-pill" style="background:#10B981;color:#FFF;">PB</span>' : ''}
-              <div style="font-weight:700;font-size:14px;margin-top:6px;">${r.event_name}</div>
+              ${r.route_coords && r.route_coords.length > 1 ? '<span class="btd-v3-pill" style="background:#D4B297;color:#0E1B1C;">GPS</span>' : ''}
+              <div style="font-weight:700;font-size:14.5px;margin-top:6px;">${r.event_name}</div>
               <div style="font-size:12px;color:var(--btd-muted);">${r.event_date} · ${r.city} · ${r.distance_label || '-'}</div>
               ${r.notes ? `<div style="font-size:12px;color:var(--btd-muted);margin-top:4px;">${r.notes}</div>` : ''}
             </div>
-            <div style="text-align:right;"><div style="font-size:16px;font-weight:800;color:#00423A;">${r.official_result_str || '-'}</div><div style="font-size:11px;color:var(--btd-muted);">${r.place_open ? 'Open #' + r.place_open : ''}</div></div>
+            <div style="text-align:right;"><div style="font-size:18px;font-weight:700;color:var(--btd-ink);">${r.official_result_str || '-'}</div><div style="font-size:11px;color:var(--btd-muted);">${r.place_open ? 'Open #' + r.place_open : ''}</div></div>
           </div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btd-v3-btn-ghost b-map">Pokaż na mapie</button>
             <button type="button" class="btd-v3-btn-ghost b-card">Karta 9:16</button>
+            <button type="button" class="btd-v3-btn-ghost b-edit">Edytuj</button>
             <button type="button" class="btd-v3-btn-danger b-del" style="margin-left:auto;">Usuń</button>
           </div>`;
         div.querySelector('.b-map').onclick = () => focusMap(r);
         div.querySelector('.b-card').onclick = () => shareCard(r);
+        div.querySelector('.b-edit').onclick = () => {
+          editingId = r.id;
+          document.getElementById('r-form-title').textContent = 'Edytuj zawody: ' + r.event_name;
+          document.getElementById('r-name').value = r.event_name || '';
+          document.getElementById('r-type').value = r.event_type || 'run_road';
+          document.getElementById('r-date').value = r.event_date || '';
+          document.getElementById('r-city').value = r.city || '';
+          document.getElementById('r-dist').value = r.distance_label || '';
+          document.getElementById('r-time').value = r.official_result_str || '';
+          document.getElementById('r-place').value = r.place_open || '';
+          document.getElementById('r-pb').checked = !!r.is_pb;
+          document.getElementById('r-notes').value = r.notes || '';
+          garminCoords = r.route_coords || [];
+          fillGarminList();
+          document.getElementById('r-form').style.display = 'block';
+        };
         div.querySelector('.b-del').onclick = () => { if (confirm(`Usunąć start "${r.event_name}"?`)) { saveRaces(loadRaces().filter(x => x.id !== r.id)); render(); } };
         box.appendChild(div);
       });
@@ -622,10 +871,10 @@
         all.forEach(r => { const l = META[r.event_type]?.label || r.event_type; cnt[l] = (cnt[l] || 0) + 1; });
         const ch = echarts.init(document.getElementById('r-chart'));
         ch.setOption({
-          tooltip: { trigger: 'axis' }, grid: { left: 35, right: 15, top: 20, bottom: 35 },
+          tooltip: { trigger: 'axis' }, grid: { left: 45, right: 20, top: 30, bottom: 40, containLabel: true },
           xAxis: { type: 'category', data: Object.keys(cnt).length ? Object.keys(cnt) : ['Brak startów'] },
           yAxis: { type: 'value', minInterval: 1 },
-          series: [{ type: 'bar', data: Object.values(cnt).length ? Object.values(cnt) : [0], itemStyle: { color: '#00423A', borderRadius: [6,6,0,0] }, barMaxWidth: 42 }]
+          series: [{ type: 'bar', data: Object.values(cnt).length ? Object.values(cnt) : [0], itemStyle: { color: isDarkMode() ? '#5C8D89' : '#00423A', borderRadius: [6,6,0,0] }, barMaxWidth: 42 }]
         });
       }
       document.getElementById('r-rank').innerHTML = all.length
@@ -633,7 +882,14 @@
         : '<div style="font-size:12.5px;color:var(--btd-muted);padding:12px 0;">Dodaj swoje pierwsze zawody z Garmina, aby wygenerować ranking PB i statystyki.</div>';
     }
 
-    document.getElementById('r-open-btn').onclick = () => { garminCoords = []; fillGarminList(); document.getElementById('r-form').style.display = 'block'; };
+    document.getElementById('r-open-btn').onclick = () => {
+      editingId = null;
+      document.getElementById('r-form-title').textContent = 'Dodaj zawody do biblioteki Startów';
+      document.getElementById('r-name').value = ''; document.getElementById('r-date').value = new Date().toISOString().slice(0,10);
+      document.getElementById('r-city').value = ''; document.getElementById('r-dist').value = ''; document.getElementById('r-time').value = '';
+      document.getElementById('r-place').value = ''; document.getElementById('r-pb').checked = false; document.getElementById('r-notes').value = '';
+      garminCoords = []; fillGarminList(); document.getElementById('r-form').style.display = 'block';
+    };
     document.getElementById('r-cancel').onclick = () => { document.getElementById('r-form').style.display = 'none'; };
     document.getElementById('r-save').onclick = async () => {
       const name = document.getElementById('r-name').value.trim();
@@ -650,7 +906,25 @@
         try { const g = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(city)}`)).json(); if (g[0]) { lat = parseFloat(g[0].lat); lng = parseFloat(g[0].lon); } } catch (e) {}
       }
       const list = loadRaces();
-      list.unshift({ id: 'r-' + Date.now(), event_name: name, event_type: document.getElementById('r-type').value, event_date: document.getElementById('r-date').value || new Date().toISOString().slice(0,10), city, lat, lng, distance_label: document.getElementById('r-dist').value, official_result_str: document.getElementById('r-time').value, place_open: parseInt(document.getElementById('r-place').value) || null, is_pb: document.getElementById('r-pb').checked, route_coords: coords, notes: document.getElementById('r-notes').value });
+      const raceData = {
+        id: editingId || ('r-' + Date.now()),
+        event_name: name,
+        event_type: document.getElementById('r-type').value,
+        event_date: document.getElementById('r-date').value || new Date().toISOString().slice(0,10),
+        city, lat, lng,
+        distance_label: document.getElementById('r-dist').value,
+        official_result_str: document.getElementById('r-time').value,
+        place_open: parseInt(document.getElementById('r-place').value) || null,
+        is_pb: document.getElementById('r-pb').checked,
+        route_coords: coords,
+        notes: document.getElementById('r-notes').value
+      };
+      if (editingId) {
+        const idx = list.findIndex(x => x.id === editingId);
+        if (idx !== -1) list[idx] = raceData; else list.unshift(raceData);
+      } else {
+        list.unshift(raceData);
+      }
       saveRaces(list);
       document.getElementById('r-form').style.display = 'none';
       render();
@@ -665,25 +939,174 @@
       const fmt = s => Math.floor(s/60) + ':' + String(Math.round(s%60)).padStart(2,'0');
       document.getElementById('s-out').innerHTML = `<div class="btd-ai-box"><b>Negative Split (${d} km w ${m} min):</b> 1. połowa <b>${fmt(p+4)}/km</b> · 2. połowa <b>${fmt(p-4)}/km</b> · Żele co ~30 min + 150 ml wody co 5 km.</div>`;
     };
+
+    let lastParsedPlanWeeks = [];
+    let lastGoalName = '';
+    let lastGoalDate = '';
+
     document.getElementById('s-ai-strat').onclick = async function runStrat() {
       const out = document.getElementById('s-out');
-      out.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje biegi z Garmina i przygotowuje strategię startową...</div>';
-      const ans = await askCoachCarter(`Ułóż zindywidualizowaną strategię tempa, tętna i żywienia (żele energetyczne, węglowodany/h, nawodnienie) na zawody: ${document.getElementById('s-goal').value} (${document.getElementById('s-dist').value} km, cel ${document.getElementById('s-mins').value} min). Odnieś się bezpośrednio do moich ostatnich treningów z Garmina.`);
+      out.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje dane i buduje strategię startową...</div>';
+      const goalDate = document.getElementById('s-date').value;
+      const prompt = `Przygotuj profesjonalną strategię tempa, tętna i żywienia (żele, węglowodany/h, nawodnienie) na zawody: ${document.getElementById('s-goal').value} (${document.getElementById('s-dist').value} km, cel ${document.getElementById('s-mins').value} min), zaplanowane na ${goalDate}.
+Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown) o strukturze:
+{
+  "summary": "Krótkie, motywujące podsumowanie gotowości startowej (2-3 zdania)",
+  "pacing_strategy": "Jak rozłożyć siły na poszczególnych kilometrach / fazach wyścigu",
+  "nutrition_strategy": "Dokładny harmonogram żeli energetycznych i nawodnienia (np. co ile km / minut)",
+  "key_rules": ["Zasada 1", "Zasada 2", "Zasada 3"]
+}`;
+      const ans = await askCoachCarter(prompt);
       if (ans === '__NO_KEY__') return renderKeyPromptBox(out, runStrat);
-      out.innerHTML = `<div class="btd-ai-box">${ans}</div>`;
+
+      try {
+        const cleaned = ans.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const data = JSON.parse(cleaned.match(/\{[\s\S]*\}/)[0]);
+        out.innerHTML = `
+          <div class="btd-ai-box" style="margin-top:12px;">
+            <div style="font-size:15px;font-weight:700;color:var(--btd-forest);margin-bottom:6px;">Strategia startowa Coacha Cartera</div>
+            <p style="margin:0 0 10px;font-style:italic;">${data.summary}</p>
+            <div style="display:grid;gap:8px;font-size:13px;">
+              <div><b>Strategia tempa:</b> ${data.pacing_strategy}</div>
+              <div><b>Strategia żywienia:</b> ${data.nutrition_strategy}</div>
+              <div><b>Kluczowe zasady:</b><ul style="margin:4px 0 0 18px;padding:0;">${(data.key_rules || []).map(r => `<li>${r}</li>`).join('')}</ul></div>
+            </div>
+          </div>`;
+      } catch (e) {
+        out.innerHTML = `<div class="btd-ai-box">${ans.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`;
+      }
     };
+
     document.getElementById('s-ai-plan').onclick = async function runPlan() {
       const out = document.getElementById('s-out');
-      out.innerHTML = '<div class="btd-ai-box">Coach Carter układa spersonalizowany plan przygotowań do zawodów...</div>';
-      const ans = await askCoachCarter(`Ułóż ${document.getElementById('s-wks').value}-tygodniowy plan treningowy przygotowujący mnie do zawodów: ${document.getElementById('s-goal').value} (cel ${document.getElementById('s-mins').value} min) na bazie mojej obecnej formy w Garminie.`);
+      lastGoalName = document.getElementById('s-goal').value;
+      lastGoalDate = document.getElementById('s-date').value;
+
+      out.innerHTML = '<div class="btd-ai-box">Coach Carter oblicza liczbę tygodni i projektuje plan przygotowań...</div>';
+
+      const today = new Date();
+      const targetD = new Date(lastGoalDate);
+      const diffDays = Math.max(7, Math.ceil((targetD - today) / (1000 * 60 * 60 * 24)));
+      const calcWeeks = Math.min(12, Math.max(3, Math.floor(diffDays / 7)));
+
+      const prompt = `Ułóż profesjonalny, merytoryczny plan treningowy (zgodny z metodologią Jacka Danielsa i Hansons) przygotowujący do zawodów: ${lastGoalName} (cel ${document.getElementById('s-mins').value} min), na dzień ${lastGoalDate}.
+Plan musi dokładnie uwzględniać ${calcWeeks} tygodni przygotowań.
+Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown) o strukturze:
+{
+  "intro": "Krótkie wprowadzenie i celowość planu",
+  "weeks": [
+    {
+      "week_title": "Tydzień 1: Budowanie bazy tlenowej",
+      "days": [
+        {"day": "Poniedziałek", "workout": "Regeneracja / Wolne", "purpose": "Świeżość"},
+        {"day": "Wtorek", "workout": "10 km Easy", "purpose": "Baza Z2"},
+        {"day": "Środa", "workout": "Interwały", "purpose": "Próg"},
+        {"day": "Czwartek", "workout": "8 km Easy", "purpose": "Regeneracja"},
+        {"day": "Piątek", "workout": "Wolne", "purpose": "Core"},
+        {"day": "Sobota", "workout": "12 km Easy", "purpose": "Wytrzymałość"},
+        {"day": "Niedziela", "workout": "Long Run", "purpose": "Długi bieg"}
+      ]
+    }
+  ]
+}`;
+      const ans = await askCoachCarter(prompt);
       if (ans === '__NO_KEY__') return renderKeyPromptBox(out, runPlan);
-      out.innerHTML = `<div class="btd-ai-box">${ans}</div>`;
+
+      try {
+        const cleaned = ans.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const data = JSON.parse(cleaned.match(/\{[\s\S]*\}/)[0]);
+        lastParsedPlanWeeks = data.weeks || [];
+        const totalWorkouts = lastParsedPlanWeeks.reduce((acc, w) => acc + (w.days ? w.days.filter(d => !/wolne|regeneracja/i.test(d.workout)).length : 0), 0);
+
+        let tableHtml = `
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-weight:700;color:var(--btd-forest);font-size:15px;">Profesjonalny Plan Treningowy (${lastParsedPlanWeeks.length} tygodni do startu · ok. ${totalWorkouts} jednostek)</div>
+              <div style="font-size:12px;color:var(--btd-muted);">Data docelowa: ${lastGoalDate}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="btd-export-plan-btn" class="btd-v3-btn-forest">+ Przenieś do zakładki Plany</button>
+              <button type="button" id="btd-export-cal-btn" class="btd-v3-btn-sand">+ Przenieś do Kalendarza</button>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--btd-muted);margin:8px 0;line-height:1.5;">${data.intro || ''}</div>
+          <div style="overflow-x:auto;"><table class="btd-v3-table"><thead><tr><th>Blok / Tydzień</th><th>Dzień</th><th>Jednostka treningowa</th><th>Celowość / Intencja</th></tr></thead><tbody>`;
+
+        data.weeks.forEach(w => {
+          const daysArr = w.days || [];
+          daysArr.forEach((d, idx) => {
+            tableHtml += `<tr>${idx === 0 ? `<td rowspan="${daysArr.length}" style="font-weight:700;background:rgba(0,66,58,0.04);vertical-align:top;">${w.week_title}</td>` : ''}<td><b>${d.day}</b></td><td>${d.workout}</td><td><span style="font-size:11.5px;color:var(--btd-muted);">${d.purpose}</span></td></tr>`;
+          });
+        });
+        tableHtml += `</tbody></table></div>`;
+        out.innerHTML = tableHtml;
+
+        const exportPlanBtn = document.getElementById('btd-export-plan-btn');
+        if (exportPlanBtn) {
+          exportPlanBtn.onclick = () => {
+            const existingPlans = JSON.parse(localStorage.getItem('btd_training_plans_v3') || '[]');
+            lastParsedPlanWeeks.forEach((w, idx) => {
+              existingPlans.unshift({
+                id: 'p-start-' + Date.now() + '-' + idx,
+                title: `${lastGoalName} — ${w.week_title}`,
+                date: new Date(Date.now() + idx * 7 * 864e5).toISOString().slice(0, 10),
+                disc: 'Bieganie',
+                steps: (w.days || []).map(d => ({ t: d.day, d: d.workout, g: d.purpose }))
+              });
+            });
+            localStorage.setItem('btd_training_plans_v3', JSON.stringify(existingPlans));
+            alert('Plan został przeniesiony do zakładki "Plany".');
+          };
+        }
+
+        const exportCalBtn = document.getElementById('btd-export-cal-btn');
+        if (exportCalBtn) {
+          exportCalBtn.onclick = () => {
+            const targetDateObj = new Date(lastGoalDate + 'T12:00:00');
+            const calPlans = JSON.parse(localStorage.getItem('bdt_planned_workouts') || '[]');
+            const dayMap = { 'Poniedziałek': 1, 'Wtorek': 2, 'Środa': 3, 'Czwartek': 4, 'Piątek': 5, 'Sobota': 6, 'Niedziela': 7 };
+            let added = 0;
+
+            lastParsedPlanWeeks.forEach((w, wIdx) => {
+              const weekOffsetFromEnd = lastParsedPlanWeeks.length - 1 - wIdx;
+              const weekStartDate = new Date(targetDateObj);
+              weekStartDate.setDate(weekStartDate.getDate() - (weekOffsetFromEnd * 7) - 6);
+
+              (w.days || []).forEach((d, dIdx) => {
+                if (/wolne/i.test(d.workout)) return;
+                const dayOffset = dayMap[d.day] || (dIdx + 1);
+                const itemDate = new Date(weekStartDate);
+                itemDate.setDate(itemDate.getDate() + dayOffset - 1);
+                const isHard = /interwał|próg|tempo|start/i.test(d.workout);
+                calPlans.push({
+                  id: Date.now() + added,
+                  date: itemDate.toISOString().slice(0, 10),
+                  type: isHard ? 'run-hard' : 'run',
+                  name: `${d.workout} (${lastGoalName})`,
+                  load: isHard ? 140 : 85
+                });
+                added++;
+              });
+            });
+
+            localStorage.setItem('bdt_planned_workouts', JSON.stringify(calPlans));
+            if (typeof plannedWorkouts !== 'undefined' && Array.isArray(plannedWorkouts)) {
+              plannedWorkouts.length = 0;
+              calPlans.forEach(p => plannedWorkouts.push(p));
+              if (typeof renderCalendarTab === 'function') renderCalendarTab();
+            }
+            alert(`Dodano ${added} treningów do zakładki Kalendarz (rozpisane wstecz do ${lastGoalDate}).`);
+          };
+        }
+      } catch (e) {
+        out.innerHTML = `<div class="btd-ai-box">${ans.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`;
+      }
     };
   }
 
   // ================= 2. ZAKŁADKA "PLANY & ZEGAREK" =================
   function buildPlans() {
-    const view = registerTab('plany', 'Plany & Zegarek', () => render());
+    const view = registerTab('plany', 'Plany', () => render());
     if (!view) return;
     const loadP = () => JSON.parse(localStorage.getItem('btd_training_plans_v3') || '[]');
     const saveP = l => localStorage.setItem('btd_training_plans_v3', JSON.stringify(l));
@@ -691,44 +1114,38 @@
     view.innerHTML = `
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="btd-v3-kicker" style="margin-bottom:4px;">Planowanie Treningów & Asystent Jednostki Dnia (Coach Carter AI)</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Układaj własne jednostki strukturalne lub wygeneruj spersonalizowany „Trening na dziś” z Coachem Carterem na bazie Twojej gotowości i historii Garmina.</div>
+          <div class="btd-v3-kicker" style="margin-bottom:4px;">Plany — Zarządzanie Jednostkami Treningowymi & Garmin Connect</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Przeglądaj zaplanowane jednostki, buduj własne struktury treningowe lub przesyłaj wygenerowane plany bezpośrednio ze startów.</div>
         </div>
         <span class="btd-v3-pill" style="background:#00423A;color:#FFF;padding:6px 12px;">Konto Garmin Connect: Połączone</span>
       </div>
 
       <div class="btd-v3-grid-2">
         <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Konstruktor treningu & Trening na dziś (Carter AI)</div>
+          <div class="btd-v3-kicker">Konstruktor własnej jednostki</div>
           <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:12px;">
-            <div><label class="btd-v3-label">Nazwa jednostki</label><input id="p-title" class="btd-v3-input" value="Interwały 5x1000m (4:15/km)"></div>
+            <div><label class="btd-v3-label">Nazwa jednostki</label><input id="p-title" class="btd-v3-input" value="Interwały 5x1000m"></div>
             <div><label class="btd-v3-label">Data</label><input id="p-date" type="date" class="btd-v3-input" value="${new Date().toISOString().slice(0,10)}"></div>
             <div><label class="btd-v3-label">Dyscyplina</label>
               <select id="p-disc" class="btd-v3-input">
-                <option value="Bieganie">Bieganie</option>
-                <option value="Rower">Rower</option>
-                <option value="Siłownia">Siłownia / Stabilizacja</option>
+                <option value="Bieganie">Bieganie</option><option value="Rower">Rower</option><option value="Siłownia">Siłownia</option>
               </select>
             </div>
           </div>
 
-          <div class="btd-v3-label">Struktura jednostki (Rozgrzewka / Część główna / Schłodzenie):</div>
+          <div class="btd-v3-label">Struktura kroczkowa:</div>
           <div id="p-steps" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Rozgrzewka"><input class="btd-v3-input s-d" value="15 min"><input class="btd-v3-input s-g" value="Strefa Z2 (5:20-5:40/km)"></div>
-            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Część główna"><input class="btd-v3-input s-d" value="5 x 1000 m (p. 2 min)"><input class="btd-v3-input s-g" value="4:10-4:20/km (Z4)"></div>
-            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Schłodzenie"><input class="btd-v3-input s-d" value="10 min"><input class="btd-v3-input s-g" value="Luźny trucht Z1"></div>
+            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Rozgrzewka"><input class="btd-v3-input s-d" value="15 min"><input class="btd-v3-input s-g" value="Strefa Z2"></div>
+            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Część główna"><input class="btd-v3-input s-d" value="5 x 1000m"><input class="btd-v3-input s-g" value="Tempo 4:15/km"></div>
+            <div class="p-row" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;"><input class="btd-v3-input s-t" value="Schłodzenie"><input class="btd-v3-input s-d" value="10 min"><input class="btd-v3-input s-g" value="Trucht Z1"></div>
           </div>
 
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" id="p-save" class="btd-v3-btn-forest">Zapisz trening w planie</button>
-            <button type="button" id="p-ai" class="btd-v3-btn-sand">Wygeneruj Trening na dziś (Coach Carter AI)</button>
-          </div>
-          <div id="p-ai-out"></div>
+          <button type="button" id="p-save" class="btd-v3-btn-forest">Zapisz trening w planie</button>
         </div>
 
         <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Zaplanowane jednostki treningowe</div>
-          <div id="p-list"></div>
+          <div class="btd-v3-kicker">Zaplanowane jednostki w systemie</div>
+          <div id="p-list" style="max-height:480px;overflow-y:auto;"></div>
         </div>
       </div>`;
 
@@ -736,7 +1153,7 @@
       const plans = loadP();
       const box = document.getElementById('p-list');
       if (!plans.length) {
-        box.innerHTML = '<div style="font-size:13px;color:var(--btd-muted);padding:16px 0;">Brak zapisanych jednostek. Użyj konstruktora po lewej lub wygeneruj trening z Coachem Carterem i kliknij <b>Zapisz trening w planie</b>.</div>';
+        box.innerHTML = '<div style="font-size:13px;color:var(--btd-muted);padding:16px 0;">Brak zaplanowanych jednostek. Użyj konstruktora po lewej lub wygeneruj plan w zakładce <b>Starty</b>.</div>';
         return;
       }
       box.innerHTML = plans.map(p => `
@@ -756,7 +1173,6 @@
     }
 
     window._btdDelPlan = id => { saveP(loadP().filter(x => x.id !== id)); render(); };
-
     document.getElementById('p-save').onclick = () => {
       const steps = Array.from(document.querySelectorAll('.p-row')).map(r => ({ t: r.querySelector('.s-t').value, d: r.querySelector('.s-d').value, g: r.querySelector('.s-g').value }));
       const l = loadP();
@@ -764,68 +1180,43 @@
       saveP(l);
       render();
     };
-
-    document.getElementById('p-ai').onclick = async function runTodayAI() {
-      const b = document.getElementById('p-ai-out');
-      b.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje ostatnie obciążenia z Garmina i układa jednostkę na dziś...</div>';
-      const ans = await askCoachCarter('Zaproponuj mi 1 konkretny, optymalny trening na dziś na podstawie moich ostatnich treningów w Garminie. Podaj: 1) Nazwę jednostki, 2) Rozgrzewkę (czas i tempo/HR), 3) Część główną (dokładne odcinki i tempo/HR), 4) Schłodzenie, 5) Krótkie uzasadnienie fizjologiczne.');
-      if (ans === '__NO_KEY__') return renderKeyPromptBox(b, runTodayAI);
-      b.innerHTML = `
-        <div class="btd-ai-box">
-          <div>${ans}</div>
-          <div style="margin-top:12px;">
-            <button type="button" id="p-save-ai-direct" class="btd-v3-btn-forest">Zapisz tę propozycję Cartera w moich zaplanowanych jednostkach</button>
-          </div>
-        </div>`;
-      document.getElementById('p-save-ai-direct').onclick = () => {
-        const l = loadP();
-        l.unshift({
-          id: 'p-' + Date.now(),
-          title: 'Trening Dnia (Coach Carter AI)',
-          date: new Date().toISOString().slice(0, 10),
-          disc: document.getElementById('p-disc').value,
-          steps: [{ t: 'Rekomendacja AI', d: 'Według wytycznych', g: ans.slice(0, 260) + '...' }]
-        });
-        saveP(l);
-        render();
-      };
-    };
   }
 
-  // ================= 3. ZAKŁADKA "RUN CLUBY" =================
+  // ================= 3. ZAKŁADKA "RUN CLUBY" (ZMODERNIZOWANA) =================
   function buildClubs() {
     const view = registerTab('kluby', 'Run Cluby', () => setTimeout(render, 50));
     if (!view) return;
     const loadC = () => {
       try {
-        const raw = localStorage.getItem('btd_run_clubs_v3');
+        const raw = localStorage.getItem('btd_run_clubs_v4');
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       return [
-        { id: 'm1', dt: 'Niedziela 09:00', title: 'Wspólne długie wybieganie nad Rusałką', place: 'Poznań — Jezioro Rusałka', groups: 'Grupa A: 4:45/km (18 km) · Grupa B: 5:30/km (14 km)' }
+        { id: 'm1', dt: 'Niedziela 09:00', title: 'Long Run nad Rusałką', place: 'Poznań — Jezioro Rusałka (Polana)', groups: ['4:45/km (18 km)', '5:20/km (14 km)', '5:50/km (10 km)'], joined: true },
+        { id: 'm2', dt: 'Środa 18:30', title: 'BTD Track Night — Interwały na Cytadeli', place: 'Poznań — Park Cytadela', groups: ['4:15/km (6×1000m)', '4:45/km (5×1000m)'], joined: false }
       ];
     };
-    const saveC = d => localStorage.setItem('btd_run_clubs_v3', JSON.stringify(d));
+    const saveC = d => localStorage.setItem('btd_run_clubs_v4', JSON.stringify(d));
 
     view.innerHTML = `
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="btd-v3-kicker" style="margin-bottom:4px;">Ghost Runner (Porównanie Formy Miesiąc-do-Miesiąca) & Tablica Ustawek</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Porównaj swój aktualny kilometraż i intensywność z poprzednim 30-dniowym blokiem treningowym oraz planuj wspólne treningi grupowe.</div>
+          <div class="btd-v3-kicker" style="margin-bottom:4px;">Run Cluby · Ghost Runner & Wyzwania Miesięczne</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Ścigaj się z własną formą sprzed 30 dni, realizuj miesięczne cele BTD i organizuj wspólne treningi.</div>
         </div>
-        <button type="button" id="m-toggle-form" class="btd-v3-btn-forest">+ Dodaj ustawkę / wspólny start</button>
+        <button type="button" id="m-toggle-form" class="btd-v3-btn-forest">+ Nowa ustawka / Run Club</button>
       </div>
 
       <div id="m-form-box" class="btd-v3-card" style="display:none;border:2px solid #00423A;">
-        <div class="btd-v3-kicker">Nowa ustawka treningowa lub wspólny wyjazd na zawody</div>
+        <div class="btd-v3-kicker">Dodaj nową ustawkę lub wspólny wyjazd na zawody</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
-          <div><label class="btd-v3-label">Nazwa wydarzenia *</label><input id="m-title" class="btd-v3-input" placeholder="np. Czwartkowe interwały / Wyjazd na Półmaraton"></div>
+          <div><label class="btd-v3-label">Nazwa wydarzenia *</label><input id="m-title" class="btd-v3-input" placeholder="np. Czwartkowe interwały"></div>
           <div><label class="btd-v3-label">Termin i godzina</label><input id="m-dt" class="btd-v3-input" value="Czwartek 18:30"></div>
           <div><label class="btd-v3-label">Punkt zbiórki / Miasto</label><input id="m-place" class="btd-v3-input" placeholder="np. Poznań — Park Cytadela"></div>
-          <div><label class="btd-v3-label">Grupy tempowe / Założenia</label><input id="m-groups" class="btd-v3-input" value="Grupa A: 4:30/km · Grupa B: 5:15/km"></div>
+          <div><label class="btd-v3-label">Grupy tempowe (oddziel przecinkiem)</label><input id="m-groups" class="btd-v3-input" value="4:30/km (12 km), 5:15/km (10 km)"></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <button type="button" id="m-save" class="btd-v3-btn-forest">Zapisz na tablicy</button>
+          <button type="button" id="m-save" class="btd-v3-btn-forest">Opublikuj na tablicy</button>
           <button type="button" id="m-cancel" class="btd-v3-btn-ghost">Anuluj</button>
         </div>
       </div>
@@ -834,12 +1225,18 @@
 
       <div class="btd-v3-grid-2">
         <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Tablica Ustawek Treningowych & Wspólnych Wyjazdów</div>
-          <div id="m-table-box"></div>
+          <div class="btd-v3-kicker">Nadchodzące Ustawki & Run Cluby</div>
+          <div id="m-cards-box"></div>
         </div>
-        <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Wykres Ghost Runner: Ostatnie 30 dni vs Poprzednie 30 dni</div>
-          <div id="ghost-chart" style="height:260px;"></div>
+        <div>
+          <div class="btd-v3-card">
+            <div class="btd-v3-kicker">Wyzwania Miesięczne BTD (Ostatnie 30 dni)</div>
+            <div id="btd-challenges-box"></div>
+          </div>
+          <div class="btd-v3-card">
+            <div class="btd-v3-kicker">Pojedynek Ghost Runner (30 dni vs Poprzednie 30 dni)</div>
+            <div id="ghost-chart" style="height:230px;"></div>
+          </div>
         </div>
       </div>`;
 
@@ -851,46 +1248,73 @@
       const d30 = new Date(ref - 30 * 864e5);
       const d60 = new Date(ref - 60 * 864e5);
 
-      const rec = acts.filter(a => { const t = new Date(getActDate(a)); return t >= d30 && t <= ref; });
-      const prv = acts.filter(a => { const t = new Date(getActDate(a)); return t >= d60 && t < d30; });
+      const rec = acts.filter(a => { const t = new Date(getActDate(a) + 'T12:00:00'); return t >= d30 && t <= ref; });
+      const prv = acts.filter(a => { const t = new Date(getActDate(a) + 'T12:00:00'); return t >= d60 && t < d30; });
 
-      const kmRec = rec.reduce((s, a) => s + (parseFloat(a.km || a.dist || 0)), 0);
-      const kmPrv = prv.reduce((s, a) => s + (parseFloat(a.km || a.dist || 0)), 0);
+      const kmRec = rec.reduce((s, a) => s + parseKm(a), 0);
+      const kmPrv = prv.reduce((s, a) => s + parseKm(a), 0);
       const diff = kmRec - kmPrv;
+      const pctDiff = kmPrv > 0 ? Math.round((diff / kmPrv) * 100) : 0;
+
+      const recRuns = rec.filter(a => parseKm(a) >= 2 && (a.duration || a.h));
+      const avgPaceSec = recRuns.length
+        ? recRuns.reduce((s, a) => s + ((a.duration || (a.h * 3600)) / parseKm(a)), 0) / recRuns.length
+        : 0;
+      const avgPaceStr = avgPaceSec > 0 ? `${Math.floor(avgPaceSec/60)}:${String(Math.round(avgPaceSec%60)).padStart(2,'0')} /km` : '–';
 
       document.getElementById('ghost-kpis').innerHTML = `
-        <div class="btd-v3-kpi"><div class="btd-v3-label">Objętość (Ostatnie 30 dni)</div><div class="btd-v3-kpi-val">${kmRec.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">${rec.length} jednostek treningowych</div></div>
-        <div class="btd-v3-kpi"><div class="btd-v3-label">Ghost (Poprzednie 30 dni)</div><div class="btd-v3-kpi-val">${kmPrv.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">${prv.length} jednostek treningowych</div></div>
-        <div class="btd-v3-kpi"><div class="btd-v3-label">Bilans Miesiąc-do-Miesiąca</div><div class="btd-v3-kpi-val" style="color:${diff >= 0 ? '#10B981' : '#D97706'};">${diff >= 0 ? '+' : ''}${diff.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">Progres objętości</div></div>
-        <div class="btd-v3-kpi"><div class="btd-v3-label">Aktualna seria tygodni</div><div class="btd-v3-kpi-val">${computeStreak().streak} tyg.</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">Regularność BTD</div></div>`;
+        <div class="btd-v3-kpi"><div class="btd-v3-label">Twoje 30 dni</div><div class="btd-v3-kpi-val">${kmRec.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">${rec.length} treningów · śr. ${avgPaceStr}</div></div>
+        <div class="btd-v3-kpi"><div class="btd-v3-label">Ghost (Poprzednie 30 dni)</div><div class="btd-v3-kpi-val">${kmPrv.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">${prv.length} treningów w bazie</div></div>
+        <div class="btd-v3-kpi"><div class="btd-v3-label">Pojedynek z Ghostem</div><div class="btd-v3-kpi-val" style="color:${diff >= 0 ? '#10B981' : '#D97706'};">${diff >= 0 ? '+' : ''}${diff.toFixed(1)} km</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">${diff >= 0 ? 'Wyprzedzasz' : 'Gonisz'} siebie (${pctDiff >= 0 ? '+' : ''}${pctDiff}%)</div></div>
+        <div class="btd-v3-kpi"><div class="btd-v3-label">Seria regularności</div><div class="btd-v3-kpi-val">${computeStreak().streak} tyg.</div><div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">Bez przerwy w BTD</div></div>`;
+
+      const ch1 = Math.min(100, Math.round((kmRec / 100) * 100));
+      const ch2 = Math.min(100, Math.round((rec.length / 16) * 100));
+      document.getElementById('btd-challenges-box').innerHTML = `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>Klub 100 km / 30 dni</span><span>${kmRec.toFixed(1)} / 100 km (${ch1}%)</span></div>
+          <div class="btd-prog-track"><div class="btd-prog-fill" style="width:${ch1}%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>Regularność: 16 aktywności / 30 dni</span><span>${rec.length} / 16 (${ch2}%)</span></div>
+          <div class="btd-prog-track"><div class="btd-prog-fill" style="width:${ch2}%"></div></div>
+        </div>`;
 
       const meetups = loadC();
-      document.getElementById('m-table-box').innerHTML = meetups.length ? `
-        <table class="btd-v3-table">
-          <thead><tr><th>Termin</th><th>Wydarzenie & Miejsce</th><th>Grupy tempowe</th><th></th></tr></thead>
-          <tbody>
-            ${meetups.map(m => `
-              <tr>
-                <td><span class="btd-v3-pill" style="background:#00423A;color:#FFF;">${m.dt}</span></td>
-                <td><b>${m.title}</b><br><span style="font-size:12px;color:var(--btd-muted);">${m.place || ''}</span></td>
-                <td>${m.groups || '-'}</td>
-                <td style="text-align:right;"><button type="button" class="btd-v3-btn-danger" onclick="window._btdDelMeet('${m.id}')">Usuń</button></td>
-              </tr>`).join('')}
-          </tbody>
-        </table>` : '<div style="font-size:13px;color:var(--btd-muted);padding:12px 0;">Brak zaplanowanych ustawek.</div>';
+      document.getElementById('m-cards-box').innerHTML = meetups.length ? meetups.map(m => {
+        const grpArr = Array.isArray(m.groups) ? m.groups : String(m.groups || '').split(',').map(x => x.trim()).filter(Boolean);
+        return `
+          <div class="btd-club-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="btd-v3-pill" style="background:#00423A;color:#FFF;">${m.dt}</span>
+                ${m.joined ? '<span class="btd-v3-pill" style="background:#10B981;color:#FFF;">BIORĘ UDZIAŁ</span>' : ''}
+                <div style="font-weight:700;font-size:15px;margin-top:6px;">${m.title}</div>
+                <div style="font-size:12px;color:var(--btd-muted);margin-top:2px;">📍 ${m.place || 'Poznań'}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="${m.joined ? 'btd-v3-btn-ghost' : 'btd-v3-btn-sand'}" onclick="window._btdToggleJoin('${m.id}')">${m.joined ? 'Wypisz się' : 'Dołączam'}</button>
+                <button type="button" class="btd-v3-btn-danger" onclick="window._btdDelMeet('${m.id}')">Usuń</button>
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+              ${grpArr.map(g => `<span class="btd-v3-pill" style="background:rgba(212,178,151,0.22);color:var(--btd-ink);text-transform:none;">${g}</span>`).join('')}
+            </div>
+          </div>`;
+      }).join('') : '<div style="font-size:13px;color:var(--btd-muted);padding:12px 0;">Brak zaplanowanych ustawek. Kliknij <b>+ Nowa ustawka</b> powyżej.</div>';
 
       if (typeof echarts !== 'undefined') {
         const ch = echarts.init(document.getElementById('ghost-chart'));
         ch.setOption({
-          tooltip: { trigger: 'axis' },
-          grid: { left: 45, right: 20, top: 20, bottom: 35 },
-          xAxis: { type: 'category', data: ['Poprzednie 30 dni (Ghost)', 'Ostatnie 30 dni (Aktualnie)'] },
+          tooltip: { trigger: 'axis', formatter: p => `<b>${p[0].name}</b><br/>Objętość: <b>${p[0].value} km</b>` },
+          grid: { left: 45, right: 20, top: 24, bottom: 32, containLabel: true },
+          xAxis: { type: 'category', data: ['Poprzednie 30 dni', 'Ostatnie 30 dni'] },
           yAxis: { type: 'value', name: 'km' },
           series: [{
             type: 'bar',
             data: [
               { value: Number(kmPrv.toFixed(1)), itemStyle: { color: '#D4B297', borderRadius: [6,6,0,0] } },
-              { value: Number(kmRec.toFixed(1)), itemStyle: { color: '#00423A', borderRadius: [6,6,0,0] } }
+              { value: Number(kmRec.toFixed(1)), itemStyle: { color: isDarkMode() ? '#5C8D89' : '#00423A', borderRadius: [6,6,0,0] } }
             ],
             barMaxWidth: 56
           }]
@@ -898,6 +1322,10 @@
       }
     }
 
+    window._btdToggleJoin = id => {
+      const list = loadC().map(x => x.id === id ? Object.assign({}, x, { joined: !x.joined }) : x);
+      saveC(list); render();
+    };
     window._btdDelMeet = id => { saveC(loadC().filter(x => x.id !== id)); render(); };
     document.getElementById('m-toggle-form').onclick = () => { document.getElementById('m-form-box').style.display = 'block'; };
     document.getElementById('m-cancel').onclick = () => { document.getElementById('m-form-box').style.display = 'none'; };
@@ -905,21 +1333,260 @@
       const t = document.getElementById('m-title').value.trim();
       if (!t) return alert('Podaj nazwę wydarzenia.');
       const d = loadC();
-      d.unshift({ id: 'm-' + Date.now(), title: t, dt: document.getElementById('m-dt').value, place: document.getElementById('m-place').value, groups: document.getElementById('m-groups').value });
+      const grps = document.getElementById('m-groups').value.split(',').map(x => x.trim()).filter(Boolean);
+      d.unshift({ id: 'm-' + Date.now(), title: t, dt: document.getElementById('m-dt').value, place: document.getElementById('m-place').value, groups: grps, joined: true });
       saveC(d);
       document.getElementById('m-form-box').style.display = 'none';
       render();
     };
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    startLabelObserver();
+  function initGarminSyncBtn() {
+    const syncBtn = document.getElementById('btd-sync-garmin-btn');
+    if (syncBtn && !syncBtn.dataset.bound) {
+      syncBtn.dataset.bound = '1';
+      syncBtn.onclick = async () => {
+        const origTxt = syncBtn.textContent;
+        syncBtn.textContent = 'Pobieranie z Garmina...';
+        syncBtn.disabled = true;
+        try {
+          const res = await fetch('/api/sync-garmin', { method: 'POST' });
+          const j = await res.json();
+          if (j.ok) {
+            syncBtn.textContent = 'Gotowe! Odświeżanie...';
+            setTimeout(() => location.reload(), 600);
+          } else {
+            alert('Nie udało się pobrać z Garmina:\n' + (j.error || 'Sprawdź połączenie w pull.py'));
+            syncBtn.textContent = origTxt;
+            syncBtn.disabled = false;
+          }
+        } catch (e) {
+          alert('Błąd połączenia z serwerem: ' + e.message);
+          syncBtn.textContent = origTxt;
+          syncBtn.disabled = false;
+        }
+      };
+    }
+  }
+
+
+  // ================= NOWA NAWIGACJA UX (7 ZAKŁADEK + PODZAKŁADKI) =================
+  function buildGroupedNavigation() {
+    const nav = document.getElementById('sidebar-nav') || document.querySelector('aside nav');
+    const mainEl = document.querySelector('main');
+    if (!nav || !mainEl || nav.dataset.btdGrouped) return;
+    nav.dataset.btdGrouped = '1';
+
+    const GROUPS = [
+      {
+        id: 'grp-today', label: 'Dzisiaj',
+        subs: [
+          { id: 'tab-today', label: 'Przegląd dnia', type: 'native' },
+          { id: 'tab-calendar', label: 'Kalendarz', type: 'native' }
+        ]
+      },
+      {
+        id: 'grp-train', label: 'Trening',
+        subs: [
+          { id: 'tab-summary', label: 'Podsumowanie & Load', type: 'native' },
+          { id: 'tab-gym', label: 'Siłownia', type: 'native' },
+          { id: 'tab-maps', label: 'Mapy GPS', type: 'native' }
+        ]
+      },
+      {
+        id: 'grp-races', label: 'Starty',
+        subs: [
+          { id: 'starty', label: 'Starty & Strategia', type: 'v3' },
+          { id: 'plany', label: 'Plany', type: 'v3' }
+        ]
+      },
+      {
+        id: 'grp-health', label: 'Zdrowie',
+        subs: [
+          { id: 'tab-health', label: 'Fizjologia (PMC)', type: 'native' },
+          { id: 'tab-sleep', label: 'Sen & HRV', type: 'native' },
+          { id: 'tab-biomech', label: 'Biomechanika', type: 'native' }
+        ]
+      },
+      {
+        id: 'grp-body', label: 'Ciało',
+        subs: [
+          { id: 'tab-diet', label: 'Dieta & TDEE', type: 'native' },
+          { id: 'tab-body', label: 'Skład Ciała', type: 'native' }
+        ]
+      },
+      {
+        id: 'grp-community', label: 'Społeczność',
+        subs: [
+          { id: 'kluby', label: 'Run Cluby', type: 'v3' }
+        ]
+      },
+      {
+        id: 'grp-carter', label: 'Coach Carter',
+        subs: [
+          { id: 'tab-ai', label: 'Coach Carter', type: 'native' }
+        ]
+      }
+    ];
+
+    // Ukryj stare przyciski w sidebarze (zostawiamy je w DOM, żeby oryginalne funkcje działały)
+    Array.from(nav.children).forEach(el => { el.style.display = 'none'; });
+
+    // Utwórz pasek podzakładek w jednej linii z "Kontekst Dnia" (.top-bar)
+    let subBar = document.getElementById('btd-subnav-bar');
+    if (!subBar) {
+      subBar = document.createElement('div');
+      subBar.id = 'btd-subnav-bar';
+      const topBar = document.querySelector('.top-bar');
+      if (topBar) {
+        topBar.insertBefore(subBar, topBar.firstChild);
+      } else {
+        mainEl.parentNode.insertBefore(subBar, mainEl);
+      }
+    }
+
+    const groupBtns = {};
+    const lastActiveSub = {};
+
+    function activateSub(grp, sub) {
+      lastActiveSub[grp.id] = sub.id;
+
+      // Podświetl główny przycisk w sidebarze
+      Object.values(groupBtns).forEach(b => b.classList.remove('active'));
+      if (groupBtns[grp.id]) groupBtns[grp.id].classList.add('active');
+
+      // Renderuj podzakładki (tylko jeśli grupa ma >1 podzakładkę)
+      if (grp.subs.length > 1) {
+        subBar.style.display = 'flex';
+        subBar.innerHTML = '';
+        grp.subs.forEach(s => {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'btd-subtab-btn' + (s.id === sub.id ? ' active' : '');
+          sb.textContent = s.label;
+          sb.onclick = () => activateSub(grp, s);
+          subBar.appendChild(sb);
+        });
+      } else {
+        subBar.style.display = 'none';
+      }
+
+      // Przełącz widok
+      if (sub.type === 'v3') {
+        const t = customTabs.find(x => x.id === sub.id);
+        if (t) t.activateCustomTab();
+      } else {
+        customTabs.forEach(t => {
+          t.view.style.display = 'none';
+          t.btn.classList.remove('btd-v3-current', 'active');
+        });
+        if (typeof window.switchTab === 'function') window.switchTab(sub.id);
+      }
+
+      // Upewnij się, że aktywny przycisk w nowym sidebarze pozostaje podświetlony
+      Object.values(groupBtns).forEach(b => b.classList.remove('active'));
+      if (groupBtns[grp.id]) groupBtns[grp.id].classList.add('active');
+      syncThemeAcrossV3();
+    }
+
+    GROUPS.forEach((grp, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+      btn.textContent = grp.label;
+      if (grp.id === 'grp-carter') {
+        btn.style.marginTop = '8px';
+        btn.style.borderTop = '1px solid var(--ln)';
+        btn.style.paddingTop = '12px';
+      }
+      btn.onclick = () => {
+        const targetSubId = lastActiveSub[grp.id] || grp.subs[0].id;
+        const sub = grp.subs.find(s => s.id === targetSubId) || grp.subs[0];
+        activateSub(grp, sub);
+      };
+      nav.appendChild(btn);
+      groupBtns[grp.id] = btn;
+    });
+
+    // Zaktualizuj górną nawigację na ekranie powitalnym (Welcome Screen)
+    const welcomeNav = document.querySelector('.welcome-top-nav');
+    if (welcomeNav) {
+      welcomeNav.innerHTML = '';
+      GROUPS.forEach(grp => {
+        const wb = document.createElement('button');
+        wb.className = 'welcome-nav-btn';
+        wb.textContent = grp.label;
+        wb.onclick = () => {
+          const w = document.getElementById('welcome-screen');
+          if (w) w.classList.add('hidden');
+          activateSub(grp, grp.subs[0]);
+        };
+        welcomeNav.appendChild(wb);
+      });
+    }
+
+    // Uruchom domyślną grupę "Dzisiaj"
+    activateSub(GROUPS[0], GROUPS[0].subs[0]);
+  }
+
+  function bootV3() {
+    if (window.__btdV4Booted) return;
+    window.__btdV4Booted = true;
+    patchECharts();
+    initGarminSyncBtn();
     injectStreakBadges();
     buildStarty();
     buildPlans();
     buildClubs();
+    buildGroupedNavigation();
     findGeminiKeyAndModel();
-  });
+    setTimeout(syncThemeAcrossV3, 120);
+
+    // 5. Kalendarz: zamiana uciętych etykiet (.slice(0,16)) na pełne, czytelne nazwy
+    if (typeof window.renderCalendarTab === 'function' && !window.renderCalendarTab._btdWrapped) {
+      const origCal = window.renderCalendarTab;
+      window.renderCalendarTab = function() {
+        origCal();
+        const grid = document.getElementById('calendar-grid');
+        if (!grid || typeof A === 'undefined') return;
+        grid.querySelectorAll('.cal-cell').forEach(cell => {
+          const oc = cell.getAttribute('onclick') || '';
+          const m = oc.match(/selectCalDay\('(\d{4}-\d{2}-\d{2})'\)/);
+          if (!m) return;
+          const dStr = m[1];
+          const dayActs = A.filter(a => a.day === dStr);
+          const tags = Array.from(cell.querySelectorAll('.cal-tag')).filter(t => !t.classList.contains('plan') && !t.classList.contains('conflict') && !t.textContent.includes('🏋️'));
+          tags.forEach((tag, idx) => {
+            const a = dayActs[idx];
+            if (!a) return;
+            const fullName = a.activityName || (typeof G !== 'undefined' && G[a.g] ? G[a.g][0] : 'Trening');
+            const kmStr = a.km > 0 ? ` · ${a.km.toFixed(1).replace('.', ',')} km` : '';
+            tag.textContent = fullName + kmStr;
+          });
+        });
+      };
+      window.renderCalendarTab._btdWrapped = true;
+    }
+
+    document.addEventListener('click', e => {
+      const txt = (e.target.textContent || '').toLowerCase();
+      if (txt.includes('tryb ciemny') || txt.includes('tryb jasny')) {
+        setTimeout(() => {
+          syncThemeAcrossV3();
+          if (typeof renderHealthTab === 'function') renderHealthTab();
+          if (typeof renderSleepCharts === 'function') renderSleepCharts();
+          if (typeof renderBodyCompChart === 'function') renderBodyCompChart();
+          if (typeof renderBarChart === 'function') renderBarChart();
+        }, 80);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV3);
+  } else {
+    bootV3();
+  }
 })();
 </script>
-<!-- ================= END BTD FULL SUITE V3.3 ================= -->
+<!-- ================= END BTD FULL SUITE V4.0 ================= -->
