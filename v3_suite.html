@@ -146,6 +146,46 @@
     background: #D4B297 !important;
     color: #0E1B1C !important;
   }
+
+  /* 8. ANKIETA DOSTĘPNOŚCI I SPRZĘTU PRZED GENEROWANIEM PLANU */
+  .btd-plan-survey {
+    background: var(--btd-canvas);
+    border: 1px solid var(--btd-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .btd-day-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .btd-day-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--btd-border);
+    background: var(--btd-surface);
+    color: var(--btd-ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+  .btd-day-chip.active {
+    background: #00423A;
+    color: #FFFFFF;
+    border-color: #00423A;
+  }
+  .btd-is-dark .btd-day-chip.active {
+    background: #D4B297;
+    color: #0E1B1C;
+    border-color: #D4B297;
+  }
 </style>
 
 <script>
@@ -667,12 +707,62 @@
 
           <div class="btd-v3-card">
             <div class="btd-v3-kicker">Indywidualna Strategia Startowa & Plan Przygotowań (Coach Carter AI)</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
-              <div><label class="btd-v3-label">Docelowy start</label><input id="s-goal" class="btd-v3-input" value="Półmaraton 21.1 km"></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+              <div><label class="btd-v3-label">Kategoria zawodów</label>
+                <select id="s-cat" class="btd-v3-input">
+                  <option value="run_road">Bieg uliczny</option>
+                  <option value="run_trail">Bieg górski / Trail</option>
+                  <option value="bike_road">Kolarstwo szosowe</option>
+                  <option value="bike_mtb">Maraton MTB</option>
+                  <option value="bike_gravel">Gravel</option>
+                  <option value="hyrox">HYROX</option>
+                  <option value="runmageddon">Runmageddon</option>
+                  <option value="formoza">Formoza Challenge</option>
+                </select>
+              </div>
+              <div><label class="btd-v3-label">Nazwa / Cel startu</label><input id="s-goal" class="btd-v3-input" value="Półmaraton 21.1 km"></div>
               <div><label class="btd-v3-label">Dystans (km)</label><input id="s-dist" type="number" step="0.1" class="btd-v3-input" value="21.1"></div>
               <div><label class="btd-v3-label">Cel czasowy (min)</label><input id="s-mins" type="number" class="btd-v3-input" value="95"></div>
               <div><label class="btd-v3-label">Data zawodów</label><input id="s-date" type="date" class="btd-v3-input" value="${new Date(Date.now() + 42*864e5).toISOString().slice(0,10)}"></div>
             </div>
+            <div class="btd-plan-survey">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--btd-forest);margin-bottom:8px;">
+                Parametry planu (Dostępność & Sprzęt)
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+                <div>
+                  <label class="btd-v3-label">Ile treningów w tygodniu?</label>
+                  <select id="s-days-cnt" class="btd-v3-input">
+                    <option value="3">3 treningi / tydz.</option>
+                    <option value="4" selected>4 treningi / tydz.</option>
+                    <option value="5">5 treningów / tydz.</option>
+                    <option value="6">6 treningów / tydz.</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="btd-v3-label">Miejsce i sprzęt treningowy</label>
+                  <select id="s-equip" class="btd-v3-input">
+                    <option value="dom">Dom (hantle 2×24 kg, gumy, stepper, box, dysk)</option>
+                    <option value="silownia">Pełna siłownia + bieżnia / plener</option>
+                    <option value="hybryda" selected>Hybryda: bieganie plener + siłownia / dom</option>
+                    <option value="plener">Tylko bieganie (plener / bez sprzętu)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="btd-v3-label">W jakie dni tygodnia możesz trenować? (kliknij, aby zaznaczyć)</label>
+                <div class="btd-day-chips" id="s-avail-days">
+                  <button type="button" class="btd-day-chip" data-day="Poniedziałek">Pon</button>
+                  <button type="button" class="btd-day-chip active" data-day="Wtorek">Wt</button>
+                  <button type="button" class="btd-day-chip" data-day="Środa">Śr</button>
+                  <button type="button" class="btd-day-chip active" data-day="Czwartek">Czw</button>
+                  <button type="button" class="btd-day-chip" data-day="Piątek">Pt</button>
+                  <button type="button" class="btd-day-chip active" data-day="Sobota">Sob</button>
+                  <button type="button" class="btd-day-chip active" data-day="Niedziela">Ndz</button>
+                </div>
+              </div>
+            </div>
+
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
               <button type="button" id="s-ai-strat" class="btd-v3-btn-forest">Strategia tempa i żywienia (Carter AI)</button>
               <button type="button" id="s-ai-plan" class="btd-v3-btn-sand">Przygotuj plan treningowy pod start (Carter AI)</button>
@@ -944,17 +1034,43 @@
     let lastGoalName = '';
     let lastGoalDate = '';
 
+    const STRAT_PRESETS = {
+      run_road: { goal: 'Półmaraton 21.1 km', dist: 21.1, mins: 95, label: 'Bieg uliczny', disc: 'Bieganie', calType: 'run', spec: 'Metodologia Danielsa / Hansons, tempo min/km, strefy HR, rozkład Negative Split.' },
+      run_trail: { goal: 'Bieg górski / Trail 30 km', dist: 30.0, mins: 195, label: 'Bieg górski / Trail', disc: 'Bieganie', calType: 'run', spec: 'Zarządzanie wysiłkiem na podbiegach (GAP), technika zbiegów, kijki, nawodnienie i sód na trasie górskiej.' },
+      bike_road: { goal: 'Wyścig szosowy / Gran Fondo 100 km', dist: 100.0, mins: 165, label: 'Kolarstwo szosowe', disc: 'Rower', calType: 'bike', spec: 'Strategia watów (W / FTP) i tętna, jazda w peletonie, podaż 60-90g węglowodanów/h i elektrolitów.' },
+      bike_mtb: { goal: 'Maraton MTB 60 km', dist: 60.0, mins: 160, label: 'Maraton MTB', disc: 'Rower', calType: 'bike', spec: 'Zarządzanie mocą na sztywnych podjazdach (VO2max/próg), technika zjazdów, ciśnienie w oponach i żywienie w terenie.' },
+      bike_gravel: { goal: 'Wyścig Gravel 120 km', dist: 120.0, mins: 240, label: 'Gravel', disc: 'Rower', calType: 'bike', spec: 'Równa moc wytrzymałościowa (Sweet Spot / Z2-Z3), dobór ciśnienia w oponach, strategia odżywiania na długim dystansie.' },
+      hyrox: { goal: 'HYROX Open / Pro (8×1 km + 8 stacji)', dist: 8.0, mins: 70, label: 'HYROX', disc: 'Bieganie', calType: 'run-hard', spec: 'Pacing 8×1000m (compromised running) oraz taktyka na stacjach: SkiErg, Sled Push/Pull, Burpee Broad Jumps, Rowing, Farmers Carry, Sandbag Lunges, Wall Balls.' },
+      runmageddon: { goal: 'Runmageddon Classic / Hardcore', dist: 12.0, mins: 95, label: 'Runmageddon', disc: 'Bieganie', calType: 'run-hard', spec: 'Wytrzymałość chwytu i przedramion (multirigi), bieganie interwałowe między przeszkodami, ekonomia sił na karnych burpees.' },
+      formoza: { goal: 'Formoza Challenge (Bieg przeszkodowy)', dist: 10.0, mins: 80, label: 'Formoza Challenge', disc: 'Bieganie', calType: 'run-hard', spec: 'Wytrzymałość siłowa z obciążeniem, pokonywanie przeszkód terenowych i wodnych, kontrola tętna po przeszkodach.' }
+    };
+
+    const sCatEl = document.getElementById('s-cat');
+    if (sCatEl) {
+      sCatEl.onchange = () => {
+        const p = STRAT_PRESETS[sCatEl.value];
+        if (!p) return;
+        document.getElementById('s-goal').value = p.goal;
+        document.getElementById('s-dist').value = p.dist;
+        document.getElementById('s-mins').value = p.mins;
+      };
+    }
+
     document.getElementById('s-ai-strat').onclick = async function runStrat() {
       const out = document.getElementById('s-out');
-      out.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje dane i buduje strategię startową...</div>';
+      const catKey = document.getElementById('s-cat')?.value || 'run_road';
+      const catInfo = STRAT_PRESETS[catKey] || STRAT_PRESETS.run_road;
+      out.innerHTML = `<div class="btd-ai-box">Coach Carter analizuje Twoje dane i buduje strategię (${catInfo.label})...</div>`;
       const goalDate = document.getElementById('s-date').value;
-      const prompt = `Przygotuj profesjonalną strategię tempa, tętna i żywienia (żele, węglowodany/h, nawodnienie) na zawody: ${document.getElementById('s-goal').value} (${document.getElementById('s-dist').value} km, cel ${document.getElementById('s-mins').value} min), zaplanowane na ${goalDate}.
+      const prompt = `Przygotuj profesjonalną strategię startową, rozkładu sił/tempa/mocy, tętna i żywienia (żele, węglowodany/h, nawodnienie, elektrolity) dla dyscypliny: ${catInfo.label}.
+Zawody / cel: ${document.getElementById('s-goal').value} (dystans: ${document.getElementById('s-dist').value} km, cel czasowy: ${document.getElementById('s-mins').value} min), data startu: ${goalDate}.
+Specyfika dyscypliny do uwzględnienia: ${catInfo.spec}
 Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown) o strukturze:
 {
-  "summary": "Krótkie, motywujące podsumowanie gotowości startowej (2-3 zdania)",
-  "pacing_strategy": "Jak rozłożyć siły na poszczególnych kilometrach / fazach wyścigu",
-  "nutrition_strategy": "Dokładny harmonogram żeli energetycznych i nawodnienia (np. co ile km / minut)",
-  "key_rules": ["Zasada 1", "Zasada 2", "Zasada 3"]
+  "summary": "Krótkie, motywujące podsumowanie gotowości startowej pod tę konkretną dyscyplinę (2-3 zdania)",
+  "pacing_strategy": "Jak rozłożyć siły / tempo / waty / stacje na poszczególnych etapach lub kilometrach wyścigu",
+  "nutrition_strategy": "Dokładny harmonogram żeli energetycznych, węglowodanów i nawodnienia (np. co ile km / minut)",
+  "key_rules": ["Zasada taktyczna 1", "Zasada taktyczna 2", "Zasada taktyczna 3"]
 }`;
       const ans = await askCoachCarter(prompt);
       if (ans === '__NO_KEY__') return renderKeyPromptBox(out, runStrat);
@@ -977,19 +1093,46 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
       }
     };
 
+    document.querySelectorAll('#s-avail-days .btd-day-chip').forEach(ch => {
+      ch.onclick = () => {
+        ch.classList.toggle('active');
+        const activeCount = document.querySelectorAll('#s-avail-days .btd-day-chip.active').length;
+        const cntSel = document.getElementById('s-days-cnt');
+        if (cntSel && activeCount >= 3 && activeCount <= 6) cntSel.value = String(activeCount);
+      };
+    });
+
     document.getElementById('s-ai-plan').onclick = async function runPlan() {
       const out = document.getElementById('s-out');
       lastGoalName = document.getElementById('s-goal').value;
       lastGoalDate = document.getElementById('s-date').value;
 
-      out.innerHTML = '<div class="btd-ai-box">Coach Carter oblicza liczbę tygodni i projektuje plan przygotowań...</div>';
+      const daysCount = document.getElementById('s-days-cnt')?.value || '4';
+      const equipMap = {
+        dom: 'Trening w domu (hantle do 2x24 kg, gumy oporowe, stepper, skrzynia/box, dysk równoważny) + bieganie plenerowe',
+        silownia: 'Pełny dostęp do siłowni (maszyny Leg Curl/Press, sztanga, bieżnia mechaniczna) + plener',
+        hybryda: 'Hybryda: bieganie w plenerze + siłownia oraz ćwiczenia uzupełniające w domu',
+        plener: 'Wyłącznie bieganie w plenerze (bez sprzętu siłowego)'
+      };
+      const equipKey = document.getElementById('s-equip')?.value || 'hybryda';
+      const equipDesc = equipMap[equipKey] || equipMap.hybryda;
+      const selectedDays = Array.from(document.querySelectorAll('#s-avail-days .btd-day-chip.active')).map(b => b.dataset.day);
+      const daysListStr = selectedDays.length ? selectedDays.join(', ') : 'dowolne ' + daysCount + ' dni w tygodniu';
+
+      out.innerHTML = '<div class="btd-ai-box">Coach Carter dopasowuje obciążenie pod Twój grafik (' + daysCount + ' dni/tydz.) i sprzęt...</div>';
 
       const today = new Date();
       const targetD = new Date(lastGoalDate);
       const diffDays = Math.max(7, Math.ceil((targetD - today) / (1000 * 60 * 60 * 24)));
       const calcWeeks = Math.min(12, Math.max(3, Math.floor(diffDays / 7)));
 
-      const prompt = `Ułóż profesjonalny, merytoryczny plan treningowy (zgodny z metodologią Jacka Danielsa i Hansons) przygotowujący do zawodów: ${lastGoalName} (cel ${document.getElementById('s-mins').value} min), na dzień ${lastGoalDate}.
+      const catKey = document.getElementById('s-cat')?.value || 'run_road';
+      const catInfo = STRAT_PRESETS[catKey] || STRAT_PRESETS.run_road;
+      const prompt = `Ułóż profesjonalny, merytoryczny plan treningowy dla dyscypliny: ${catInfo.label} (specyfika: ${catInfo.spec}), przygotowujący do zawodów: ${lastGoalName} (dystans ${document.getElementById('s-dist').value} km, cel ${document.getElementById('s-mins').value} min), na dzień ${lastGoalDate}.
+WAŻNE OGRANICZENIA ZAWODNIKA (ANKIETA DOSTĘPNOŚCI I SPRZĘTU):
+- Liczba jednostek treningowych w tygodniu: dokładnie ${daysCount} treningi (pozostałe dni wpisz jako "Regeneracja / Wolne").
+- Dostępne dni tygodnia na trening: ${daysListStr} (planuj jednostki wyłącznie w te wybrane dni!).
+- Dostępny sprzęt i miejsce: ${equipDesc} — dobierz ćwiczenia uzupełniające i akcenty ściśle pod ten sprzęt oraz dostosuj łączny tygodniowy ładunek (Load) do ${daysCount} jednostek.
 Plan musi dokładnie uwzględniać ${calcWeeks} tygodni przygotowań.
 Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown) o strukturze:
 {
@@ -1050,7 +1193,7 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
                 id: 'p-start-' + Date.now() + '-' + idx,
                 title: `${lastGoalName} — ${w.week_title}`,
                 date: new Date(Date.now() + idx * 7 * 864e5).toISOString().slice(0, 10),
-                disc: 'Bieganie',
+                disc: catInfo.disc,
                 steps: (w.days || []).map(d => ({ t: d.day, d: d.workout, g: d.purpose }))
               });
             });
@@ -1077,11 +1220,12 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
                 const dayOffset = dayMap[d.day] || (dIdx + 1);
                 const itemDate = new Date(weekStartDate);
                 itemDate.setDate(itemDate.getDate() + dayOffset - 1);
-                const isHard = /interwał|próg|tempo|start/i.test(d.workout);
+                const isHard = /interwał|próg|tempo|start|hyrox|sled|interw/i.test(d.workout);
+                const resolvedCalType = catInfo.calType === 'bike' ? 'bike' : (isHard ? 'run-hard' : catInfo.calType);
                 calPlans.push({
                   id: Date.now() + added,
                   date: itemDate.toISOString().slice(0, 10),
-                  type: isHard ? 'run-hard' : 'run',
+                  type: resolvedCalType,
                   name: `${d.workout} (${lastGoalName})`,
                   load: isHard ? 140 : 85
                 });
