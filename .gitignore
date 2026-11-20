@@ -14,3 +14,5 @@ dashboard.html
 # Systemowe
 .DS_Store
 Thumbs.db
+
+data/token.json
