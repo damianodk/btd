@@ -123,6 +123,26 @@ def logout():
     return redirect(url_for("login"))
 
 
+@app.route("/manifest.json")
+def pwa_manifest():
+    return jsonify({
+        "name": "BTD Performance OS",
+        "short_name": "BTD OS",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0E1B1C",
+        "theme_color": "#00423A",
+        "orientation": "portrait-primary",
+        "icons": [
+            {
+                "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%2300423A'/%3E%3Ctext x='96' y='124' text-anchor='middle' fill='%23D4B297' font-family='Georgia,serif' font-size='84' font-weight='bold'%3Ebtd%3C/text%3E%3C/svg%3E",
+                "sizes": "192x192",
+                "type": "image/svg+xml"
+            }
+        ]
+    })
+
+
 @app.route("/api/health")
 def api_health():
     return jsonify({"status": "ok", "supabase_connected": bool(SUPABASE_URL and SUPABASE_KEY)})
@@ -179,6 +199,10 @@ def dashboard():
     )
 
     fonts_head = (
+        '<link rel="manifest" href="/manifest.json">'
+        '<meta name="theme-color" content="#00423A">'
+        '<meta name="apple-mobile-web-app-capable" content="yes">'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:'
         'ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:'
         'ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">'

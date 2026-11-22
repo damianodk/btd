@@ -186,6 +186,116 @@
     color: #0E1B1C;
     border-color: #D4B297;
   }
+
+  /* 9. STUDIO KART 9:16 PREMIUM (LASER GPS + MOTYWY + LAPS) */
+  #btd-card-studio-overlay {
+    position: fixed; inset: 0; background: rgba(7, 12, 13, 0.86); backdrop-filter: blur(8px);
+    z-index: 99999; display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .btd-card-studio-modal {
+    background: var(--btd-surface, #142425); border: 1px solid var(--btd-border, #294138);
+    border-radius: 16px; max-width: 920px; width: 100%; max-height: 94vh; overflow-y: auto;
+    display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 24px;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.65); color: var(--btd-ink, #F7F6F2);
+  }
+  @media (max-width: 820px) { .btd-card-studio-modal { grid-template-columns: 1fr; } }
+  .btd-card-preview-wrap {
+    display: flex; align-items: center; justify-content: center;
+    background: #070B0C; border-radius: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  #btd-card-preview-canvas {
+    width: 100%; max-width: 310px; height: auto; aspect-ratio: 9 / 16;
+    border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.6); display: block;
+  }
+  .btd-theme-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  .btd-theme-opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px; border-radius: 10px; border: 1px solid var(--btd-border, #294138);
+    background: var(--btd-canvas, #0E1B1C); color: var(--btd-ink, #F7F6F2);
+    cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.15s ease; text-align: left;
+  }
+  .btd-theme-opt.active { border-color: #D4B297; box-shadow: 0 0 0 2px rgba(212,178,151,0.28); }
+  .btd-theme-swatches { display: flex; gap: 5px; }
+  .btd-theme-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
+  .btd-studio-toggle {
+    display: flex; align-items: center; justify-content: space-between; padding: 11px 14px;
+    border-radius: 10px; border: 1px solid var(--btd-border, #294138); background: var(--btd-canvas, #0E1B1C);
+    font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px;
+  }
+
+  /* ================= 10. 4 MOTYWY KOLORYSTYCZNE (NASA SPACE GREY & VOLCANO BLACK) ================= */
+  body.theme-nasa {
+    --bg: #0B0E14 !important; --card: #151A23 !important; --card-hover: #1C2331 !important; --ln: #263042 !important;
+    --text-main: #E6EDF3 !important; --text-mut: #94A3B8 !important; --text-dim: #7D8590 !important;
+    --accent-primary: #7DD3FC !important; --accent-secondary: #1E293B !important; --accent-tertiary: #7DD3FC !important;
+  }
+  body.theme-nasa .nav-btn.active, body.theme-nasa .btd-subtab-btn.active { background: #7DD3FC !important; color: #0B0E14 !important; }
+  body.theme-nasa .btd-v3-view, body.theme-nasa .btd-streak-banner {
+    --btd-surface: #151A23 !important; --btd-canvas: #0B0E14 !important; --btd-ink: #E6EDF3 !important;
+    --btd-muted: #94A3B8 !important; --btd-border: #263042 !important; --btd-forest: #7DD3FC !important;
+  }
+  body.theme-nasa .btd-v3-kicker, body.theme-nasa .btd-v3-kpi-val { color: #7DD3FC !important; }
+  body.theme-nasa .verdict-banner, body.theme-nasa .coach-insight { background: linear-gradient(135deg, #0B0E14, #1A2333) !important; border-left-color: #7DD3FC !important; }
+
+  body.theme-volcano {
+    --bg: #FFFFFF !important; --card: #F6F7F8 !important; --card-hover: #ECEEF0 !important; --ln: #E0E2E6 !important;
+    --text-main: #121212 !important; --text-mut: #55575A !important; --text-dim: #76787C !important;
+    --accent-primary: #121212 !important; --accent-secondary: #3A3C40 !important; --accent-tertiary: #121212 !important;
+  }
+  body.theme-volcano .nav-btn.active, body.theme-volcano .btd-subtab-btn.active { background: #121212 !important; color: #FFFFFF !important; }
+  body.theme-volcano .btd-v3-view, body.theme-volcano .btd-streak-banner {
+    --btd-surface: #F6F7F8 !important; --btd-canvas: #FFFFFF !important; --btd-ink: #121212 !important;
+    --btd-muted: #55575A !important; --btd-border: #E0E2E6 !important; --btd-forest: #121212 !important;
+  }
+  body.theme-volcano .btd-v3-kicker, body.theme-volcano .btd-v3-kpi-val { color: #121212 !important; }
+  body.theme-volcano .btd-v3-btn-forest, body.theme-volcano button.btn-primary { background: #121212 !important; color: #FFFFFF !important; border-color: #121212 !important; }
+  body.theme-volcano .verdict-banner, body.theme-volcano .coach-insight { background: linear-gradient(135deg, #121212, #262626) !important; border-left-color: #D4B297 !important; }
+
+  /* ================= 11. MOBILE WEB / PWA & DOLNA NAWIGACJA ================= */
+  #btd-mobile-bottom-nav, #btd-mobile-more-drawer { display: none; }
+  @media (max-width: 768px) {
+    body { flex-direction: column !important; height: auto !important; overflow-y: auto !important; padding-bottom: 74px !important; }
+    aside { display: none !important; }
+    .content-wrapper { padding: 12px 14px 80px !important; overflow: visible !important; }
+    .grid2, .grid3, .btd-v3-grid-2, .btd-v3-grid-equal { grid-template-columns: 1fr !important; }
+    .top-bar { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+    .top-bar .global-date { margin-left: 0 !important; justify-content: space-between !important; }
+    #btd-subnav-bar { width: 100% !important; overflow-x: auto !important; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; }
+    .btd-subtab-btn { white-space: nowrap !important; flex-shrink: 0 !important; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    .welcome-top-nav { left: 16px !important; right: 16px !important; gap: 12px !important; }
+
+    #btd-mobile-bottom-nav {
+      display: flex !important; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: var(--card, #FFFFFF); border-top: 1px solid var(--ln, #E2E0D8);
+      z-index: 9000; justify-content: space-around; align-items: center; padding: 4px 6px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+    }
+    .btd-mob-btn {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      background: transparent !important; border: none !important; color: var(--text-mut, #5C6662) !important;
+      font-size: 10.5px !important; font-weight: 700 !important; padding: 6px 2px !important; cursor: pointer;
+    }
+    .btd-mob-btn.active { color: var(--accent-primary, #00423A) !important; }
+    .btd-mob-ico { font-size: 17px; line-height: 1; }
+
+    #btd-mobile-more-drawer {
+      position: fixed; bottom: 68px; left: 12px; right: 12px; background: var(--card, #FFFFFF);
+      border: 1px solid var(--ln, #E2E0D8); border-radius: 14px; padding: 14px; z-index: 9001;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35); flex-direction: column; gap: 8px;
+    }
+    #btd-mobile-more-drawer.open { display: flex !important; }
+  }
+
+  /* ================= 12. KARTY INNOWACJI (HYBRID FATIGUE, TAPER, FUELING) ================= */
+  .btd-inno-card {
+    background: var(--card, #FFFFFF); border: 1px solid var(--ln, #E2E0D8);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  }
+  .btd-meter-row { margin-bottom: 12px; }
+  .btd-meter-hd { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+  .btd-meter-track { height: 10px; background: var(--ln, #E2E0D8); border-radius: 99px; overflow: hidden; }
+  .btd-meter-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
 </style>
 
 <script>
@@ -193,8 +303,11 @@
   const customTabs = [];
 
   function isDarkMode() {
-    if (document.body.classList.contains('dark-mode') || document.body.classList.contains('dark')) return true;
-    if (localStorage.getItem('bdt_theme') === 'dark') return true;
+    if (document.body.classList.contains('theme-volcano')) return false;
+    if (document.body.classList.contains('theme-nasa') || document.body.classList.contains('dark-mode') || document.body.classList.contains('dark')) return true;
+    const savedTh = localStorage.getItem('btd_theme_v5') || localStorage.getItem('bdt_theme');
+    if (savedTh === 'nasa-dark' || savedTh === 'forest-dark' || savedTh === 'dark') return true;
+    if (savedTh === 'volcano-light' || savedTh === 'forest-light' || savedTh === 'light') return false;
     const bg = window.getComputedStyle(document.body).backgroundColor || '';
     const m = bg.match(/\d+/g);
     if (m && m.length >= 3) {
@@ -649,7 +762,7 @@
     };
     const saveRaces = list => localStorage.setItem('btd_races_library', JSON.stringify(list));
 
-    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [], editingId = null;
+    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [], garminActId = null, editingId = null;
     const view = registerTab('starty', 'Starty', () => setTimeout(() => { render(); if (map) map.invalidateSize(); }, 60));
     if (!view) return;
 
@@ -813,6 +926,7 @@
       if (!opt || !opt.dataset.act) return;
       const a = JSON.parse(opt.dataset.act);
       garminCoords = extractCoords(a);
+      garminActId = a.id || null;
       document.getElementById('r-name').value = a.activityName || a.name || '';
       document.getElementById('r-date').value = getActDate(a) || '';
       const km = parseKm(a);
@@ -831,65 +945,510 @@
       } else if (r.lat && r.lng) map.setView([r.lat, r.lng], 13);
     }
 
-    function shareCard(r) {
-      const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
-      const ctx = c.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, '#0E1B1C'); grad.addColorStop(0.5, '#112625'); grad.addColorStop(1, '#091314');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+    function resolveRaceSplits(r) {
+      let rawSplits = null;
+      if (typeof D !== 'undefined' && D && D.splits) {
+        if (r.garmin_act_id && D.splits[String(r.garmin_act_id)]) {
+          rawSplits = D.splits[String(r.garmin_act_id)];
+        } else {
+          const matchAct = getActs().find(a =>
+            (getActDate(a) === r.event_date && parseKm(a) > 0) ||
+            (a.activityName && r.event_name && a.activityName.toLowerCase() === r.event_name.toLowerCase())
+          );
+          if (matchAct && D.splits[String(matchAct.id)]) {
+            rawSplits = D.splits[String(matchAct.id)];
+          }
+        }
+      }
+      if (Array.isArray(rawSplits) && rawSplits.length > 0) {
+        return {
+          isReal: true,
+          laps: rawSplits.map((l, idx) => {
+            const pMin = l.v > 0 ? 60 / (l.v * 3.6) : (l.d > 0 && l.t > 0 ? (l.t / 60) / (l.d / 1000) : null);
+            const m = pMin ? Math.floor(pMin) : 0;
+            const s = pMin ? Math.round((pMin - m) * 60) : 0;
+            const paceStr = pMin ? `${s === 60 ? m + 1 : m}:${String(s === 60 ? 0 : s).padStart(2, '0')}` : '–';
+            return {
+              label: `KM ${idx + 1}`,
+              paceMin: pMin || 5.0,
+              paceStr,
+              hr: l.hr ? Math.round(l.hr) : null
+            };
+          })
+        };
+      }
+      // Fallback: estymowane międzyczasy na bazie dystansu i wyniku netto
+      const distNum = parseFloat(String(r.distance_label || '').replace(',', '.')) || 0;
+      const parts = String(r.official_result_str || '').split(':').map(Number);
+      let totalSec = 0;
+      if (parts.length === 3 && !parts.some(isNaN)) totalSec = parts[0] * 3600 + parts[1] * 60 + parts[2];
+      else if (parts.length === 2 && !parts.some(isNaN)) totalSec = parts[0] * 60 + parts[1];
+      if (distNum >= 1 && totalSec > 60) {
+        const avgSecKm = totalSec / distNum;
+        const count = Math.min(10, Math.max(3, Math.round(distNum)));
+        const stepKm = distNum > 10 ? Math.round(distNum / 5) : 1;
+        const laps = [];
+        for (let i = 1; i <= (distNum > 10 ? 5 : count); i++) {
+          const kmMark = distNum > 10 ? Math.min(Math.round(distNum), i * stepKm) : i;
+          const drift = (i - 3) * -1.5; // delikatny negative split
+          const sec = Math.max(150, avgSecKm + drift);
+          const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+          laps.push({
+            label: `KM ${kmMark}`,
+            paceMin: sec / 60,
+            paceStr: `${s === 60 ? m + 1 : m}:${String(s === 60 ? 0 : s).padStart(2, '0')}`,
+            hr: null
+          });
+        }
+        return { isReal: false, laps };
+      }
+      return { isReal: false, laps: [] };
+    }
 
-      ctx.fillStyle = '#00423A'; ctx.fillRect(70, 80, 940, 16);
-      ctx.fillStyle = '#D4B297'; ctx.font = 'bold 96px Georgia, serif'; ctx.fillText('btd', 80, 200);
-      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 24px "IBM Plex Sans", sans-serif'; ctx.fillText('PERSONAL PERFORMANCE OS · PASZPORT STARTOWY', 80, 250);
+    function drawPremiumCard(canvas, r, opts) {
+      const FORMATS = {
+        '9:16': { w: 1080, h: 1920 },
+        '4:5':  { w: 1080, h: 1350 },
+        '1:1':  { w: 1080, h: 1080 },
+        '16:9': { w: 1920, h: 1080 }
+      };
+      const fmt = FORMATS[opts.format] || FORMATS['9:16'];
+      const W = fmt.w, H = fmt.h;
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const ctx = canvas.getContext('2d');
+      const isWide = W > H;
+      const isCompact = H <= 1100;
 
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 52px "IBM Plex Sans", sans-serif';
-      const lines = r.event_name.length > 26 ? [r.event_name.slice(0, 26), r.event_name.slice(26, 54)] : [r.event_name];
-      lines.forEach((l, i) => ctx.fillText(l, 80, 365 + (i * 64)));
+      const THEMES = {
+        forest: {
+          bg1: '#0A1617', bg2: '#0F2423', bg3: '#071011',
+          panelBg: 'rgba(14, 30, 30, 0.72)', panelBorder: 'rgba(212, 178, 151, 0.28)',
+          gridColor: 'rgba(116, 168, 146, 0.08)', accent: '#D4B297', secondary: '#74A892',
+          laserOuter: 'rgba(116, 168, 146, 0.24)', laserMid: 'rgba(212, 178, 151, 0.65)', laserCore: '#FFF5EB',
+          textMain: '#F7F6F2', textMuted: '#93A6A2', startDot: '#10B981', endDot: '#D4B297',
+          badgeBg: 'rgba(0, 66, 58, 0.9)', badgeFg: '#D4B297'
+        },
+        nasa: {
+          bg1: '#080B10', bg2: '#121824', bg3: '#06080C',
+          panelBg: 'rgba(18, 24, 36, 0.74)', panelBorder: 'rgba(125, 211, 252, 0.28)',
+          gridColor: 'rgba(148, 163, 184, 0.08)', accent: '#7DD3FC', secondary: '#94A3B8',
+          laserOuter: 'rgba(56, 189, 248, 0.26)', laserMid: 'rgba(125, 211, 252, 0.70)', laserCore: '#F0F9FF',
+          textMain: '#F1F5F9', textMuted: '#8B949E', startDot: '#34D399', endDot: '#38BDF8',
+          badgeBg: 'rgba(30, 41, 59, 0.95)', badgeFg: '#7DD3FC'
+        },
+        volcano: {
+          bg1: '#050505', bg2: '#111111', bg3: '#000000',
+          panelBg: 'rgba(16, 16, 16, 0.78)', panelBorder: 'rgba(255, 255, 255, 0.18)',
+          gridColor: 'rgba(255, 255, 255, 0.055)', accent: '#FFFFFF', secondary: '#D4B297',
+          laserOuter: 'rgba(212, 178, 151, 0.22)', laserMid: 'rgba(255, 255, 255, 0.65)', laserCore: '#FFFFFF',
+          textMain: '#FFFFFF', textMuted: '#8E8E93', startDot: '#22C55E', endDot: '#FFFFFF',
+          badgeBg: 'rgba(255, 255, 255, 0.14)', badgeFg: '#FFFFFF'
+        },
+        white: {
+          bg1: '#FFFFFF', bg2: '#F4F5F7', bg3: '#EAECEF',
+          panelBg: 'rgba(255, 255, 255, 0.84)', panelBorder: 'rgba(18, 18, 18, 0.16)',
+          gridColor: 'rgba(18, 18, 18, 0.05)', accent: '#121212', secondary: '#00423A',
+          laserOuter: 'rgba(0, 66, 58, 0.18)', laserMid: 'rgba(0, 66, 58, 0.55)', laserCore: '#121212',
+          textMain: '#121212', textMuted: '#5C6662', startDot: '#059669', endDot: '#121212',
+          badgeBg: '#121212', badgeFg: '#FFFFFF'
+        },
+        cyber: {
+          bg1: '#040B0A', bg2: '#091E1B', bg3: '#020606',
+          panelBg: 'rgba(6, 22, 19, 0.75)', panelBorder: 'rgba(16, 185, 129, 0.32)',
+          gridColor: 'rgba(16, 185, 129, 0.08)', accent: '#10B981', secondary: '#D4B297',
+          laserOuter: 'rgba(16, 185, 129, 0.30)', laserMid: 'rgba(52, 211, 153, 0.72)', laserCore: '#ECFDF5',
+          textMain: '#F0FDF4', textMuted: '#6EE7B7', startDot: '#D4B297', endDot: '#10B981',
+          badgeBg: 'rgba(16, 185, 129, 0.18)', badgeFg: '#34D399'
+        }
+      };
 
-      ctx.fillStyle = '#D4B297'; ctx.font = '600 32px "IBM Plex Sans", sans-serif';
-      ctx.fillText(`${r.city || 'Polska'}  ·  ${r.event_date}`, 80, 380 + (lines.length * 64));
+      const th = THEMES[opts.theme] || THEMES.forest;
 
-      ctx.fillStyle = 'rgba(20, 36, 37, 0.9)'; ctx.strokeStyle = '#294138'; ctx.lineWidth = 3;
-      ctx.fillRect(80, 560, 920, 620); ctx.strokeRect(80, 560, 920, 620);
+      // 1. Tło: zdjęcie / wideo LUB gradient
+      if (opts.mediaEl && (opts.mediaType === 'image' || (opts.mediaType === 'video' && opts.mediaEl.readyState >= 2))) {
+        const mw = opts.mediaType === 'video' ? opts.mediaEl.videoWidth : opts.mediaEl.naturalWidth;
+        const mh = opts.mediaType === 'video' ? opts.mediaEl.videoHeight : opts.mediaEl.naturalHeight;
+        if (mw && mh) {
+          const scale = Math.max(W / mw, H / mh);
+          const dw = mw * scale, dh = mh * scale;
+          ctx.drawImage(opts.mediaEl, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          ctx.fillStyle = `rgba(0, 0, 0, ${opts.dimming != null ? opts.dimming : 0.48})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, th.bg1); bgGrad.addColorStop(0.5, th.bg2); bgGrad.addColorStop(1, th.bg3);
+        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+        const glowGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.45, Math.min(W, H) * 0.52);
+        glowGrad.addColorStop(0, th.laserOuter); glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glowGrad; ctx.fillRect(0, 0, W, H);
+      }
+
+      // Siatka tła (dla stylu topo lub bez media)
+      if (opts.mapStyle === 'topo' || (!opts.mediaEl && opts.mapStyle !== 'clean')) {
+        ctx.strokeStyle = th.gridColor; ctx.lineWidth = 1;
+        for (let gx = 60; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 60; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      }
+
+      const pad = isCompact ? 52 : 68;
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(pad, pad, W - pad * 2, 4);
+
+      // 2. Nagłówek
+      ctx.fillStyle = th.accent;
+      ctx.font = `bold ${isCompact ? 66 : 84}px "Source Serif 4", Georgia, serif`;
+      ctx.fillText('btd', pad, pad + (isCompact ? 76 : 98));
+
+      ctx.fillStyle = th.textMuted;
+      ctx.font = `700 ${isCompact ? 18 : 20}px "IBM Plex Sans", sans-serif`;
+      const tagText = (opts.tagline || 'PERFORMANCE OS  ·  TELEMETRY PASSPORT').toUpperCase();
+      ctx.fillText(tagText, pad + (isCompact ? 130 : 162), pad + (isCompact ? 54 : 72));
+      ctx.fillStyle = th.secondary;
+      ctx.font = `600 ${isCompact ? 17 : 19}px "IBM Plex Sans", sans-serif`;
+      ctx.fillText(`${(r.city || 'POLSKA').toUpperCase()}  //  ${r.event_date || ''}`, pad + (isCompact ? 130 : 162), pad + (isCompact ? 80 : 102));
+
+      const catLabel = (META[r.event_type]?.label || 'ZAWODY').toUpperCase();
+      ctx.font = '700 18px "IBM Plex Sans", sans-serif';
+      const catW = ctx.measureText(catLabel).width + 34;
+      ctx.fillStyle = th.badgeBg;
+      ctx.fillRect(W - pad - catW, pad + 38, catW, 40);
+      ctx.fillStyle = th.badgeFg;
+      ctx.fillText(catLabel, W - pad - catW + 17, pad + 64);
+
+      // 3. Tytuł
+      const titleY = pad + (isCompact ? 138 : 178);
+      ctx.fillStyle = th.textMain;
+      ctx.font = `bold ${isCompact ? 42 : 52}px "IBM Plex Sans", sans-serif`;
+      ctx.fillText(String(r.event_name || 'Start BTD').slice(0, 36), pad, titleY);
+
+      // 4. Obszar Mapy GPS + Laps
+      const mapTop = titleY + 26;
+      const dockH = isCompact ? 220 : 340;
+      const mapH = H - mapTop - dockH - pad - 24;
+      const splitsInfo = opts.showLaps ? resolveRaceSplits(r) : { laps: [] };
+      const hasLapsPanel = opts.showLaps && splitsInfo.laps.length > 0;
+
+      const mapBoxX = pad;
+      const mapBoxW = hasLapsPanel ? Math.round((W - pad * 2) * (isWide ? 0.64 : 0.60)) : (W - pad * 2);
+
+      if (opts.mapStyle !== 'clean') {
+        ctx.fillStyle = th.panelBg;
+        ctx.strokeStyle = th.panelBorder;
+        ctx.lineWidth = 2;
+        ctx.fillRect(mapBoxX, mapTop, mapBoxW, mapH);
+        ctx.strokeRect(mapBoxX, mapTop, mapBoxW, mapH);
+
+        const chLen = 20;
+        ctx.strokeStyle = th.accent; ctx.lineWidth = 3;
+        [[mapBoxX, mapTop, 1, 1], [mapBoxX + mapBoxW, mapTop, -1, 1], [mapBoxX, mapTop + mapH, 1, -1], [mapBoxX + mapBoxW, mapTop + mapH, -1, -1]]
+          .forEach(([cx, cy, dx, dy]) => { ctx.beginPath(); ctx.moveTo(cx, cy + dy * chLen); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * chLen, cy); ctx.stroke(); });
+      }
 
       const coords = r.route_coords || [];
       if (coords.length > 1) {
         const lats = coords.map(pt => pt[0]), lngs = coords.map(pt => pt[1]);
         const minLat = Math.min(...lats), maxLat = Math.max(...lats);
         const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-        const dLat = (maxLat - minLat) || 0.001, dLng = (maxLng - minLng) || 0.001;
+        const dLat = (maxLat - minLat) || 0.0005, dLng = (maxLng - minLng) || 0.0005;
 
-        ctx.strokeStyle = '#D4B297'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.beginPath();
-        coords.forEach((pt, idx) => {
-          const x = 150 + ((pt[1] - minLng) / dLng) * 780;
-          const y = 1110 - ((pt[0] - minLat) / dLat) * 480;
-          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
+        const padIn = isCompact ? 42 : 64;
+        const scale = Math.min((mapBoxW - padIn * 2) / dLng, (mapH - padIn * 2) / dLat) * (opts.routeScale || 1.0);
+        const offsetX = mapBoxX + (mapBoxW - dLng * scale) / 2;
+        const offsetY = mapTop + (mapH - dLat * scale) / 2;
+        const toXY = pt => [offsetX + (pt[1] - minLng) * scale, offsetY + dLat * scale - (pt[0] - minLat) * scale];
+
+        const tracePath = () => {
+          ctx.beginPath();
+          coords.forEach((pt, idx) => { const [x, y] = toXY(pt); if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        };
+
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (opts.mapStyle === 'laser' || opts.mapStyle === 'clean') {
+          ctx.save();
+          ctx.shadowColor = th.accent; ctx.shadowBlur = 32;
+          ctx.strokeStyle = th.laserOuter; ctx.lineWidth = 24; tracePath(); ctx.stroke();
+          ctx.shadowBlur = 14; ctx.strokeStyle = th.laserMid; ctx.lineWidth = 9; tracePath(); ctx.stroke();
+          ctx.shadowBlur = 5; ctx.strokeStyle = th.laserCore; ctx.lineWidth = 3.5; tracePath(); ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = th.accent; ctx.lineWidth = opts.mapStyle === 'topo' ? 6 : 8; tracePath(); ctx.stroke();
+        }
+
+        const [sx, sy] = toXY(coords[0]), [ex, ey] = toXY(coords[coords.length - 1]);
+        ctx.save();
+        ctx.shadowColor = th.startDot; ctx.shadowBlur = 16; ctx.fillStyle = th.startDot;
+        ctx.beginPath(); ctx.arc(sx, sy, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = th.endDot; ctx.shadowBlur = 18; ctx.fillStyle = th.endDot;
+        ctx.beginPath(); ctx.arc(ex, ey, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       } else {
-        ctx.fillStyle = '#D4B297'; ctx.font = 'bold 42px "IBM Plex Sans", sans-serif';
-        ctx.fillText((META[r.event_type]?.label || 'WYZWANIE BTD').toUpperCase(), 140, 860);
-        ctx.fillStyle = '#9EA0A4'; ctx.font = '500 26px "IBM Plex Sans", sans-serif';
-        ctx.fillText(`Lokalizacja: ${r.city || 'Polska'}`, 140, 915);
+        ctx.fillStyle = th.accent; ctx.font = 'bold 34px "IBM Plex Sans", sans-serif';
+        ctx.fillText(catLabel, mapBoxX + 36, mapTop + mapH / 2);
       }
 
-      ctx.fillStyle = '#142425'; ctx.strokeStyle = '#00423A'; ctx.lineWidth = 4;
-      ctx.fillRect(80, 1240, 920, 440); ctx.strokeRect(80, 1240, 920, 440);
-      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 26px "IBM Plex Sans", sans-serif'; ctx.fillText('OFICJALNY WYNIK NETTO', 130, 1320);
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 90px "IBM Plex Sans", sans-serif'; ctx.fillText(r.official_result_str || 'UKOŃCZONO', 130, 1430);
+      // 5. Panel Międzyczasów (Laps)
+      if (hasLapsPanel) {
+        const lapX = mapBoxX + mapBoxW + 20;
+        const lapW = W - pad - lapX;
+        ctx.fillStyle = th.panelBg; ctx.strokeStyle = th.panelBorder; ctx.lineWidth = 2;
+        ctx.fillRect(lapX, mapTop, lapW, mapH); ctx.strokeRect(lapX, mapTop, lapW, mapH);
 
-      ctx.fillStyle = '#D4B297'; ctx.font = '700 32px "IBM Plex Sans", sans-serif';
-      let subInfo = `Dystans: ${r.distance_label || '-'}   ·   Seria: ${computeStreak().streak} tyg.`;
-      if (r.place_open) subInfo += `   ·   Open: #${r.place_open}`;
-      ctx.fillText(subInfo, 130, 1520);
+        ctx.fillStyle = th.accent; ctx.font = '700 17px "IBM Plex Sans", sans-serif';
+        ctx.fillText(splitsInfo.isReal ? 'MIĘDZYCZASY (LAPS)' : 'ESTYM. SPLITY', lapX + 18, mapTop + 34);
 
-      if (r.is_pb) {
-        ctx.fillStyle = '#10B981'; ctx.font = 'bold 30px "IBM Plex Sans", sans-serif';
-        ctx.fillText('★ NOWY REKORD ŻYCIOWY (PB)', 130, 1595);
+        const maxShow = Math.min(isCompact ? 6 : 10, splitsInfo.laps.length);
+        const lapsToDraw = splitsInfo.laps.slice(0, maxShow);
+        const minP = Math.min(...lapsToDraw.map(x => x.paceMin));
+        const maxP = Math.max(...lapsToDraw.map(x => x.paceMin)) + 0.01;
+        const rowH = Math.floor((mapH - 60) / Math.max(1, maxShow));
+
+        lapsToDraw.forEach((lap, idx) => {
+          const ry = mapTop + 56 + idx * rowH;
+          ctx.fillStyle = th.textMuted; ctx.font = '700 16px "IBM Plex Sans", sans-serif';
+          ctx.fillText(lap.label, lapX + 18, ry + 18);
+          ctx.fillStyle = th.textMain; ctx.font = 'bold 21px "IBM Plex Sans", sans-serif';
+          ctx.fillText(lap.paceStr, lapX + 98, ry + 19);
+          if (lap.hr && lapW > 260) {
+            ctx.fillStyle = th.secondary; ctx.font = '600 15px "IBM Plex Sans", sans-serif';
+            ctx.fillText(`${lap.hr} bpm`, lapX + 180, ry + 18);
+          }
+          const norm = 1 - ((lap.paceMin - minP) / Math.max(0.25, maxP - minP));
+          const barW = Math.max(20, Math.round((lapW - 36) * (0.35 + norm * 0.65)));
+          ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(lapX + 18, ry + 26, lapW - 36, 5);
+          ctx.fillStyle = lap.paceMin === minP ? th.accent : th.secondary; ctx.fillRect(lapX + 18, ry + 26, barW, 5);
+        });
       }
 
-      const a = document.createElement('a'); a.download = `BTD_Karta_${r.event_name.replace(/[^a-zA-Z0-9]/g,'_')}.png`; a.href = c.toDataURL('image/png'); a.click();
+      // 6. Dolny Dock Telemetryczny
+      const dockTop = mapTop + mapH + 24;
+      ctx.fillStyle = th.panelBg; ctx.strokeStyle = th.panelBorder; ctx.lineWidth = 2;
+      ctx.fillRect(pad, dockTop, W - pad * 2, dockH); ctx.strokeRect(pad, dockTop, W - pad * 2, dockH);
+      ctx.fillStyle = th.accent; ctx.fillRect(pad, dockTop, 8, dockH);
+
+      ctx.fillStyle = th.textMuted; ctx.font = '700 19px "IBM Plex Sans", sans-serif';
+      ctx.fillText('OFICJALNY WYNIK NETTO', pad + 34, dockTop + 44);
+      ctx.fillStyle = th.textMain; ctx.font = `bold ${isCompact ? 68 : 96}px "IBM Plex Sans", sans-serif`;
+      ctx.fillText(r.official_result_str || 'UKOŃCZONO', pad + 32, dockTop + (isCompact ? 116 : 148));
+
+      const distVal = r.distance_label || '–';
+      const distNum = parseFloat(String(distVal).replace(',', '.')) || 0;
+      const tParts = String(r.official_result_str || '').split(':').map(Number);
+      let avgPaceOut = '–';
+      if (distNum > 0 && tParts.length >= 2 && !tParts.some(isNaN)) {
+        const totS = tParts.length === 3 ? tParts[0]*3600 + tParts[1]*60 + tParts[2] : tParts[0]*60 + tParts[1];
+        const spk = totS / distNum;
+        avgPaceOut = `${Math.floor(spk/60)}:${String(Math.round(spk%60)).padStart(2,'0')} /km`;
+      }
+
+      const metricsY = dockTop + dockH - (isCompact ? 64 : 84);
+      const colStep = Math.floor((W - pad * 2 - 64) / 3);
+      [['DYSTANS', distVal], ['ŚR. TEMPO', avgPaceOut], ['OPEN / SERIA', r.place_open ? `#${r.place_open} · ${computeStreak().streak}t` : `${computeStreak().streak} tyg.`]]
+        .forEach(([lbl, val], idx) => {
+          const mx = pad + 34 + idx * colStep;
+          ctx.fillStyle = th.textMuted; ctx.font = '700 16px "IBM Plex Sans", sans-serif'; ctx.fillText(lbl, mx, metricsY);
+          ctx.fillStyle = th.accent; ctx.font = `bold ${isCompact ? 26 : 32}px "IBM Plex Sans", sans-serif`; ctx.fillText(val, mx, metricsY + 36);
+        });
+    }
+
+    function shareCard(r) {
+      let overlay = document.getElementById('btd-card-studio-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'btd-card-studio-overlay';
+        overlay.innerHTML = `
+          <div class="btd-card-studio-modal" style="max-width:980px;">
+            <div class="btd-card-preview-wrap" style="flex-direction:column;gap:8px;">
+              <canvas id="btd-card-preview-canvas"></canvas>
+              <div id="btd-cs-video-status" style="font-size:11px;color:#93A6A2;display:none;">Podgląd wideo na żywo</div>
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <div class="btd-v3-kicker" style="margin:0;">Studio Kart Premium (Foto / Wideo / Laser GPS)</div>
+                  <button type="button" id="btd-cs-close" class="btd-v3-btn-ghost">✕ Zamknij</button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                  <div>
+                    <label class="btd-v3-label">Format karty</label>
+                    <select id="btd-cs-format" class="btd-v3-input">
+                      <option value="9:16">9:16 Stories / Reels (1080×1920)</option>
+                      <option value="4:5">4:5 Instagram Post (1080×1350)</option>
+                      <option value="1:1">1:1 Kwadrat (1080×1080)</option>
+                      <option value="16:9">16:9 Ekran / YouTube (1920×1080)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="btd-v3-label">Motyw kolorystyczny</label>
+                    <select id="btd-cs-theme" class="btd-v3-input">
+                      <option value="forest">BTD Forest (Oryginał)</option>
+                      <option value="nasa">NASA Space Grey</option>
+                      <option value="volcano">Volcano Black (Mono)</option>
+                      <option value="white">White Minimal</option>
+                      <option value="cyber">Emerald Cyber</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                  <div>
+                    <label class="btd-v3-label">Styl mapy / trasy GPS</label>
+                    <select id="btd-cs-mapstyle" class="btd-v3-input">
+                      <option value="laser">Laser Neon Glow (HUD)</option>
+                      <option value="clean">Czysty Laser (Bez ramki — idealny na foto)</option>
+                      <option value="topo">Siatka Topograficzna</option>
+                      <option value="minimal">Minimalistyczny Wektor</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="btd-v3-label">Własny podpis (Tagline)</label>
+                    <input id="btd-cs-tagline" class="btd-v3-input" value="PERFORMANCE OS · TELEMETRY PASSPORT">
+                  </div>
+                </div>
+
+                <div style="background:var(--btd-canvas);border:1px solid var(--btd-border);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+                  <label class="btd-v3-label">Nałóż własne zdjęcie lub filmik w tle (JPG / PNG / MP4 / WebM)</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="file" id="btd-cs-media" accept="image/*,video/*" class="btd-v3-input" style="padding:6px;">
+                    <button type="button" id="btd-cs-clear-media" class="btd-v3-btn-ghost" style="white-space:nowrap;">Usuń tło</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+                    <label style="font-size:11.5px;font-weight:600;">Przyciemnienie tła: <span id="btd-cs-dim-lbl">48%</span>
+                      <input type="range" id="btd-cs-dim" min="0" max="85" value="48" style="width:100%;">
+                    </label>
+                    <label style="font-size:11.5px;font-weight:600;">Skala trasy GPS: <span id="btd-cs-scale-lbl">100%</span>
+                      <input type="range" id="btd-cs-scale" min="60" max="135" value="100" style="width:100%;">
+                    </label>
+                  </div>
+                </div>
+
+                <label class="btd-studio-toggle">
+                  <span>Nałóż międzyczasy (Laps) obok trasy</span>
+                  <input type="checkbox" id="btd-cs-laps" checked>
+                </label>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--btd-border,#294138);">
+                <button type="button" id="btd-cs-download" class="btd-v3-btn-sand" style="flex:1;padding:11px 14px;">⬇ Pobierz PNG</button>
+                <button type="button" id="btd-cs-rec-video" class="btd-v3-btn-forest" style="display:none;padding:11px 14px;">⏺ Nagraj Wideo (5s WebM)</button>
+              </div>
+            </div>
+          </div>`;
+        document.body.appendChild(overlay);
+      }
+
+      const state = { format: '9:16', theme: 'forest', mapStyle: 'laser', showLaps: true, tagline: 'PERFORMANCE OS · TELEMETRY PASSPORT', mediaEl: null, mediaType: null, dimming: 0.48, routeScale: 1.0 };
+      const canvas = document.getElementById('btd-card-preview-canvas');
+      let rafId = null;
+      const stopLoop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } };
+      const redraw = () => drawPremiumCard(canvas, r, state);
+      const startVideoLoop = () => {
+        stopLoop();
+        const tick = () => {
+          if (overlay.style.display === 'none' || state.mediaType !== 'video') return;
+          redraw();
+          rafId = requestAnimationFrame(tick);
+        };
+        tick();
+      };
+
+      const closeStudio = () => {
+        stopLoop();
+        if (state.mediaType === 'video' && state.mediaEl) state.mediaEl.pause();
+        overlay.style.display = 'none';
+      };
+
+      document.getElementById('btd-cs-close').onclick = closeStudio;
+      overlay.onclick = e => { if (e.target === overlay) closeStudio(); };
+
+      document.getElementById('btd-cs-format').onchange = e => {
+        state.format = e.target.value;
+        canvas.style.aspectRatio = state.format.replace(':', ' / ');
+        redraw();
+      };
+      document.getElementById('btd-cs-theme').onchange = e => { state.theme = e.target.value; redraw(); };
+      document.getElementById('btd-cs-mapstyle').onchange = e => { state.mapStyle = e.target.value; redraw(); };
+      document.getElementById('btd-cs-tagline').oninput = e => { state.tagline = e.target.value; redraw(); };
+      document.getElementById('btd-cs-laps').onchange = e => { state.showLaps = e.target.checked; redraw(); };
+      document.getElementById('btd-cs-dim').oninput = e => {
+        state.dimming = Number(e.target.value) / 100;
+        document.getElementById('btd-cs-dim-lbl').textContent = e.target.value + '%';
+        redraw();
+      };
+      document.getElementById('btd-cs-scale').oninput = e => {
+        state.routeScale = Number(e.target.value) / 100;
+        document.getElementById('btd-cs-scale-lbl').textContent = e.target.value + '%';
+        redraw();
+      };
+
+      document.getElementById('btd-cs-media').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        if (file.type.startsWith('video/')) {
+          const vid = document.createElement('video');
+          vid.src = url; vid.muted = true; vid.loop = true; vid.playsInline = true;
+          vid.onloadeddata = () => {
+            state.mediaEl = vid; state.mediaType = 'video';
+            vid.play();
+            document.getElementById('btd-cs-video-status').style.display = 'block';
+            document.getElementById('btd-cs-rec-video').style.display = 'inline-block';
+            startVideoLoop();
+          };
+        } else {
+          stopLoop();
+          const img = new Image();
+          img.onload = () => {
+            state.mediaEl = img; state.mediaType = 'image';
+            document.getElementById('btd-cs-video-status').style.display = 'none';
+            document.getElementById('btd-cs-rec-video').style.display = 'none';
+            redraw();
+          };
+          img.src = url;
+        }
+      };
+
+      document.getElementById('btd-cs-clear-media').onclick = () => {
+        stopLoop();
+        if (state.mediaType === 'video' && state.mediaEl) state.mediaEl.pause();
+        state.mediaEl = null; state.mediaType = null;
+        document.getElementById('btd-cs-media').value = '';
+        document.getElementById('btd-cs-video-status').style.display = 'none';
+        document.getElementById('btd-cs-rec-video').style.display = 'none';
+        redraw();
+      };
+
+      document.getElementById('btd-cs-download').onclick = () => {
+        redraw();
+        const a = document.createElement('a');
+        a.download = `BTD_${state.theme.toUpperCase()}_${state.format.replace(':','x')}_${r.event_name.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+
+      document.getElementById('btd-cs-rec-video').onclick = () => {
+        if (!canvas.captureStream || typeof MediaRecorder === 'undefined') return alert('Twoja przeglądarka nie wspiera eksportu wideo z Canvas.');
+        const btn = document.getElementById('btd-cs-rec-video');
+        btn.textContent = 'Nagrywanie (5s)...'; btn.disabled = true;
+        const stream = canvas.captureStream(30);
+        const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        rec.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `BTD_VIDEO_${r.event_name.replace(/[^a-zA-Z0-9]/g, '_')}.webm`;
+          a.click();
+          btn.textContent = '⏺ Nagraj Wideo (5s WebM)'; btn.disabled = false;
+        };
+        rec.start();
+        setTimeout(() => rec.stop(), 5000);
+      };
+
+      overlay.style.display = 'flex';
+      redraw();
     }
 
     function render() {
@@ -1007,6 +1566,7 @@
         place_open: parseInt(document.getElementById('r-place').value) || null,
         is_pb: document.getElementById('r-pb').checked,
         route_coords: coords,
+        garmin_act_id: garminActId,
         notes: document.getElementById('r-notes').value
       };
       if (editingId) {
@@ -1669,8 +2229,360 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
       });
     }
 
+    buildMobileBottomBar(GROUPS, activateSub);
     // Uruchom domyślną grupę "Dzisiaj"
     activateSub(GROUPS[0], GROUPS[0].subs[0]);
+  }
+
+
+  // ================= 4 MOTYWY KOLORYSTYCZNE + MOBILE PWA BOTTOM BAR =================
+  function applyThemeV5(themeKey) {
+    localStorage.setItem('btd_theme_v5', themeKey);
+    document.body.classList.remove('dark-mode', 'theme-nasa', 'theme-volcano');
+    if (themeKey === 'forest-dark') {
+      document.body.classList.add('dark-mode');
+      localStorage.setItem('bdt_theme', 'dark');
+    } else if (themeKey === 'nasa-dark') {
+      document.body.classList.add('dark-mode', 'theme-nasa');
+      localStorage.setItem('bdt_theme', 'dark');
+    } else if (themeKey === 'volcano-light') {
+      document.body.classList.add('theme-volcano');
+      localStorage.setItem('bdt_theme', 'light');
+    } else {
+      localStorage.setItem('bdt_theme', 'light');
+    }
+    if (typeof updateSidebarLogoForTheme === 'function') updateSidebarLogoForTheme();
+    syncThemeAcrossV3();
+    setTimeout(() => {
+      if (typeof renderHealthTab === 'function') renderHealthTab();
+      if (typeof renderSleepCharts === 'function') renderSleepCharts();
+      if (typeof renderBodyCompChart === 'function') renderBodyCompChart();
+      if (typeof renderBarChart === 'function') renderBarChart();
+    }, 60);
+  }
+
+  function initThemeSelectorV5() {
+    const oldBtn = document.getElementById('theme-btn');
+    if (!oldBtn || document.getElementById('btd-theme-select-v5')) return;
+    const saved = localStorage.getItem('btd_theme_v5') || (localStorage.getItem('bdt_theme') === 'dark' ? 'forest-dark' : 'forest-light');
+    const sel = document.createElement('select');
+    sel.id = 'btd-theme-select-v5';
+    sel.className = 'btd-v3-input';
+    sel.style.cssText = 'width:100%;font-size:12px;font-weight:700;cursor:pointer;';
+    sel.innerHTML = `
+      <option value="forest-light">Motyw: BTD Forest (Jasny)</option>
+      <option value="forest-dark">Motyw: BTD Forest (Ciemny)</option>
+      <option value="nasa-dark">Motyw: Dark NASA Space Grey</option>
+      <option value="volcano-light">Motyw: White & Volcano Black</option>`;
+    sel.value = saved;
+    sel.onchange = () => applyThemeV5(sel.value);
+    oldBtn.style.display = 'none';
+    oldBtn.parentNode.insertBefore(sel, oldBtn);
+    applyThemeV5(saved);
+  }
+
+  // ================= INNOWACJE: HYBRID FATIGUE, RPE VS HR, TAPER SIMULATOR, FUELING CARD =================
+  function injectTodayInnovations() {
+    const todayTab = document.getElementById('tab-today');
+    if (!todayTab || document.getElementById('btd-hybrid-fatigue-box')) return;
+
+    const acts = getActs();
+    const now = Date.now();
+    const last4d = acts.filter(a => {
+      const dt = getActDate(a);
+      return dt && (now - new Date(dt + 'T12:00:00').getTime()) <= 4 * 864e5;
+    });
+
+    const cardioLoad = last4d.filter(a => /run|cycl|bik/i.test(a.type || a.activityName || '')).reduce((s, a) => s + (a.activityTrainingLoad || a.load || 40), 0);
+    const muscleLoad = last4d.filter(a => /strength|gym|soccer|football|piłka/i.test(a.type || a.activityName || '')).reduce((s, a) => s + (a.activityTrainingLoad || a.load || 55), 0);
+    const cardioReady = Math.max(20, Math.min(100, Math.round(100 - cardioLoad * 0.14)));
+    const muscleReady = Math.max(20, Math.min(100, Math.round(100 - muscleLoad * 0.22)));
+
+    // Detektor Ukrytego Przetrenowania (RPE vs HR)
+    let surveys = {};
+    try { surveys = JSON.parse(localStorage.getItem('bdt_surveys') || '{}'); } catch (e) {}
+    let cnsAlertHtml = '<span style="color:#10B981;font-weight:700;">Brak oznak zmęczenia CNS</span> — tętno spójne z subiektywnym wysiłkiem (RPE).';
+    const ratedActs = acts.slice(0, 6).filter(a => surveys[String(a.id)] && (a.averageHR || a.hr));
+    if (ratedActs.length > 0) {
+      const latest = ratedActs[0];
+      const sv = surveys[String(latest.id)];
+      const hr = latest.averageHR || latest.hr;
+      if (sv.rpe >= 8 && hr < 148) {
+        cnsAlertHtml = `<span style="color:#E11D48;font-weight:700;">ALERT CNS (Ukryte Przetrenowanie):</span> Wysokie RPE (${sv.rpe}/10) przy stłumionym tętnie (${Math.round(hr)} bpm). Zalecany dzień luzu.`;
+      } else {
+        cnsAlertHtml = `<span style="color:#10B981;font-weight:700;">Układ nerwowy stabilny:</span> Ostatni trening RPE ${sv.rpe}/10 przy śr. HR ${Math.round(hr)} bpm (komfort kolana: ${sv.knee}/10).`;
+      }
+    }
+
+    const htmlBlock = `
+      <section class="btd-inno-card" id="btd-hybrid-fatigue-box">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;" class="btd-v3-grid-2">
+          <div>
+            <div class="btd-v3-kicker" style="margin-bottom:10px;">Budżet Zmęczenia Hybrydowego (Tlen vs Nogi / Siła)</div>
+            <div class="btd-meter-row">
+              <div class="btd-meter-hd"><span>Układ Krążenia (Tlen / Bieg / Rower)</span><span>${cardioReady}% gotowości</span></div>
+              <div class="btd-meter-track"><div class="btd-meter-fill" style="width:${cardioReady}%;background:#5C8D89;"></div></div>
+            </div>
+            <div class="btd-meter-row" style="margin-bottom:0;">
+              <div class="btd-meter-hd"><span>Układ Mięśniowy (Nogi / Siłownia / Piłka)</span><span>${muscleReady}% gotowości</span></div>
+              <div class="btd-meter-track"><div class="btd-meter-fill" style="width:${muscleReady}%;background:#D4B297;"></div></div>
+            </div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--ln);border-left:4px solid var(--accent-primary);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-mut);margin-bottom:4px;">Detektor Ukrytego Przetrenowania (RPE vs HR)</div>
+            <div style="font-size:13px;line-height:1.5;">${cnsAlertHtml}</div>
+          </div>
+        </div>
+      </section>`;
+
+    const kpToday = document.getElementById('kp-today');
+    if (kpToday) kpToday.insertAdjacentHTML('afterend', htmlBlock);
+  }
+
+  function injectTaperSimulator() {
+    const healthTab = document.getElementById('tab-health');
+    if (!healthTab || document.getElementById('btd-taper-sim-card')) return;
+
+    const simHtml = `
+      <section class="btd-inno-card" id="btd-taper-sim-card">
+        <div class="btd-v3-kicker">Symulator Szczytu Formy (Taper & Banister PMC Simulator)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px;">
+          <label style="font-size:12px;font-weight:700;">Tygodni do startu (Taper): <b id="tap-wks-lbl">2 tyg.</b>
+            <input type="range" id="tap-wks" min="1" max="4" value="2" style="width:100%;margin-top:6px;">
+          </label>
+          <label style="font-size:12px;font-weight:700;">Redukcja objętości przed startem: <b id="tap-cut-lbl">-40%</b>
+            <input type="range" id="tap-cut" min="10" max="65" step="5" value="40" style="width:100%;margin-top:6px;">
+          </label>
+          <div style="background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;">
+            <div style="font-size:11px;font-weight:700;color:var(--text-mut);text-transform:uppercase;">Prognoza Świeżości w dniu startu</div>
+            <div id="tap-verdict" style="font-size:18px;font-weight:800;color:var(--accent-primary);margin-top:2px;">TSB: +12.4 (Szczyt Formy)</div>
+          </div>
+        </div>
+        <div id="btd-taper-chart" style="width:100%;height:240px;"></div>
+      </section>`;
+
+    const pmcChart = document.getElementById('chart-pmc');
+    if (pmcChart && pmcChart.closest('.card')) {
+      pmcChart.closest('.card').insertAdjacentHTML('afterend', simHtml);
+    }
+
+    function updateTaper() {
+      if (typeof echarts === 'undefined') return;
+      const wks = parseInt(document.getElementById('tap-wks').value) || 2;
+      const cutPct = parseInt(document.getElementById('tap-cut').value) || 40;
+      document.getElementById('tap-wks-lbl').textContent = wks + ' tyg.';
+      document.getElementById('tap-cut-lbl').textContent = '-' + cutPct + '%';
+
+      const baseDailyLoad = 58;
+      let ctl = 52, atl = 60;
+      const days = [], ctlArr = [], atlArr = [], tsbArr = [];
+      const totalDays = wks * 7;
+      for (let d = 1; d <= totalDays; d++) {
+        const progress = d / totalDays;
+        const simLoad = baseDailyLoad * (1 - (cutPct / 100) * (0.4 + 0.6 * progress));
+        ctl = ctl + (simLoad - ctl) / 42;
+        atl = atl + (simLoad - atl) / 7;
+        days.push('D+' + d);
+        ctlArr.push(Number(ctl.toFixed(1)));
+        atlArr.push(Number(atl.toFixed(1)));
+        tsbArr.push(Number((ctl - atl).toFixed(1)));
+      }
+      const finalTsb = tsbArr[tsbArr.length - 1];
+      const status = finalTsb >= 5 && finalTsb <= 22 ? 'Optymalny Szczyt Formy' : (finalTsb > 22 ? 'Lekkie roztrenowanie' : 'Jeszcze zmęczony');
+      document.getElementById('tap-verdict').textContent = `TSB: ${finalTsb >= 0 ? '+' : ''}${finalTsb} (${status})`;
+
+      const ch = echarts.init(document.getElementById('btd-taper-chart'));
+      ch.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { data: ['CTL (Fitness)', 'ATL (Zmęczenie)', 'TSB (Świeżość)'], bottom: 0 },
+        grid: { left: 42, right: 20, top: 18, bottom: 36, containLabel: true },
+        xAxis: { type: 'category', data: days },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'CTL (Fitness)', type: 'line', data: ctlArr, smooth: true, lineStyle: { color: '#74A892', width: 2.5 }, itemStyle: { color: '#74A892' } },
+          { name: 'ATL (Zmęczenie)', type: 'line', data: atlArr, smooth: true, lineStyle: { color: '#94A3B8', type: 'dashed', width: 2 }, itemStyle: { color: '#94A3B8' } },
+          { name: 'TSB (Świeżość)', type: 'bar', data: tsbArr, itemStyle: { color: p => p.value >= 0 ? '#D4B297' : '#5C8D89' } }
+        ]
+      });
+    }
+
+    document.getElementById('tap-wks').oninput = updateTaper;
+    document.getElementById('tap-cut').oninput = updateTaper;
+    setTimeout(updateTaper, 250);
+  }
+
+  function injectFuelingCardAndFriends() {
+    // 1. Kalkulator Paliwa na Trasę (Fueling Card) w Starty
+    const startyView = document.getElementById('btd-v3-starty');
+    if (startyView && !document.getElementById('btd-fueling-card')) {
+      const fuelHtml = `
+        <div class="btd-v3-card" id="btd-fueling-card">
+          <div class="btd-v3-kicker">Kalkulator Paliwa na Trasę (Fueling Card — Ekran Blokady)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;">
+            <div><label class="btd-v3-label">Dystans (km)</label><input id="f-dist" type="number" step="0.1" class="btd-v3-input" value="21.1"></div>
+            <div><label class="btd-v3-label">Czas (min)</label><input id="f-mins" type="number" class="btd-v3-input" value="95"></div>
+            <div><label class="btd-v3-label">Waga (kg)</label><input id="f-kg" type="number" class="btd-v3-input" value="88"></div>
+            <div><label class="btd-v3-label">Temp. (°C)</label><input id="f-temp" type="number" class="btd-v3-input" value="18"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="f-gen-btn" class="btd-v3-btn-forest">Oblicz strategię paliwa</button>
+            <button type="button" id="f-png-btn" class="btd-v3-btn-sand">⬇ Pobierz Fueling Card (PNG na telefon)</button>
+          </div>
+          <div id="f-out" style="margin-top:12px;"></div>
+        </div>`;
+      startyView.insertAdjacentHTML('beforeend', fuelHtml);
+
+      let lastFuelLines = [];
+      const computeFuel = () => {
+        const d = parseFloat(document.getElementById('f-dist').value) || 21.1;
+        const m = parseFloat(document.getElementById('f-mins').value) || 95;
+        const temp = parseFloat(document.getElementById('f-temp').value) || 18;
+        const carbsPerH = m > 120 ? 75 : (m > 75 ? 60 : 35);
+        const gels = Math.max(1, Math.round((m / 60) * (carbsPerH / 25)));
+        const waterMlH = temp >= 22 ? 750 : (temp >= 15 ? 550 : 400);
+        const sodiumMgH = temp >= 22 ? 800 : 500;
+        const stepKm = Number((d / (gels + 1)).toFixed(1));
+
+        lastFuelLines = [
+          `Podaż: ${carbsPerH}g węglowodanów/h · ${waterMlH} ml wody/h · ${sodiumMgH} mg sodu/h`,
+          `Start -15 min: 150 ml wody z elektrolitami`
+        ];
+        for (let i = 1; i <= gels; i++) {
+          const kmPt = Number((stepKm * i).toFixed(1));
+          const isCaf = i === gels && gels >= 2;
+          lastFuelLines.push(`KM ${kmPt}: Żel 25g${isCaf ? ' (z kofeiną 50-100mg)' : ''} + 150 ml wody`);
+        }
+        document.getElementById('f-out').innerHTML = `<div class="btd-ai-box">${lastFuelLines.map(x => `• <b>${x}</b>`).join('<br>')}</div>`;
+      };
+
+      document.getElementById('f-gen-btn').onclick = computeFuel;
+      document.getElementById('f-png-btn').onclick = () => {
+        if (!lastFuelLines.length) computeFuel();
+        const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0B0E14'; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.fillStyle = '#D4B297'; ctx.fillRect(72, 90, 936, 6);
+        ctx.font = 'bold 84px Georgia, serif'; ctx.fillText('btd', 72, 200);
+        ctx.fillStyle = '#94A3B8'; ctx.font = '700 24px "IBM Plex Sans", sans-serif';
+        ctx.fillText('FUELING CARD · ŚCIĄGAWKA NA EKRAN BLOKADY', 72, 252);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 42px "IBM Plex Sans", sans-serif';
+        ctx.fillText(`${document.getElementById('f-dist').value} km · Cel ${document.getElementById('f-mins').value} min (${document.getElementById('f-temp').value}°C)`, 72, 340);
+
+        lastFuelLines.forEach((ln, idx) => {
+          const y = 440 + idx * 120;
+          ctx.fillStyle = '#151A23'; ctx.strokeStyle = '#263042'; ctx.lineWidth = 2;
+          ctx.fillRect(72, y, 936, 94); ctx.strokeRect(72, y, 936, 94);
+          ctx.fillStyle = '#D4B297'; ctx.fillRect(72, y, 8, 94);
+          ctx.fillStyle = '#F1F5F9'; ctx.font = 'bold 28px "IBM Plex Sans", sans-serif';
+          ctx.fillText(ln, 106, y + 58);
+        });
+        const a = document.createElement('a'); a.download = 'BTD_Fueling_Card.png'; a.href = c.toDataURL('image/png'); a.click();
+      };
+      computeFuel();
+    }
+
+    // 2. Wyszukiwarka znajomych (@login / email) w Społeczność -> Run Cluby
+    const clubsView = document.getElementById('btd-v3-kluby');
+    if (clubsView && !document.getElementById('btd-friends-box')) {
+      const friendsHtml = `
+        <div class="btd-v3-card" id="btd-friends-box">
+          <div class="btd-v3-kicker">Znajomi BTD · Wyszukaj po @loginie lub dokładnym e-mailu</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <input id="fr-search" class="btd-v3-input" style="max-width:360px;" placeholder="Wpisz @login (np. @oliwka, @matt) lub e-mail...">
+            <button type="button" id="fr-add-btn" class="btd-v3-btn-forest">Wyślij zaproszenie</button>
+          </div>
+          <div id="fr-list" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>`;
+      clubsView.insertAdjacentHTML('beforeend', friendsHtml);
+
+      const loadF = () => {
+        try { const r = localStorage.getItem('btd_friends_v5'); if (r) return JSON.parse(r); } catch (e) {}
+        return [{ handle: '@damian', status: 'Ty (Admin)' }];
+      };
+      const renderF = () => {
+        document.getElementById('fr-list').innerHTML = loadF().map(f =>
+          `<span class="btd-v3-pill" style="background:rgba(0,66,58,0.12);color:var(--btd-ink);padding:6px 10px;text-transform:none;"><b>${f.handle}</b> · ${f.status}</span>`
+        ).join('');
+      };
+      document.getElementById('fr-add-btn').onclick = () => {
+        const val = document.getElementById('fr-search').value.trim();
+        if (!val) return;
+        const list = loadF();
+        const handle = val.includes('@') ? val : '@' + val;
+        if (!list.some(x => x.handle.toLowerCase() === handle.toLowerCase())) {
+          list.push({ handle, status: 'Zaproszenie wysłane' });
+          localStorage.setItem('btd_friends_v5', JSON.stringify(list));
+        }
+        document.getElementById('fr-search').value = '';
+        renderF();
+      };
+      renderF();
+    }
+  }
+
+  function buildMobileBottomBar(GROUPS, activateSub) {
+    if (document.getElementById('btd-mobile-bottom-nav')) return;
+    const bar = document.createElement('div');
+    bar.id = 'btd-mobile-bottom-nav';
+    const drawer = document.createElement('div');
+    drawer.id = 'btd-mobile-more-drawer';
+
+    const mainItems = [
+      { id: 'grp-today', icon: '☀', label: 'Dzisiaj' },
+      { id: 'grp-train', icon: '⚡', label: 'Trening' },
+      { id: 'grp-races', icon: '🏁', label: 'Starty' },
+      { id: 'grp-health', icon: '♥', label: 'Zdrowie' },
+      { id: 'more', icon: '☰', label: 'Więcej' }
+    ];
+
+    mainItems.forEach((it, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btd-mob-btn' + (idx === 0 ? ' active' : '');
+      b.innerHTML = `<span class="btd-mob-ico">${it.icon}</span><span>${it.label}</span>`;
+      b.onclick = () => {
+        if (it.id === 'more') {
+          drawer.classList.toggle('open');
+          return;
+        }
+        drawer.classList.remove('open');
+        bar.querySelectorAll('.btd-mob-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const g = GROUPS.find(x => x.id === it.id);
+        if (g) activateSub(g, g.subs[0]);
+      };
+      bar.appendChild(b);
+    });
+
+    ['grp-body', 'grp-community', 'grp-carter'].forEach(gid => {
+      const g = GROUPS.find(x => x.id === gid);
+      if (!g) return;
+      const db = document.createElement('button');
+      db.type = 'button';
+      db.className = 'btd-v3-btn-ghost';
+      db.style.width = '100%';
+      db.textContent = g.label;
+      db.onclick = () => { drawer.classList.remove('open'); activateSub(g, g.subs[0]); };
+      drawer.appendChild(db);
+    });
+
+    const mobTh = document.createElement('select');
+    mobTh.className = 'btd-v3-input';
+    mobTh.innerHTML = `
+      <option value="forest-light">Motyw: BTD Forest (Jasny)</option>
+      <option value="forest-dark">Motyw: BTD Forest (Ciemny)</option>
+      <option value="nasa-dark">Motyw: Dark NASA Space Grey</option>
+      <option value="volcano-light">Motyw: White & Volcano Black</option>`;
+    mobTh.value = localStorage.getItem('btd_theme_v5') || 'forest-light';
+    mobTh.onchange = () => {
+      applyThemeV5(mobTh.value);
+      const deskSel = document.getElementById('btd-theme-select-v5');
+      if (deskSel) deskSel.value = mobTh.value;
+    };
+    drawer.appendChild(mobTh);
+
+    document.body.appendChild(drawer);
+    document.body.appendChild(bar);
   }
 
   function bootV3() {
@@ -1683,6 +2595,10 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
     buildPlans();
     buildClubs();
     buildGroupedNavigation();
+    initThemeSelectorV5();
+    injectTodayInnovations();
+    injectTaperSimulator();
+    injectFuelingCardAndFriends();
     findGeminiKeyAndModel();
     setTimeout(syncThemeAcrossV3, 120);
 
