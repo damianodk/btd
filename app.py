@@ -94,7 +94,12 @@ LOGIN_HTML = """<!doctype html>
   .err { background: rgba(244,63,94,0.15); border-left: 3px solid #F43F5E; padding: 10px 12px; font-size: 12.5px; margin-bottom: 16px; color: #FDA4AF; }
 </style></head><body>
   <form class="login-card" method="POST" action="/login">
-    <div class="logo">btd</div><div class="sub">Personal Performance OS</div>
+    {% if logo_b64 %}
+    <div style="text-align:center;margin-bottom:10px;"><img src="{{ logo_b64 }}" alt="BTD" style="height:82px;width:auto;object-fit:contain;filter:brightness(0) invert(1) sepia(0.35) saturate(1.2) hue-rotate(340deg);"></div>
+    {% else %}
+    <div class="logo">btd</div>
+    {% endif %}
+    <div class="sub">Personal Performance OS</div>
     {% if error %}<div class="err">{{ error }}</div>{% endif %}
     <label>Użytkownik</label><input type="text" name="username" required autofocus>
     <label>Hasło dostępu</label><input type="password" name="password" required>
@@ -114,7 +119,13 @@ def login():
             session["user"] = u
             return redirect(url_for("dashboard"))
         error = "Nieprawidłowy login lub hasło."
-    return render_template_string(LOGIN_HTML, error=error)
+    logo_b64 = ""
+    try:
+        import btd
+        logo_b64 = getattr(btd, "LOGO_B64", "")
+    except Exception:
+        pass
+    return render_template_string(LOGIN_HTML, error=error, logo_b64=logo_b64)
 
 
 @app.route("/logout")
@@ -155,7 +166,7 @@ def api_sync_garmin():
     if not os.path.exists(pull_script):
         return jsonify({"ok": False, "error": "Brak pliku pull.py w katalogu projektu."}), 404
     try:
-        res = subprocess.run([sys.executable, pull_script], cwd=HERE, capture_output=True, text=True, timeout=90)
+        res = subprocess.run([sys.executable, pull_script], cwd=HERE, capture_output=True, text=True, timeout=300)
         if res.returncode != 0:
             return jsonify({"ok": False, "error": (res.stderr or res.stdout)[-400:]}), 500
         return jsonify({"ok": True, "log": (res.stdout or "Zsynchronizowano pomyślnie.")[-300:]})
@@ -169,7 +180,26 @@ def api_state():
     user = session.get("user", ADMIN_USER)
     if request.method == "POST":
         data = request.get_json(silent=True) or {}
-        ok = sb_save_state(user, data)
+        existing = sb_get_state(user)
+        if not isinstance(existing, dict):
+            existing = {}
+        merged = dict(existing)
+        for k, v in data.items():
+            old_v = existing.get(k)
+            if v in ("", "[]", "{}") and old_v not in (None, "", "[]", "{}"):
+                continue
+            # Dla tablic JSON (starty, pomiary ciała, plany) nie pozwól na utratę wpisów przez krótszą tablicę z innego urządzenia
+            if k in ("bdt_body_comp", "btd_races_library", "btd_training_plans_v3", "bdt_planned_workouts", "bdt_gym_workouts") and isinstance(v, str) and isinstance(old_v, str):
+                try:
+                    new_arr = json.loads(v)
+                    old_arr = json.loads(old_v)
+                    if isinstance(new_arr, list) and isinstance(old_arr, list):
+                        if len(new_arr) == 0 and len(old_arr) > 0:
+                            continue
+                except Exception:
+                    pass
+            merged[k] = v
+        ok = sb_save_state(user, merged)
         return jsonify({"saved": ok})
     return jsonify(sb_get_state(user))
 
@@ -206,6 +236,7 @@ def dashboard():
         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:'
         'ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:'
         'ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">'
+        '<script src="https://unpkg.com/konva@9.3.15/konva.min.js" defer></script>'
     )
     html = html.replace("</head>", fonts_head + "\n</head>", 1)
 
@@ -219,9 +250,16 @@ def dashboard():
         const CLOUD = {cloud_state};
         if (CLOUD && typeof CLOUD === 'object') {{
             Object.keys(CLOUD).forEach(k => {{
-                if (CLOUD[k] !== undefined && CLOUD[k] !== null && CLOUD[k] !== '') {{
-                    localStorage.setItem(k, CLOUD[k]);
+                const cv = CLOUD[k];
+                if (cv === undefined || cv === null || cv === '') return;
+                const lv = localStorage.getItem(k);
+                if (lv && (k === 'bdt_body_comp' || k === 'btd_races_library')) {{
+                    try {{
+                        const ca = JSON.parse(cv), la = JSON.parse(lv);
+                        if (Array.isArray(la) && Array.isArray(ca) && la.length > ca.length) return;
+                    }} catch (e) {{}}
                 }}
+                localStorage.setItem(k, cv);
             }});
         }}
         const origSet = localStorage.setItem.bind(localStorage);

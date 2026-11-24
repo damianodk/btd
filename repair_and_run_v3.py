@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -8,8 +9,10 @@ APP_PATH = os.path.join(HERE, "app.py")
 V3_HTML_PATH = os.path.join(HERE, "v3_suite.html")
 BAT_PATH = os.path.join(HERE, "start_btd.bat")
 
-APP_PY = r'''import os
+APP_PY = '''import os
+import sys
 import json
+import subprocess
 import urllib.request
 from functools import wraps
 from flask import Flask, render_template_string, request, redirect, url_for, session, jsonify
@@ -18,6 +21,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 load_dotenv(".env.local")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("BTD_SECRET_KEY", os.urandom(32))
@@ -81,17 +86,17 @@ def login_required(f):
 LOGIN_HTML = """<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTD Performance OS — Logowanie</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%); font-family: 'Inter', sans-serif; color: #F7F6F2; }
-  .login-card { background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297; padding: 38px 34px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); }
-  .logo { text-align: center; font-family: Georgia, serif; font-size: 54px; color: #D4B297; margin: 0 0 6px; letter-spacing: -2px; }
+  body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at 50% 45%, #00423A 0%, #112222 60%, #0E1B1C 100%); font-family: 'IBM Plex Sans', sans-serif; color: #F7F6F2; }
+  .login-card { background: #142425; border: 1px solid #294138; border-top: 4px solid #D4B297; padding: 38px 34px; width: 100%; max-width: 390px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); border-radius: 12px; }
+  .logo { text-align: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 54px; color: #D4B297; margin: 0 0 6px; letter-spacing: -1px; }
   .sub { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #9EA0A4; margin-bottom: 28px; font-weight: 700; }
   label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #D4B297; margin-bottom: 6px; }
-  input { width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C; border: 1px solid #294138; color: #FFFFFF; font: inherit; outline: none; }
+  input { width: 100%; padding: 12px 14px; margin-bottom: 18px; background: #0E1B1C; border: 1px solid #294138; border-radius: 8px; color: #FFFFFF; font: inherit; outline: none; }
   input:focus { border-color: #D4B297; }
-  button { width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C; border: none; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+  button { width: 100%; padding: 13px; background: #D4B297; color: #0E1B1C; border: none; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
   .err { background: rgba(244,63,94,0.15); border-left: 3px solid #F43F5E; padding: 10px 12px; font-size: 12.5px; margin-bottom: 16px; color: #FDA4AF; }
 </style></head><body>
   <form class="login-card" method="POST" action="/login">
@@ -125,6 +130,20 @@ def logout():
 def api_health():
     return jsonify({"status": "ok", "supabase_connected": bool(SUPABASE_URL and SUPABASE_KEY)})
 
+@app.route("/api/sync-garmin", methods=["POST"])
+@login_required
+def api_sync_garmin():
+    pull_script = os.path.join(HERE, "pull.py")
+    if not os.path.exists(pull_script):
+        return jsonify({"ok": False, "error": "Brak pliku pull.py w katalogu projektu."}), 404
+    try:
+        res = subprocess.run([sys.executable, pull_script], cwd=HERE, capture_output=True, text=True, timeout=90)
+        if res.returncode != 0:
+            return jsonify({"ok": False, "error": (res.stderr or res.stdout)[-400:]}), 500
+        return jsonify({"ok": True, "log": (res.stdout or "Zsynchronizowano pomyślnie.")[-300:]})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
 @app.route("/api/state", methods=["GET", "POST"])
 @login_required
 def api_state():
@@ -138,19 +157,24 @@ def api_state():
 @app.route("/api/data")
 @login_required
 def api_data():
-    import btd
+    import importlib, btd
+    importlib.reload(btd)
     return jsonify(btd.D)
 
 @app.route("/")
 @login_required
 def dashboard():
-    import btd
+    import importlib, btd
+    importlib.reload(btd)
     user = session.get("user", ADMIN_USER)
     cloud_state = json.dumps(sb_get_state(user), ensure_ascii=False)
     db_connected = "true" if (SUPABASE_URL and SUPABASE_KEY) else "false"
     env_gemini = json.dumps(ENV_GEMINI_KEY)
 
     html = btd.TEMPLATE.replace("__DATA__", json.dumps(btd.D, ensure_ascii=False).replace("</", "<\\/")).replace("__LOGO_B64__", btd.LOGO_B64)
+
+    fonts_head = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">'
+    html = html.replace("</head>", fonts_head + "\n</head>", 1)
 
     sync_script = f"""<script>
     window.BTD_CLOUD_CONNECTED = {db_connected};
@@ -181,10 +205,14 @@ def dashboard():
     </script>"""
     html = html.replace("<script>", sync_script + "\n<script>", 1)
 
-    logout_btn = '<a href="/logout" style="display:block; text-align:center; padding:8px; margin-top:6px; font-size:11.5px; color:var(--text-dim); text-decoration:none; border:1px solid var(--ln);">Wyloguj się</a>'
-    html = html.replace('</aside>', f'<div style="padding:0 12px 12px;">{logout_btn}</div></aside>', 1)
+    sidebar_actions = """
+    <div style="padding:0 12px 12px; display:flex; flex-direction:column; gap:6px;">
+      <button type="button" id="btd-sync-garmin-btn" style="width:100%; padding:9px; border-radius:10px; background:#00423A; color:#FFFFFF; border:none; font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; font-weight:700; cursor:pointer; letter-spacing:0.3px;">↻ Pobierz z Garmina</button>
+      <a href="/logout" style="display:block; text-align:center; padding:8px; border-radius:10px; font-family:'IBM Plex Sans',sans-serif; font-size:11.5px; color:var(--text-dim); text-decoration:none; border:1px solid var(--ln);">Wyloguj się</a>
+    </div>"""
+    html = html.replace('</aside>', sidebar_actions + '\n</aside>', 1)
 
-    v3_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "v3_suite.html")
+    v3_path = os.path.join(HERE, "v3_suite.html")
     if os.path.exists(v3_path):
         with open(v3_path, "r", encoding="utf-8") as vf:
             v3_html = vf.read()
@@ -205,24 +233,69 @@ if __name__ == "__main__":
 '''
 
 V3_SUITE_HTML = r'''
-<!-- ================= BTD FULL SUITE V3.3 ================= -->
+<!-- ================= BTD FULL SUITE V3.7 ================= -->
 <style>
+  body, input, select, textarea, button, table, td, th, label, small, .sub, .note, .dim, .hint {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  h1, h2, h3, h4, .btd-v3-kpi-val, .big, .val, .kpi-val, .hero-title, .logo {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+  }
+  .btd-v3-kicker, .kicker, .card-title, .sec-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    letter-spacing: 0.4px;
+  }
+
+  aside button, aside a, aside [data-tab], aside [data-sec], aside [data-btd-v3-tab] {
+    border-radius: 10px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+  }
+  aside [data-btd-v3-tab]:not(.btd-v3-current) {
+    background: transparent !important;
+    color: var(--text, #112222) !important;
+  }
+  aside [data-btd-v3-tab]:not(.btd-v3-current):hover {
+    background: rgba(0, 66, 58, 0.08) !important;
+  }
+  body.dark aside [data-btd-v3-tab]:not(.btd-v3-current),
+  [data-theme="dark"] aside [data-btd-v3-tab]:not(.btd-v3-current),
+  html.dark aside [data-btd-v3-tab]:not(.btd-v3-current) {
+    color: #E6ECEA !important;
+  }
+  body.dark aside [data-btd-v3-tab]:not(.btd-v3-current):hover,
+  [data-theme="dark"] aside [data-btd-v3-tab]:not(.btd-v3-current):hover,
+  html.dark aside [data-btd-v3-tab]:not(.btd-v3-current):hover {
+    background: rgba(212, 178, 151, 0.14) !important;
+    color: #FFFFFF !important;
+  }
+  aside [data-btd-v3-tab].btd-v3-current {
+    background: #00423A !important;
+    color: #FFFFFF !important;
+  }
+  body.dark aside [data-btd-v3-tab].btd-v3-current,
+  [data-theme="dark"] aside [data-btd-v3-tab].btd-v3-current {
+    background: #D4B297 !important;
+    color: #0E1B1C !important;
+  }
+
+  body.dark, [data-theme="dark"] { --text-dim: #B2B8B5 !important; }
+  body.dark .card, [data-theme="dark"] .card { border-color: #294138 !important; }
+  body.dark .btd-v3-view, [data-theme="dark"] .btd-v3-view {
+    --btd-surface: #142425; --btd-canvas: #0E1B1C; --btd-ink: #F7F6F2;
+    --btd-muted: #B2B8B5; --btd-border: #294138;
+  }
+
   .btd-v3-view {
     --btd-surface: #FFFFFF; --btd-canvas: #F7F6F2; --btd-ink: #112222;
     --btd-muted: #5C6662; --btd-border: #E2E0D8; --btd-forest: #00423A; --btd-sand: #D4B297;
-    color: var(--btd-ink);
-    padding-top: 4px;
-  }
-  body.dark .btd-v3-view, [data-theme="dark"] .btd-v3-view {
-    --btd-surface: #142425; --btd-canvas: #0E1B1C; --btd-ink: #F7F6F2;
-    --btd-muted: #9EA0A4; --btd-border: #294138;
+    color: var(--btd-ink); padding-top: 4px;
   }
   .btd-v3-card {
     background: var(--btd-surface); border: 1px solid var(--btd-border);
     border-radius: 12px; padding: 20px 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 16px;
   }
   .btd-v3-kicker {
-    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
     color: #00423A; margin-bottom: 12px;
   }
   body.dark .btd-v3-kicker, [data-theme="dark"] .btd-v3-kicker { color: #D4B297; }
@@ -239,29 +312,106 @@ V3_SUITE_HTML = r'''
   .btd-v3-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
   @media (max-width: 1024px) { .btd-v3-grid-2, .btd-v3-grid-equal { grid-template-columns: 1fr; } }
   .btd-v3-kpi { background: var(--btd-surface); border: 1px solid var(--btd-border); border-radius: 10px; padding: 15px 18px; }
-  .btd-v3-kpi-val { font-size: 24px; font-weight: 800; color: #00423A; margin-top: 4px; }
+  .btd-v3-kpi-val { font-size: 26px; font-weight: 700; color: #00423A; margin-top: 4px; }
   body.dark .btd-v3-kpi-val, [data-theme="dark"] .btd-v3-kpi-val { color: #D4B297; }
   .btd-v3-item { background: var(--btd-surface); border: 1px solid var(--btd-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
   .btd-v3-item:hover { border-color: #00423A; }
-  .btd-v3-label { display: block; font-size: 11px; font-weight: 700; color: var(--btd-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .btd-v3-label { display: block; font-size: 11px; font-weight: 600; color: var(--btd-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
   .btd-v3-input {
     width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--btd-border);
-    background: var(--btd-canvas); color: var(--btd-ink) !important; font: inherit; font-size: 13px; outline: none;
+    background: var(--btd-canvas); color: var(--btd-ink) !important; font-size: 13px; outline: none;
   }
   .btd-v3-input:focus { border-color: #00423A; background: var(--btd-surface); }
-  .btd-v3-btn-forest { background: #00423A; color: #FFFFFF !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
-  .btd-v3-btn-sand { background: #D4B297; color: #0E1B1C !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+  .btd-v3-btn-forest { background: #00423A; color: #FFFFFF !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; cursor: pointer; }
+  .btd-v3-btn-sand { background: #D4B297; color: #0E1B1C !important; border: none; border-radius: 8px; padding: 9px 15px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
   .btd-v3-btn-ghost { background: var(--btd-surface); color: var(--btd-ink) !important; border: 1px solid var(--btd-border); border-radius: 8px; padding: 8px 13px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .btd-v3-btn-danger { background: transparent; color: #E11D48 !important; border: 1px solid rgba(225,29,72,0.35); border-radius: 8px; padding: 7px 11px; font-size: 11px; font-weight: 600; cursor: pointer; }
   .btd-v3-pill { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; margin-right: 5px; }
   .btd-v3-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .btd-v3-table th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--btd-border); color: var(--btd-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
   .btd-v3-table td { padding: 11px 12px; border-bottom: 1px solid var(--btd-border); vertical-align: middle; }
-  .btd-ai-box { background: var(--btd-canvas); border-left: 4px solid #00423A; border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; margin-top: 12px; }
+  .btd-ai-box { background: var(--btd-canvas); border-left: 4px solid #00423A; border-radius: 8px; padding: 14px 16px; font-size: 13px; line-height: 1.65; margin-top: 12px; }
+  body.dark .btd-ai-box, [data-theme="dark"] .btd-ai-box { border-left-color: #D4B297; }
 </style>
 
 <script>
 (function() {
+  function isDarkMode() {
+    return document.body.classList.contains('dark') ||
+           document.documentElement.getAttribute('data-theme') === 'dark' ||
+           document.body.getAttribute('data-theme') === 'dark';
+  }
+
+  function patchECharts() {
+    if (typeof echarts === 'undefined' || echarts._btdPatched37) return;
+    echarts._btdPatched37 = true;
+    const origInit = echarts.init.bind(echarts);
+    echarts.init = function(dom, theme, opts) {
+      const instance = origInit(dom, theme, opts);
+      const origSetOption = instance.setOption.bind(instance);
+      instance.setOption = function(opt, notMerge, lazyUpdate) {
+        if (opt && typeof opt === 'object') {
+          const dark = isDarkMode();
+          const fixGrid = g => {
+            if (!g) return;
+            const topVal = parseInt(g.top);
+            if (isNaN(topVal) || topVal < 44) g.top = 46;
+            const leftVal = parseInt(g.left);
+            if (!isNaN(leftVal) && leftVal < 52) g.left = 54;
+            g.containLabel = true;
+          };
+          if (Array.isArray(opt.grid)) opt.grid.forEach(fixGrid);
+          else if (opt.grid) fixGrid(opt.grid);
+
+          if (dark && Array.isArray(opt.series)) {
+            opt.series.forEach(s => {
+              if (s.itemStyle && s.itemStyle.color) {
+                const c = String(s.itemStyle.color).toLowerCase();
+                if (c === '#00423a' || c === '#0b3d35' || c === '#064e3b' || c === 'rgb(0, 66, 58)') {
+                  s.itemStyle.color = '#10B981';
+                }
+              }
+              if (s.lineStyle && s.lineStyle.color) {
+                const lc = String(s.lineStyle.color).toLowerCase();
+                if (lc === '#00423a' || lc === '#0b3d35') s.lineStyle.color = '#34D399';
+              }
+            });
+          }
+        }
+        return origSetOption(opt, notMerge, lazyUpdate);
+      };
+      return instance;
+    };
+  }
+  patchECharts();
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const syncBtn = document.getElementById('btd-sync-garmin-btn');
+    if (syncBtn) {
+      syncBtn.onclick = async () => {
+        const origTxt = syncBtn.textContent;
+        syncBtn.textContent = 'Pobieranie z Garmina...';
+        syncBtn.disabled = true;
+        try {
+          const res = await fetch('/api/sync-garmin', { method: 'POST' });
+          const j = await res.json();
+          if (j.ok) {
+            syncBtn.textContent = 'Gotowe! Odświeżanie...';
+            setTimeout(() => location.reload(), 600);
+          } else {
+            alert('Nie udało się pobrać z Garmina:\n' + (j.error || 'Sprawdź połączenie w pull.py'));
+            syncBtn.textContent = origTxt;
+            syncBtn.disabled = false;
+          }
+        } catch (e) {
+          alert('Błąd połączenia z serwerem: ' + e.message);
+          syncBtn.textContent = origTxt;
+          syncBtn.disabled = false;
+        }
+      };
+    }
+  });
+
   function parseFlexibleDate(val) {
     if (!val) return null;
     const s = String(val).trim();
@@ -303,6 +453,22 @@ V3_SUITE_HTML = r'''
     return null;
   }
 
+  function parseKm(act) {
+    if (!act || typeof act !== 'object') return 0;
+    const candidates = [act.km, act.dist, act.distance, act.dist_km, act.distance_km, act.d, act.totalDistance];
+    for (const raw of candidates) {
+      if (raw === undefined || raw === null || raw === '') continue;
+      const str = String(raw).replace(',', '.').trim();
+      const m = str.match(/[\d.]+/);
+      if (!m) continue;
+      let n = parseFloat(m[0]);
+      if (isNaN(n) || n <= 0) continue;
+      if (n > 350 && !str.includes('.')) n = n / 1000;
+      return Number(n.toFixed(2));
+    }
+    return 0;
+  }
+
   function fmtHMS(sec) {
     if (!sec || isNaN(sec)) return '';
     sec = Math.round(sec);
@@ -320,7 +486,6 @@ V3_SUITE_HTML = r'''
               .filter(c => c && !isNaN(c[0]) && !isNaN(c[1]));
   }
 
-  // WYKRYWANIE KLUCZA GEMINI API I SYNCHRONIZACJA Z ZAKŁADKĄ CARTER
   function findGeminiKeyAndModel() {
     let apiKey = '';
     const inputs = Array.from(document.querySelectorAll('input[type="password"], input[placeholder*="klucz" i], input[placeholder*="API" i], input[id*="key" i], input[id*="gemini" i]'));
@@ -344,9 +509,8 @@ V3_SUITE_HTML = r'''
     }
     if (apiKey) {
       localStorage.setItem('gemini_api_key', apiKey);
-      inputs.forEach(inp => { if (!inp.value) inp.value = apiKey; });
+      inputs.forEach(inp => { if (!inp.value || inp.value.includes('•')) inp.value = apiKey; });
     }
-
     let model = localStorage.getItem('gemini_model') || '';
     if (!model) {
       const sel = document.querySelector('select[id*="model" i]');
@@ -359,9 +523,8 @@ V3_SUITE_HTML = r'''
   async function askCoachCarter(promptText) {
     const { apiKey, model } = findGeminiKeyAndModel();
     if (!apiKey) return '__NO_KEY__';
-
-    const recent = getActs().slice(-25).map(a => `${getActDate(a) || ''}: ${a.name || a.title || 'Trening'} (${a.km || a.dist || 0} km, HR ${a.hr || a.avgHr || '-'}, Load ${a.load || a.trimp || '-'})`).join('\n');
-    const surveys = localStorage.getItem('bdt_surveys') || '{}';
+    const recent = getActs().slice(-25).map(a => `${getActDate(a) || ''}: ${a.name || a.title || 'Trening'} (${parseKm(a)} km, HR ${a.hr || a.avgHr || '-'}, Load ${a.load || a.trimp || '-'})`).join('\n');
+    const surveys = localStorage.getItem('btd_surveys') || '{}';
     const fullPrompt = `Jesteś Coach Carter (BTD Performance OS). Odpowiadaj konkretnie, merytorycznie, po polsku na podstawie historii treningów zawodnika z Garmina:\n${recent}\n\nAnkiety potreningowe:\n${surveys.slice(0, 600)}\n\nZADANIE:\n${promptText}`;
 
     const modelsToTry = Array.from(new Set([model, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']));
@@ -373,9 +536,7 @@ V3_SUITE_HTML = r'''
           body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
         });
         const j = await res.json();
-        if (!j.error && j.candidates?.[0]?.content?.parts?.[0]?.text) {
-          return j.candidates[0].content.parts[0].text;
-        }
+        if (!j.error && j.candidates?.[0]?.content?.parts?.[0]?.text) return j.candidates[0].content.parts[0].text;
         if (j.error) lastErr = j.error.message;
       } catch (e) { lastErr = e.message; }
     }
@@ -385,7 +546,7 @@ V3_SUITE_HTML = r'''
   function renderKeyPromptBox(containerEl, retryCallback) {
     containerEl.innerHTML = `
       <div class="btd-ai-box" style="border-left-color:#D97706;">
-        <div style="font-weight:700;margin-bottom:6px;">Wklej jednorazowo swój klucz Google Gemini API (zostanie automatycznie wpisany także w zakładce Carter):</div>
+        <div style="font-weight:700;margin-bottom:6px;">Wklej jednorazowo swój klucz Google Gemini API (zostanie zapisany i powiązany z zakładką Carter):</div>
         <div style="display:flex;gap:8px;max-width:520px;">
           <input type="password" id="btd-inline-gem-key" class="btd-v3-input" placeholder="AIzaSy...">
           <button type="button" id="btd-inline-gem-save" class="btd-v3-btn-forest">Zapisz i uruchom</button>
@@ -394,34 +555,127 @@ V3_SUITE_HTML = r'''
     containerEl.querySelector('#btd-inline-gem-save').onclick = () => {
       const val = containerEl.querySelector('#btd-inline-gem-key').value.trim();
       if (!val) return;
-      // Zapisz pod wszystkimi używanymi kluczami w BTD, żeby zakładka Carter również od razu działała
       ['gemini_api_key', 'bdt_gemini_key', 'gemini_key', 'api_key'].forEach(k => localStorage.setItem(k, val));
       document.querySelectorAll('input[type="password"], input[placeholder*="klucz" i]').forEach(inp => { inp.value = val; });
       retryCallback();
     };
   }
 
-  // FAZA 1: Uniwersalne etykiety + Licznik Tygodniowego Streaku
-  function startLabelObserver() {
-    const map = [
-      ['Priorytet Rehabilitacyjny ACL', 'Priorytet Profilaktyki & Regeneracji'],
-      ['Komfort kolana ACL', 'Komfort stawów i ścięgien'],
-      ['Stan dwugłowego', 'Świeżość mięśniowa (DOMS)'],
-      ['Rehabilitacja ACL', 'Profilaktyka & Regeneracja'],
-      ['Core/ACL', 'Core / Stabilizacja']
-    ];
-    const clean = () => {
+  function enhanceUniversalGymUI() {
+    const upgradeGym = () => {
+      const textMap = [
+        ['KREATOR TRENINGU SIŁOWEGO & REHABILITACJI ACL', 'KREATOR TRENINGU SIŁOWEGO & ANALIZA OBJĘTOŚCI'],
+        ['KREATOR SIŁOWY & KONTROLA OBCIĘTOŚCI JEDNONÓŻ (ACL)', 'KREATOR SIŁOWY & KONTROLA OBCIĘTOŚCI TRENINGOWEJ'],
+        ['Priorytet Rehabilitacyjny ACL', 'Obszar Profilaktyki & Regeneracji'],
+        ['2. Komfort Kolana ACL', '2. Komfort Stawów i Ścięgien'],
+        ['Komfort kolana ACL', 'Komfort stawów i ścięgien'],
+        ['3. Świeżość Mięśni Dwugłowych', '3. Świeżość Mięśniowa (DOMS)'],
+        ['Stan dwugłowego', 'Świeżość mięśniowa'],
+        ['Rehabilitacja ACL', 'Profilaktyka & Stabilizacja'],
+        ['Core/ACL', 'Core / Stabilizacja'],
+        ['dziennik siłowy ACL', 'dziennik treningu siłowego']
+      ];
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
       let n;
       while ((n = w.nextNode())) {
         let v = n.nodeValue, ch = false;
-        map.forEach(([a, b]) => { if (v.includes(a)) { v = v.replaceAll(a, b); ch = true; } });
+        textMap.forEach(([a, b]) => { if (v.includes(a)) { v = v.replaceAll(a, b); ch = true; } });
         if (ch) n.nodeValue = v;
       }
+
+      const targetHeaders = Array.from(document.querySelectorAll('div, th, span, label')).filter(el =>
+        el.children.length === 0 && (el.textContent.trim().toUpperCase() === 'LEWA/OBIE (KG)' || el.textContent.trim().toUpperCase() === 'LEWA / OBIE (KG)')
+      );
+      targetHeaders.forEach(lbl => {
+        const headerRow = lbl.parentElement;
+        if (!headerRow || headerRow.dataset.btdUniversalGym) return;
+        headerRow.dataset.btdUniversalGym = '1';
+
+        Array.from(headerRow.children).forEach(col => {
+          const txt = col.textContent.trim().toUpperCase();
+          if (txt === 'PRAWA (KG)') col.textContent = 'CIĘŻAR (KG)';
+          if (txt === 'LEWA/OBIE (KG)' || txt === 'LEWA / OBIE (KG)') col.style.display = 'none';
+          if (txt === 'RIR') {
+            col.innerHTML = 'ZAPAS (RIR) <span title="Reps in Reserve: ile powtórzeń zapasu zostało do zmęczenia mięśniowego (np. 2 = 2 powtórzenia zapasu)" style="cursor:help;">(?)</span>';
+          }
+        });
+
+        const note = document.createElement('div');
+        note.style.cssText = 'font-size:12px;color:var(--text-dim,#5C6662);background:var(--bg,#F7F6F2);border-left:3px solid #00423A;padding:10px 14px;border-radius:8px;margin-bottom:12px;line-height:1.5;';
+        note.innerHTML = '<b>Tryb uniwersalny:</b> Wpisz Serie, Powtórzenia, Ciężar (kg) oraz <b>Zapas (RIR)</b> (ile powtórzeń zapasu zostało w serii). Dla ćwiczeń jednostronnych (np. RDL jednonóż) kliknij przycisk <b>L/P</b> obok ćwiczenia, aby rozdzielić stronę lewą i prawą.';
+        headerRow.parentElement.insertBefore(note, headerRow);
+      });
+
+      const addExBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Dodaj Ćwiczenie'));
+      if (addExBtn && addExBtn.parentElement) {
+        const formWrap = addExBtn.parentElement.parentElement;
+        const rows = Array.from(formWrap.querySelectorAll('div')).filter(r => r.querySelectorAll('input').length >= 5 && !r.dataset.btdUniRow);
+        rows.forEach(row => {
+          const inputs = Array.from(row.querySelectorAll('input'));
+          if (inputs.length < 6) return;
+          row.dataset.btdUniRow = '1';
+          const nameInp = inputs[0], setsInp = inputs[1], repsInp = inputs[2], kg1Inp = inputs[3], kg2Inp = inputs[4], rirInp = inputs[5];
+
+          const kg2Wrap = kg2Inp.parentElement === row ? kg2Inp : kg2Inp.parentElement;
+          kg2Wrap.style.display = 'none';
+          kg1Inp.addEventListener('input', () => { if (!row.dataset.splitActive) kg2Inp.value = kg1Inp.value; });
+
+          const splitBtn = document.createElement('button');
+          splitBtn.type = 'button';
+          splitBtn.textContent = 'L/P';
+          splitBtn.title = 'Rozbij na osobną Lewą i Prawą stronę (np. powtórzenia lub ciężar)';
+          splitBtn.style.cssText = 'padding:6px 8px;border-radius:6px;border:1px solid #D4B297;background:transparent;color:inherit;font-size:11px;font-weight:700;cursor:pointer;margin-right:4px;';
+
+          const splitPanel = document.createElement('div');
+          splitPanel.style.cssText = 'display:none;grid-column:1 / -1;background:rgba(212,178,151,0.12);border:1px solid #D4B297;border-radius:8px;padding:8px 12px;margin-top:4px;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;';
+          splitPanel.innerHTML = `
+            <b>Rozbicie jednostronne (L / P):</b>
+            <label>Lewa: <input type="number" class="sp-rep-l" value="${repsInp.value || 10}" style="width:52px;padding:4px 6px;border-radius:6px;border:1px solid #ccc;"> powt. × <input type="number" class="sp-kg-l" value="${kg2Inp.value || kg1Inp.value || 0}" style="width:58px;padding:4px 6px;border-radius:6px;border:1px solid #ccc;"> kg</label>
+            <label>Prawa: <input type="number" class="sp-rep-r" value="${repsInp.value || 10}" style="width:52px;padding:4px 6px;border-radius:6px;border:1px solid #ccc;"> powt. × <input type="number" class="sp-kg-r" value="${kg1Inp.value || 0}" style="width:58px;padding:4px 6px;border-radius:6px;border:1px solid #ccc;"> kg</label>
+          `;
+
+          const updateSplitValues = () => {
+            const rL = parseFloat(splitPanel.querySelector('.sp-rep-l').value) || 0;
+            const kL = parseFloat(splitPanel.querySelector('.sp-kg-l').value) || 0;
+            const rR = parseFloat(splitPanel.querySelector('.sp-rep-r').value) || 0;
+            const kR = parseFloat(splitPanel.querySelector('.sp-kg-r').value) || 0;
+            repsInp.value = rR;
+            kg1Inp.value = kR;
+            kg2Inp.value = rR > 0 ? Number(((rL / rR) * kL).toFixed(1)) : kL;
+            const cleanTitle = nameInp.value.replace(/\s*\(L:\s*\d+p×[\d.]+kg,\s*P:\s*\d+p×[\d.]+kg\)$/, '');
+            nameInp.value = `${cleanTitle} (L: ${rL}p×${kL}kg, P: ${rR}p×${kR}kg)`;
+          };
+
+          splitPanel.querySelectorAll('input').forEach(i => i.addEventListener('input', updateSplitValues));
+
+          splitBtn.onclick = () => {
+            const active = row.dataset.splitActive === '1';
+            if (active) {
+              row.dataset.splitActive = '0';
+              splitPanel.style.display = 'none';
+              splitBtn.style.background = 'transparent';
+            } else {
+              row.dataset.splitActive = '1';
+              splitPanel.style.display = 'flex';
+              splitBtn.style.background = '#D4B297';
+              splitBtn.style.color = '#0E1B1C';
+              splitPanel.querySelector('.sp-rep-l').value = repsInp.value || 10;
+              splitPanel.querySelector('.sp-rep-r').value = repsInp.value || 10;
+              splitPanel.querySelector('.sp-kg-l').value = kg1Inp.value || 0;
+              splitPanel.querySelector('.sp-kg-r').value = kg1Inp.value || 0;
+            }
+          };
+
+          const delBtn = row.querySelector('button');
+          if (delBtn) delBtn.parentElement.insertBefore(splitBtn, delBtn);
+          row.appendChild(splitPanel);
+        });
+      }
     };
-    clean();
+
+    upgradeGym();
     let t = null;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(clean, 150); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(upgradeGym, 180); }).observe(document.body, { childList: true, subtree: true });
   }
 
   function getISOWeek(dateStr) {
@@ -460,15 +714,11 @@ V3_SUITE_HTML = r'''
     return { streak, doneNow, thisWkCnt, totalWeeks: weeks.size };
   }
 
-  // ZNAJDOWANIE KONTENERA WIDOKÓW (DZIĘKI TEMU CARTER I INNE ZAKŁADKI DZIAŁAJĄ BEZ ZAKŁÓCEŃ)
   function getViewsContainer() {
-    // Szukamy sekcji Cartera lub Dzisiaj po zawartości
     const allSecs = Array.from(document.querySelectorAll('main > *, .main > *, #main > *, section, .sec, .page, .tab-pane, [id^="sec-"], [id^="tab-"], [id^="page-"]'));
     for (const el of allSecs) {
       if (el.tagName !== 'ASIDE' && el.tagName !== 'MAIN' && el.textContent && el.textContent.includes('PANEL STEROWANIA COACH CARTER')) {
-        if (el.parentElement && el.parentElement.children.length >= 5) {
-          return el.parentElement;
-        }
+        if (el.parentElement && el.parentElement.children.length >= 5) return el.parentElement;
       }
     }
     return document.querySelector('main') || document.querySelector('.main') || document.querySelector('#main');
@@ -482,7 +732,7 @@ V3_SUITE_HTML = r'''
     const html = `
       <div class="btd-streak-banner">
         <div style="display:flex;align-items:center;gap:16px;">
-          <div style="background:#00423A;color:#D4B297;font-weight:800;font-size:20px;padding:8px 14px;border-radius:8px;">${st.streak} TYG.</div>
+          <div style="background:#00423A;color:#D4B297;font-family:'Source Serif 4',serif;font-weight:700;font-size:20px;padding:8px 14px;border-radius:8px;">${st.streak} TYG.</div>
           <div>
             <div style="font-weight:700;font-size:13.5px;">Seria tygodniowej aktywności z rzędu (cel: min. 1 trening / tydz.)</div>
             <div style="font-size:12px;opacity:0.75;margin-top:2px;">Bieżący tydzień: <b>${st.thisWkCnt}</b> akt. · Łącznie aktywnych tygodni w bazie: <b>${st.totalWeeks}</b></div>
@@ -503,33 +753,26 @@ V3_SUITE_HTML = r'''
     });
   }
 
-  // SYSTEM ZAKŁADEK (SIDEBAR W FORMACIE "CIAŁO" BEZ DUŻYCH ODSTĘPÓW + EKRAN POWITALNY WELCOME PAGE)
   const customTabs = [];
   function registerTab(id, label, onOpen) {
     const vp = getViewsContainer();
     const sidebarBtns = Array.from(document.querySelectorAll('aside button, aside a, aside [data-tab], aside [data-sec]'));
-    const carterSidebarBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase() === 'carter') || sidebarBtns[sidebarBtns.length - 1];
-    // Klonujemy przycisk "Ciało" (zamiast "Carter"), aby nie miał linii oddzielających i dużych odstępów
-    const cialoSidebarBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase().includes('cia')) || sidebarBtns[Math.max(0, sidebarBtns.length - 2)];
-    if (!vp || !carterSidebarBtn || !cialoSidebarBtn) return null;
+    const carterBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase() === 'carter') || sidebarBtns[sidebarBtns.length - 1];
+    const cialoBtn = sidebarBtns.find(b => b.textContent.trim().toLowerCase().includes('cia')) || sidebarBtns[Math.max(0, sidebarBtns.length - 2)];
+    if (!vp || !carterBtn || !cialoBtn) return null;
 
-    // Ujednolicenie przycisku Carter, aby miał ten sam zwarty format co Ciało
-    carterSidebarBtn.style.borderTop = 'none';
-    carterSidebarBtn.style.marginTop = '0';
-    carterSidebarBtn.style.paddingTop = cialoSidebarBtn.style.paddingTop || '';
+    carterBtn.style.borderTop = 'none';
+    carterBtn.style.marginTop = '0';
+    carterBtn.style.borderRadius = '10px';
 
-    const btn = cialoSidebarBtn.cloneNode(true);
+    const btn = cialoBtn.cloneNode(true);
     btn.textContent = label;
-    btn.removeAttribute('onclick');
-    btn.removeAttribute('href');
-    btn.removeAttribute('data-tab');
-    btn.removeAttribute('data-sec');
+    btn.removeAttribute('onclick'); btn.removeAttribute('href'); btn.removeAttribute('data-tab'); btn.removeAttribute('data-sec');
     btn.setAttribute('data-btd-v3-tab', id);
-    btn.classList.remove('active', 'on', 'sel', 'selected');
-    btn.style.borderTop = 'none';
-    btn.style.marginTop = '0';
+    btn.classList.remove('active', 'on', 'sel', 'selected', 'btd-v3-current');
+    btn.style.borderTop = 'none'; btn.style.marginTop = '0'; btn.style.borderRadius = '10px';
 
-    const prev = customTabs.length ? customTabs[customTabs.length - 1].btn : carterSidebarBtn;
+    const prev = customTabs.length ? customTabs[customTabs.length - 1].btn : carterBtn;
     prev.parentNode.insertBefore(btn, prev.nextSibling);
 
     const view = document.createElement('div');
@@ -539,7 +782,6 @@ V3_SUITE_HTML = r'''
     vp.appendChild(view);
 
     function activateCustomTab() {
-      // Ukryj oryginalne sekcje (zapisując informację, by móc je czysto przywrócić)
       Array.from(vp.children).forEach(c => {
         if (c.tagName === 'SCRIPT' || c.tagName === 'STYLE') return;
         if (c.textContent && c.textContent.includes('KONTEKST DNIA') && c.offsetHeight < 120) return;
@@ -550,66 +792,46 @@ V3_SUITE_HTML = r'''
           c.style.display = 'none';
         }
       });
-      document.querySelectorAll('aside button, aside a, aside [data-tab], aside [data-sec], aside [data-btd-v3-tab]').forEach(b => {
+      document.querySelectorAll('aside button, aside a, aside [data-tab], aside [data-sec]').forEach(b => {
         b.classList.remove('active', 'on', 'sel', 'selected');
       });
-      btn.classList.add('active');
+      customTabs.forEach(t => t.btn.classList.remove('btd-v3-current', 'active', 'on', 'sel', 'selected'));
+      btn.classList.add('btd-v3-current');
       if (onOpen) onOpen();
     }
 
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-      activateCustomTab();
-    });
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); activateCustomTab(); });
 
-    // Dodanie zakładki również na ekranie powitalnym (Welcome Page) obok CARTER
     const allCarterEls = Array.from(document.querySelectorAll('a, button, span, div, li')).filter(el =>
-      !el.closest('aside') &&
-      el.children.length === 0 &&
-      el.textContent.trim().toUpperCase() === 'CARTER'
+      !el.closest('aside') && el.children.length === 0 && el.textContent.trim().toUpperCase() === 'CARTER'
     );
-    allCarterEls.forEach(welcomeCarter => {
-      const wBtn = welcomeCarter.cloneNode(true);
+    allCarterEls.forEach(wc => {
+      const wBtn = wc.cloneNode(true);
       wBtn.textContent = label.toUpperCase();
-      wBtn.removeAttribute('onclick');
-      wBtn.style.cursor = 'pointer';
-      welcomeCarter.parentNode.appendChild(wBtn);
-      wBtn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        // Wywołaj zamknięcie ekranu powitalnego przez oryginalny przycisk, a następnie przełącz na naszą zakładkę
-        welcomeCarter.click();
-        setTimeout(() => activateCustomTab(), 30);
-      });
+      wBtn.removeAttribute('onclick'); wBtn.style.cursor = 'pointer';
+      wc.parentNode.appendChild(wBtn);
+      wBtn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); wc.click(); setTimeout(() => activateCustomTab(), 30); });
     });
 
     customTabs.push({ id, btn, view, activateCustomTab });
 
-    // Gdy użytkownik kliknie dowolną oryginalną zakładkę (np. Carter, Dzisiaj, Trening), przywróć jej natywną widoczność!
     sidebarBtns.forEach(orig => {
-      if (!orig.dataset.v3restoreBound) {
-        orig.dataset.v3restoreBound = '1';
+      if (!orig.dataset.v3res) {
+        orig.dataset.v3res = '1';
         orig.addEventListener('click', () => {
           customTabs.forEach(t => {
             t.view.style.display = 'none';
-            t.btn.classList.remove('active', 'on', 'sel', 'selected');
+            t.btn.classList.remove('btd-v3-current', 'active', 'on', 'sel', 'selected');
           });
           Array.from(vp.children).forEach(c => {
-            if (c.getAttribute('data-btd-temp-hide') === '1') {
-              c.removeAttribute('data-btd-temp-hide');
-              c.style.removeProperty('display');
-            }
+            if (c.getAttribute('data-btd-temp-hide') === '1') { c.removeAttribute('data-btd-temp-hide'); c.style.removeProperty('display'); }
           });
-        }, true); // capture=true gwarantuje przywrócenie PRZED wykonaniem natywnego przełącznika btd.py
+        }, true);
       }
     });
-
     return view;
   }
 
-  // ================= 1. ZAKŁADKA "STARTY" =================
   function buildStarty() {
     const META = {
       run_road: { label: 'Bieg uliczny', bg: '#00423A', fg: '#FFF' },
@@ -629,30 +851,30 @@ V3_SUITE_HTML = r'''
     };
     const saveRaces = list => localStorage.setItem('btd_races_library', JSON.stringify(list));
 
-    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [];
+    let map = null, routeL = null, markersL = null, filter = 'all', garminCoords = [], editingId = null;
     const view = registerTab('starty', 'Starty', () => setTimeout(() => { render(); if (map) map.invalidateSize(); }, 60));
     if (!view) return;
 
     view.innerHTML = `
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="btd-v3-kicker" style="margin-bottom:4px;">Starty — Oficjalna Biblioteka Zawodów & Mapa Wyzwań</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Wybierz bieg lub wyścig bezpośrednio ze swojej historii Garmina (automatycznie pobierze wynik i trasę GPS) lub dopisz historyczne zawody ręcznie.</div>
+          <div class="btd-v3-kicker" style="margin-bottom:4px;">Starty — Oficjalna Biblioteka Zawodów & Paszport GPS</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Wybierz zawody z historii Garmina lub dopisz wstecz. Generuj Kartę 9:16 z autentyczną mapą trasy GPS.</div>
         </div>
         <button type="button" id="r-open-btn" class="btd-v3-btn-forest">+ Dodaj start (z Garmina lub ręcznie)</button>
       </div>
 
       <div id="r-form" class="btd-v3-card" style="display:none;border:2px solid #00423A;">
-        <div class="btd-v3-kicker">Dodaj zawody do biblioteki Startów</div>
+        <div class="btd-v3-kicker" id="r-form-title">Dodaj zawody do biblioteki Startów</div>
         <div style="background:var(--btd-canvas);border:1px solid var(--btd-border);border-radius:8px;padding:14px;margin-bottom:14px;">
-          <label class="btd-v3-label" style="color:#00423A;">OPCJA 1: Wybierz trening z historii Garmina (np. Bieg Niepodległości, Półmaraton w Krakowie):</label>
+          <label class="btd-v3-label">Wybierz trening z historii Garmina (wczyta datę, dystans, czas i trasę GPS):</label>
           <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
-            <input id="r-g-search" class="btd-v3-input" placeholder="Szukaj po nazwie lub dacie...">
+            <input id="r-g-search" class="btd-v3-input" placeholder="Szukaj po nazwie...">
             <select id="r-g-sel" class="btd-v3-input"></select>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-          <div><label class="btd-v3-label">Nazwa zawodów *</label><input id="r-name" class="btd-v3-input" placeholder="np. Bieg Niepodległości"></div>
+          <div><label class="btd-v3-label">Nazwa zawodów *</label><input id="r-name" class="btd-v3-input" placeholder="np. Półmaraton Poznański"></div>
           <div><label class="btd-v3-label">Kategoria</label>
             <select id="r-type" class="btd-v3-input">
               <option value="run_road">Bieg uliczny</option><option value="run_trail">Bieg górski / Trail</option>
@@ -662,7 +884,7 @@ V3_SUITE_HTML = r'''
             </select>
           </div>
           <div><label class="btd-v3-label">Data startu</label><input id="r-date" type="date" class="btd-v3-input"></div>
-          <div><label class="btd-v3-label">Miasto</label><input id="r-city" class="btd-v3-input" placeholder="np. Kraków, Poznań"></div>
+          <div><label class="btd-v3-label">Miasto</label><input id="r-city" class="btd-v3-input" placeholder="np. Poznań"></div>
           <div><label class="btd-v3-label">Dystans (km)</label><input id="r-dist" class="btd-v3-input" placeholder="np. 21.1 km"></div>
           <div><label class="btd-v3-label">Wynik netto (GG:MM:SS)</label><input id="r-time" class="btd-v3-input" placeholder="np. 01:36:45"></div>
           <div><label class="btd-v3-label">Miejsce Open</label><input id="r-place" type="number" class="btd-v3-input" placeholder="np. 140"></div>
@@ -670,8 +892,8 @@ V3_SUITE_HTML = r'''
         </div>
         <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap;">
           <label style="font-size:12.5px;font-weight:700;cursor:pointer;"><input type="checkbox" id="r-pb"> Rekord życiowy (PB)</label>
-          <input id="r-notes" class="btd-v3-input" style="max-width:380px;" placeholder="Notatka (tętno, strategia, odczucia)...">
-          <button type="button" id="r-save" class="btd-v3-btn-forest">Zapisz w Startach</button>
+          <input id="r-notes" class="btd-v3-input" style="max-width:380px;" placeholder="Notatka (warunki, sprzęt, stacje)...">
+          <button type="button" id="r-save" class="btd-v3-btn-forest">Zapisz start</button>
           <button type="button" id="r-cancel" class="btd-v3-btn-ghost">Anuluj</button>
         </div>
       </div>
@@ -717,14 +939,8 @@ V3_SUITE_HTML = r'''
       </div>
 
       <div class="btd-v3-grid-equal">
-        <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Statystyki Startów (Rozkład dyscyplin i kilometrażu)</div>
-          <div id="r-chart" style="height:260px;"></div>
-        </div>
-        <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Ranking Rekordów Życiowych (PB) & Miejsc Open</div>
-          <div id="r-rank"></div>
-        </div>
+        <div class="btd-v3-card"><div class="btd-v3-kicker">Statystyki Startów (Rozkład dyscyplin)</div><div id="r-chart" style="height:260px;"></div></div>
+        <div class="btd-v3-card"><div class="btd-v3-kicker">Ranking Rekordów Życiowych (PB) & Miejsc Open</div><div id="r-rank"></div></div>
       </div>
     `;
 
@@ -736,8 +952,9 @@ V3_SUITE_HTML = r'''
         const opt = document.createElement('option');
         opt.value = i;
         opt.dataset.act = JSON.stringify(a);
+        const km = parseKm(a);
         const dur = fmtHMS(a.dur || a.sec || a.duration);
-        opt.textContent = `${getActDate(a) || ''} | ${a.name || a.title || 'Trening'} (${a.km || a.dist || 0} km${dur ? ', ' + dur : ''})`;
+        opt.textContent = `${getActDate(a) || ''} | ${a.name || a.title || 'Trening'} (${km > 0 ? km + ' km' : 'brak km'}${dur ? ', ' + dur : ''})`;
         sel.appendChild(opt);
       });
     }
@@ -750,8 +967,10 @@ V3_SUITE_HTML = r'''
       garminCoords = extractCoords(a);
       document.getElementById('r-name').value = a.name || a.title || '';
       document.getElementById('r-date').value = getActDate(a) || '';
-      if (a.km || a.dist) document.getElementById('r-dist').value = (a.km || a.dist) + ' km';
-      if (a.dur || a.sec || a.duration) document.getElementById('r-time').value = fmtHMS(a.dur || a.sec || a.duration);
+      const km = parseKm(a);
+      document.getElementById('r-dist').value = km > 0 ? (km + ' km') : '';
+      const dur = a.dur || a.sec || a.duration;
+      if (dur) document.getElementById('r-time').value = fmtHMS(dur);
       if (a.hr || a.avgHr) document.getElementById('r-notes').value = `Import z Garmina · Śr. tętno: ${a.hr || a.avgHr} bpm`;
     };
 
@@ -767,15 +986,80 @@ V3_SUITE_HTML = r'''
     function shareCard(r) {
       const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0E1B1C'; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.fillStyle = '#00423A'; ctx.fillRect(70, 90, 940, 14);
-      ctx.fillStyle = '#D4B297'; ctx.font = 'bold 88px Georgia, serif'; ctx.fillText('btd', 80, 210);
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 58px Inter, sans-serif'; ctx.fillText(r.event_name.slice(0, 28), 80, 410);
-      ctx.fillStyle = '#D4B297'; ctx.font = '600 34px Inter, sans-serif'; ctx.fillText(`${r.city} · ${r.event_date}`, 80, 475);
-      ctx.fillStyle = '#142425'; ctx.fillRect(80, 1240, 920, 400);
-      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 92px Inter, sans-serif'; ctx.fillText(r.official_result_str || 'UKOŃCZONO', 130, 1410);
-      ctx.fillStyle = '#D4B297'; ctx.font = '700 32px Inter, sans-serif'; ctx.fillText(`Dystans: ${r.distance_label || '-'} · Seria: ${computeStreak().streak} tyg.`, 130, 1500);
-      const a = document.createElement('a'); a.download = `BTD_${r.event_name.replace(/[^a-zA-Z0-9]/g,'_')}.png`; a.href = c.toDataURL(); a.click();
+      const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+      grad.addColorStop(0, '#0E1B1C'); grad.addColorStop(0.5, '#112625'); grad.addColorStop(1, '#091314');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = '#00423A'; ctx.fillRect(70, 80, 940, 16);
+      ctx.fillStyle = '#D4B297'; ctx.font = 'bold 96px "Source Serif 4", Georgia, serif'; ctx.fillText('btd', 80, 200);
+      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 24px "IBM Plex Sans", sans-serif'; ctx.fillText('PERSONAL PERFORMANCE OS · PASZPORT STARTOWY', 80, 250);
+
+      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 52px "Source Serif 4", Georgia, serif';
+      const lines = r.event_name.length > 26 ? [r.event_name.slice(0, 26), r.event_name.slice(26, 54)] : [r.event_name];
+      lines.forEach((l, i) => ctx.fillText(l, 80, 365 + (i * 64)));
+
+      ctx.fillStyle = '#D4B297'; ctx.font = '600 32px "IBM Plex Sans", sans-serif';
+      ctx.fillText(`${r.city || 'Polska'}  ·  ${r.event_date}`, 80, 380 + (lines.length * 64));
+
+      ctx.fillStyle = 'rgba(20, 36, 37, 0.9)'; ctx.strokeStyle = '#294138'; ctx.lineWidth = 3;
+      ctx.fillRect(80, 560, 920, 620); ctx.strokeRect(80, 560, 920, 620);
+
+      ctx.strokeStyle = 'rgba(212, 178, 151, 0.08)'; ctx.lineWidth = 1;
+      for (let gx = 160; gx < 960; gx += 80) { ctx.beginPath(); ctx.moveTo(gx, 560); ctx.lineTo(gx, 1180); ctx.stroke(); }
+      for (let gy = 640; gy < 1160; gy += 80) { ctx.beginPath(); ctx.moveTo(80, gy); ctx.lineTo(1000, gy); ctx.stroke(); }
+
+      const coords = r.route_coords || [];
+      if (coords.length > 1) {
+        const lats = coords.map(pt => pt[0]), lngs = coords.map(pt => pt[1]);
+        const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+        const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+        const dLat = (maxLat - minLat) || 0.001, dLng = (maxLng - minLng) || 0.001;
+
+        ctx.strokeStyle = 'rgba(212, 178, 151, 0.25)'; ctx.lineWidth = 24; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        coords.forEach((pt, idx) => {
+          const x = 150 + ((pt[1] - minLng) / dLng) * 780;
+          const y = 1110 - ((pt[0] - minLat) / dLat) * 480;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = '#D4B297'; ctx.lineWidth = 10; ctx.stroke();
+
+        const firstX = 150 + ((coords[0][1] - minLng) / dLng) * 780;
+        const firstY = 1110 - ((coords[0][0] - minLat) / dLat) * 480;
+        ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(firstX, firstY, 13, 0, Math.PI * 2); ctx.fill();
+
+        const lastPt = coords[coords.length - 1];
+        const lastX = 150 + ((lastPt[1] - minLng) / dLng) * 780;
+        const lastY = 1110 - ((lastPt[0] - minLat) / dLat) * 480;
+        ctx.fillStyle = '#E11D48'; ctx.beginPath(); ctx.arc(lastX, lastY, 13, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#9EA0A4'; ctx.font = '700 20px "IBM Plex Sans", sans-serif';
+        ctx.fillText('ŚLAD GPS Z GARMINA / GPX', 110, 605);
+      } else {
+        ctx.fillStyle = '#D4B297'; ctx.font = 'bold 42px "Source Serif 4", Georgia, serif';
+        ctx.fillText((META[r.event_type]?.label || 'WYZWANIE BTD').toUpperCase(), 140, 860);
+        ctx.fillStyle = '#9EA0A4'; ctx.font = '500 26px "IBM Plex Sans", sans-serif';
+        ctx.fillText(`Lokalizacja: ${r.city || 'Polska'}`, 140, 915);
+      }
+
+      ctx.fillStyle = '#142425'; ctx.strokeStyle = '#00423A'; ctx.lineWidth = 4;
+      ctx.fillRect(80, 1240, 920, 440); ctx.strokeRect(80, 1240, 920, 440);
+      ctx.fillStyle = '#9EA0A4'; ctx.font = '700 26px "IBM Plex Sans", sans-serif'; ctx.fillText('OFICJALNY WYNIK NETTO', 130, 1320);
+      ctx.fillStyle = '#F7F6F2'; ctx.font = 'bold 90px "Source Serif 4", Georgia, serif'; ctx.fillText(r.official_result_str || 'UKOŃCZONO', 130, 1430);
+
+      ctx.fillStyle = '#D4B297'; ctx.font = '700 32px "IBM Plex Sans", sans-serif';
+      let subInfo = `Dystans: ${r.distance_label || '-'}   ·   Seria: ${computeStreak().streak} tyg.`;
+      if (r.place_open) subInfo += `   ·   Open: #${r.place_open}`;
+      ctx.fillText(subInfo, 130, 1520);
+
+      if (r.is_pb) {
+        ctx.fillStyle = '#10B981'; ctx.font = 'bold 30px "IBM Plex Sans", sans-serif';
+        ctx.fillText('★ NOWY REKORD ŻYCIOWY (PB)', 130, 1595);
+      }
+
+      const a = document.createElement('a'); a.download = `BTD_Karta_${r.event_name.replace(/[^a-zA-Z0-9]/g,'_')}.png`; a.href = c.toDataURL('image/png'); a.click();
     }
 
     function render() {
@@ -796,7 +1080,7 @@ V3_SUITE_HTML = r'''
       if (markersL) markersL.clearLayers();
       const list = all.filter(r => filter === 'all' || (filter === 'run' && r.event_type.startsWith('run_')) || (filter === 'bike' && r.event_type.startsWith('bike_')) || (filter === 'ocr' && ['hyrox','runmageddon','formoza'].includes(r.event_type)));
       const box = document.getElementById('r-list');
-      box.innerHTML = list.length ? '' : '<div style="padding:24px;text-align:center;color:var(--btd-muted);font-size:13px;">Brak zapisanych startów. Kliknij <b>+ Dodaj start (z Garmina lub ręcznie)</b> w prawym górnym rogu.</div>';
+      box.innerHTML = list.length ? '' : '<div style="padding:24px;text-align:center;color:var(--btd-muted);font-size:13px;">Brak zapisanych startów. Kliknij <b>+ Dodaj start</b> powyżej.</div>';
       list.forEach(r => {
         const m = META[r.event_type] || { label: r.event_type, bg: '#00423A', fg: '#FFF' };
         if (markersL && r.lat && r.lng) L.circleMarker([r.lat, r.lng], { radius: 9, fillColor: m.bg, color: '#D4B297', weight: 2, fillOpacity: 0.95 }).bindPopup(`<b>${r.event_name}</b><br>${r.official_result_str || ''}`).addTo(markersL);
@@ -807,19 +1091,37 @@ V3_SUITE_HTML = r'''
             <div>
               <span class="btd-v3-pill" style="background:${m.bg};color:${m.fg};">${m.label}</span>
               ${r.is_pb ? '<span class="btd-v3-pill" style="background:#10B981;color:#FFF;">PB</span>' : ''}
-              <div style="font-weight:700;font-size:14px;margin-top:6px;">${r.event_name}</div>
+              ${r.route_coords && r.route_coords.length > 1 ? '<span class="btd-v3-pill" style="background:#D4B297;color:#0E1B1C;">GPS</span>' : ''}
+              <div style="font-weight:700;font-size:14.5px;margin-top:6px;">${r.event_name}</div>
               <div style="font-size:12px;color:var(--btd-muted);">${r.event_date} · ${r.city} · ${r.distance_label || '-'}</div>
               ${r.notes ? `<div style="font-size:12px;color:var(--btd-muted);margin-top:4px;">${r.notes}</div>` : ''}
             </div>
-            <div style="text-align:right;"><div style="font-size:16px;font-weight:800;color:#00423A;">${r.official_result_str || '-'}</div><div style="font-size:11px;color:var(--btd-muted);">${r.place_open ? 'Open #' + r.place_open : ''}</div></div>
+            <div style="text-align:right;"><div style="font-family:'Source Serif 4',serif;font-size:18px;font-weight:700;color:var(--btd-ink);">${r.official_result_str || '-'}</div><div style="font-size:11px;color:var(--btd-muted);">${r.place_open ? 'Open #' + r.place_open : ''}</div></div>
           </div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btd-v3-btn-ghost b-map">Pokaż na mapie</button>
             <button type="button" class="btd-v3-btn-ghost b-card">Karta 9:16</button>
+            <button type="button" class="btd-v3-btn-ghost b-edit">Edytuj</button>
             <button type="button" class="btd-v3-btn-danger b-del" style="margin-left:auto;">Usuń</button>
           </div>`;
         div.querySelector('.b-map').onclick = () => focusMap(r);
         div.querySelector('.b-card').onclick = () => shareCard(r);
+        div.querySelector('.b-edit').onclick = () => {
+          editingId = r.id;
+          document.getElementById('r-form-title').textContent = 'Edytuj zawody: ' + r.event_name;
+          document.getElementById('r-name').value = r.event_name || '';
+          document.getElementById('r-type').value = r.event_type || 'run_road';
+          document.getElementById('r-date').value = r.event_date || '';
+          document.getElementById('r-city').value = r.city || '';
+          document.getElementById('r-dist').value = r.distance_label || '';
+          document.getElementById('r-time').value = r.official_result_str || '';
+          document.getElementById('r-place').value = r.place_open || '';
+          document.getElementById('r-pb').checked = !!r.is_pb;
+          document.getElementById('r-notes').value = r.notes || '';
+          garminCoords = r.route_coords || [];
+          fillGarminList();
+          document.getElementById('r-form').style.display = 'block';
+        };
         div.querySelector('.b-del').onclick = () => { if (confirm(`Usunąć start "${r.event_name}"?`)) { saveRaces(loadRaces().filter(x => x.id !== r.id)); render(); } };
         box.appendChild(div);
       });
@@ -829,7 +1131,7 @@ V3_SUITE_HTML = r'''
         all.forEach(r => { const l = META[r.event_type]?.label || r.event_type; cnt[l] = (cnt[l] || 0) + 1; });
         const ch = echarts.init(document.getElementById('r-chart'));
         ch.setOption({
-          tooltip: { trigger: 'axis' }, grid: { left: 35, right: 15, top: 20, bottom: 35 },
+          tooltip: { trigger: 'axis' }, grid: { left: 45, right: 20, top: 30, bottom: 40, containLabel: true },
           xAxis: { type: 'category', data: Object.keys(cnt).length ? Object.keys(cnt) : ['Brak startów'] },
           yAxis: { type: 'value', minInterval: 1 },
           series: [{ type: 'bar', data: Object.values(cnt).length ? Object.values(cnt) : [0], itemStyle: { color: '#00423A', borderRadius: [6,6,0,0] }, barMaxWidth: 42 }]
@@ -840,7 +1142,14 @@ V3_SUITE_HTML = r'''
         : '<div style="font-size:12.5px;color:var(--btd-muted);padding:12px 0;">Dodaj swoje pierwsze zawody z Garmina, aby wygenerować ranking PB i statystyki.</div>';
     }
 
-    document.getElementById('r-open-btn').onclick = () => { garminCoords = []; fillGarminList(); document.getElementById('r-form').style.display = 'block'; };
+    document.getElementById('r-open-btn').onclick = () => {
+      editingId = null;
+      document.getElementById('r-form-title').textContent = 'Dodaj zawody do biblioteki Startów';
+      document.getElementById('r-name').value = ''; document.getElementById('r-date').value = new Date().toISOString().slice(0,10);
+      document.getElementById('r-city').value = ''; document.getElementById('r-dist').value = ''; document.getElementById('r-time').value = '';
+      document.getElementById('r-place').value = ''; document.getElementById('r-pb').checked = false; document.getElementById('r-notes').value = '';
+      garminCoords = []; fillGarminList(); document.getElementById('r-form').style.display = 'block';
+    };
     document.getElementById('r-cancel').onclick = () => { document.getElementById('r-form').style.display = 'none'; };
     document.getElementById('r-save').onclick = async () => {
       const name = document.getElementById('r-name').value.trim();
@@ -857,7 +1166,25 @@ V3_SUITE_HTML = r'''
         try { const g = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(city)}`)).json(); if (g[0]) { lat = parseFloat(g[0].lat); lng = parseFloat(g[0].lon); } } catch (e) {}
       }
       const list = loadRaces();
-      list.unshift({ id: 'r-' + Date.now(), event_name: name, event_type: document.getElementById('r-type').value, event_date: document.getElementById('r-date').value || new Date().toISOString().slice(0,10), city, lat, lng, distance_label: document.getElementById('r-dist').value, official_result_str: document.getElementById('r-time').value, place_open: parseInt(document.getElementById('r-place').value) || null, is_pb: document.getElementById('r-pb').checked, route_coords: coords, notes: document.getElementById('r-notes').value });
+      const raceData = {
+        id: editingId || ('r-' + Date.now()),
+        event_name: name,
+        event_type: document.getElementById('r-type').value,
+        event_date: document.getElementById('r-date').value || new Date().toISOString().slice(0,10),
+        city, lat, lng,
+        distance_label: document.getElementById('r-dist').value,
+        official_result_str: document.getElementById('r-time').value,
+        place_open: parseInt(document.getElementById('r-place').value) || null,
+        is_pb: document.getElementById('r-pb').checked,
+        route_coords: coords,
+        notes: document.getElementById('r-notes').value
+      };
+      if (editingId) {
+        const idx = list.findIndex(x => x.id === editingId);
+        if (idx !== -1) list[idx] = raceData; else list.unshift(raceData);
+      } else {
+        list.unshift(raceData);
+      }
       saveRaces(list);
       document.getElementById('r-form').style.display = 'none';
       render();
@@ -877,18 +1204,17 @@ V3_SUITE_HTML = r'''
       out.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje biegi z Garmina i przygotowuje strategię startową...</div>';
       const ans = await askCoachCarter(`Ułóż zindywidualizowaną strategię tempa, tętna i żywienia (żele energetyczne, węglowodany/h, nawodnienie) na zawody: ${document.getElementById('s-goal').value} (${document.getElementById('s-dist').value} km, cel ${document.getElementById('s-mins').value} min). Odnieś się bezpośrednio do moich ostatnich treningów z Garmina.`);
       if (ans === '__NO_KEY__') return renderKeyPromptBox(out, runStrat);
-      out.innerHTML = `<div class="btd-ai-box">${ans}</div>`;
+      out.innerHTML = `<div class="btd-ai-box">${ans.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`;
     };
     document.getElementById('s-ai-plan').onclick = async function runPlan() {
       const out = document.getElementById('s-out');
       out.innerHTML = '<div class="btd-ai-box">Coach Carter układa spersonalizowany plan przygotowań do zawodów...</div>';
       const ans = await askCoachCarter(`Ułóż ${document.getElementById('s-wks').value}-tygodniowy plan treningowy przygotowujący mnie do zawodów: ${document.getElementById('s-goal').value} (cel ${document.getElementById('s-mins').value} min) na bazie mojej obecnej formy w Garminie.`);
       if (ans === '__NO_KEY__') return renderKeyPromptBox(out, runPlan);
-      out.innerHTML = `<div class="btd-ai-box">${ans}</div>`;
+      out.innerHTML = `<div class="btd-ai-box">${ans.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`;
     };
   }
 
-  // ================= 2. ZAKŁADKA "PLANY & ZEGAREK" =================
   function buildPlans() {
     const view = registerTab('plany', 'Plany & Zegarek', () => render());
     if (!view) return;
@@ -898,15 +1224,15 @@ V3_SUITE_HTML = r'''
     view.innerHTML = `
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="btd-v3-kicker" style="margin-bottom:4px;">Planowanie Treningów & Asystent Jednostki Dnia (Coach Carter AI)</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Układaj własne jednostki strukturalne lub wygeneruj spersonalizowany „Trening na dziś” z Coachem Carterem na bazie Twojej gotowości i historii Garmina.</div>
+          <div class="btd-v3-kicker" style="margin-bottom:4px;">Planowanie Treningów & Asystent Kolejnej Jednostki</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Kliknij <b>Zaproponuj najbliższy trening</b>, aby Coach Carter automatycznie wypełnił strukturę jednostki powyżej oraz przedstawił czytelne uzasadnienie pod spodem.</div>
         </div>
         <span class="btd-v3-pill" style="background:#00423A;color:#FFF;padding:6px 12px;">Konto Garmin Connect: Połączone</span>
       </div>
 
       <div class="btd-v3-grid-2">
         <div class="btd-v3-card">
-          <div class="btd-v3-kicker">Konstruktor treningu & Trening na dziś (Carter AI)</div>
+          <div class="btd-v3-kicker">Konstruktor jednostki treningowej</div>
           <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:12px;">
             <div><label class="btd-v3-label">Nazwa jednostki</label><input id="p-title" class="btd-v3-input" value="Interwały 5x1000m (4:15/km)"></div>
             <div><label class="btd-v3-label">Data</label><input id="p-date" type="date" class="btd-v3-input" value="${new Date().toISOString().slice(0,10)}"></div>
@@ -928,7 +1254,7 @@ V3_SUITE_HTML = r'''
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" id="p-save" class="btd-v3-btn-forest">Zapisz trening w planie</button>
-            <button type="button" id="p-ai" class="btd-v3-btn-sand">Wygeneruj Trening na dziś (Coach Carter AI)</button>
+            <button type="button" id="p-ai" class="btd-v3-btn-sand">Zaproponuj najbliższy trening</button>
           </div>
           <div id="p-ai-out"></div>
         </div>
@@ -943,7 +1269,7 @@ V3_SUITE_HTML = r'''
       const plans = loadP();
       const box = document.getElementById('p-list');
       if (!plans.length) {
-        box.innerHTML = '<div style="font-size:13px;color:var(--btd-muted);padding:16px 0;">Brak zapisanych jednostek. Użyj konstruktora po lewej lub wygeneruj trening z Coachem Carterem i kliknij <b>Zapisz trening w planie</b>.</div>';
+        box.innerHTML = '<div style="font-size:13px;color:var(--btd-muted);padding:16px 0;">Brak zapisanych jednostek. Kliknij <b>Zaproponuj najbliższy trening</b>, a następnie zapisz go jednym kliknięciem.</div>';
         return;
       }
       box.innerHTML = plans.map(p => `
@@ -972,34 +1298,68 @@ V3_SUITE_HTML = r'''
       render();
     };
 
-    document.getElementById('p-ai').onclick = async function runTodayAI() {
+    document.getElementById('p-ai').onclick = async function runNextWorkoutAI() {
       const b = document.getElementById('p-ai-out');
-      b.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje ostatnie obciążenia z Garmina i układa jednostkę na dziś...</div>';
-      const ans = await askCoachCarter('Zaproponuj mi 1 konkretny, optymalny trening na dziś na podstawie moich ostatnich treningów w Garminie. Podaj: 1) Nazwę jednostki, 2) Rozgrzewkę (czas i tempo/HR), 3) Część główną (dokładne odcinki i tempo/HR), 4) Schłodzenie, 5) Krótkie uzasadnienie fizjologiczne.');
-      if (ans === '__NO_KEY__') return renderKeyPromptBox(b, runTodayAI);
-      b.innerHTML = `
-        <div class="btd-ai-box">
-          <div>${ans}</div>
-          <div style="margin-top:12px;">
-            <button type="button" id="p-save-ai-direct" class="btd-v3-btn-forest">Zapisz tę propozycję Cartera w moich zaplanowanych jednostkach</button>
-          </div>
-        </div>`;
-      document.getElementById('p-save-ai-direct').onclick = () => {
-        const l = loadP();
-        l.unshift({
-          id: 'p-' + Date.now(),
-          title: 'Trening Dnia (Coach Carter AI)',
-          date: new Date().toISOString().slice(0, 10),
-          disc: document.getElementById('p-disc').value,
-          steps: [{ t: 'Rekomendacja AI', d: 'Według wytycznych', g: ans.slice(0, 260) + '...' }]
-        });
-        saveP(l);
-        render();
-      };
+      b.innerHTML = '<div class="btd-ai-box">Coach Carter analizuje Twoje ostatnie obciążenia i dobiera najbliższą jednostkę...</div>';
+      const prompt = `Zaproponuj mi 1 konkretny, optymalny najbliższy trening na podstawie moich ostatnich aktywności w Garminie.
+Zwróć odpowiedź WYŁĄCZNIE jako czysty obiekt JSON (bez znaczników markdown \`\`\`json) o dokładnie takiej strukturze:
+{
+  "title": "Krótka nazwa jednostki treningowej",
+  "discipline": "Bieganie",
+  "warmup_dur": "np. 15 min",
+  "warmup_target": "np. Spokojny bieg Z2 (5:25-5:45/km)",
+  "main_dur": "np. 6 x 800 m (przerwa 90s trucht)",
+  "main_target": "np. Tempo progowe 4:15-4:25/km (88-92% HRmax)",
+  "cooldown_dur": "np. 10 min",
+  "cooldown_target": "np. Luźne schłodzenie Z1 + rozciąganie",
+  "explanation": "Czytelne, konkretne uzasadnienie fizjologiczne (3-4 zdania) dlaczego ten trening jest teraz optymalny i na co zwrócić uwagę."
+}`;
+      const ans = await askCoachCarter(prompt);
+      if (ans === '__NO_KEY__') return renderKeyPromptBox(b, runNextWorkoutAI);
+
+      try {
+        const cleaned = ans.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+        const data = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
+
+        if (data.title) document.getElementById('p-title').value = data.title;
+        if (data.discipline && ['Bieganie', 'Rower', 'Siłownia'].includes(data.discipline)) {
+          document.getElementById('p-disc').value = data.discipline;
+        }
+        const rows = document.querySelectorAll('#p-steps .p-row');
+        if (rows[0]) {
+          rows[0].querySelector('.s-d').value = data.warmup_dur || '15 min';
+          rows[0].querySelector('.s-g').value = data.warmup_target || '';
+        }
+        if (rows[1]) {
+          rows[1].querySelector('.s-d').value = data.main_dur || '';
+          rows[1].querySelector('.s-g').value = data.main_target || '';
+        }
+        if (rows[2]) {
+          rows[2].querySelector('.s-d').value = data.cooldown_dur || '10 min';
+          rows[2].querySelector('.s-g').value = data.cooldown_target || '';
+        }
+
+        b.innerHTML = `
+          <div class="btd-ai-box">
+            <div style="font-family:'Source Serif 4',serif;font-size:15px;font-weight:700;color:#00423A;margin-bottom:8px;">
+              ✓ Propozycja została wpisana do formularza powyżej: ${data.title}
+            </div>
+            <div style="display:grid;gap:6px;font-size:13px;margin-bottom:10px;">
+              <div>• <b>Rozgrzewka:</b> ${data.warmup_dur} — ${data.warmup_target}</div>
+              <div>• <b>Część główna:</b> ${data.main_dur} — ${data.main_target}</div>
+              <div>• <b>Schłodzenie:</b> ${data.cooldown_dur} — ${data.cooldown_target}</div>
+            </div>
+            <div style="font-size:12.5px;color:var(--btd-muted);border-top:1px solid var(--btd-border);padding-top:8px;">
+              <b>Komentarz trenera:</b> ${data.explanation}
+            </div>
+          </div>`;
+      } catch (e) {
+        b.innerHTML = `<div class="btd-ai-box">${ans.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`;
+      }
     };
   }
 
-  // ================= 3. ZAKŁADKA "RUN CLUBY" =================
   function buildClubs() {
     const view = registerTab('kluby', 'Run Cluby', () => setTimeout(render, 50));
     if (!view) return;
@@ -1018,7 +1378,7 @@ V3_SUITE_HTML = r'''
       <div class="btd-v3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <div class="btd-v3-kicker" style="margin-bottom:4px;">Ghost Runner (Porównanie Formy Miesiąc-do-Miesiąca) & Tablica Ustawek</div>
-          <div style="font-size:12.5px;color:var(--btd-muted);">Porównaj swój aktualny kilometraż i intensywność z poprzednim 30-dniowym blokiem treningowym oraz planuj wspólne treningi grupowe.</div>
+          <div style="font-size:12.5px;color:var(--btd-muted);">Porównaj swój aktualny kilometraż z poprzednim 30-dniowym blokiem treningowym oraz planuj wspólne treningi grupowe.</div>
         </div>
         <button type="button" id="m-toggle-form" class="btd-v3-btn-forest">+ Dodaj ustawkę / wspólny start</button>
       </div>
@@ -1026,7 +1386,7 @@ V3_SUITE_HTML = r'''
       <div id="m-form-box" class="btd-v3-card" style="display:none;border:2px solid #00423A;">
         <div class="btd-v3-kicker">Nowa ustawka treningowa lub wspólny wyjazd na zawody</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
-          <div><label class="btd-v3-label">Nazwa wydarzenia *</label><input id="m-title" class="btd-v3-input" placeholder="np. Czwartkowe interwały / Wyjazd na Półmaraton"></div>
+          <div><label class="btd-v3-label">Nazwa wydarzenia *</label><input id="m-title" class="btd-v3-input" placeholder="np. Czwartkowe interwały"></div>
           <div><label class="btd-v3-label">Termin i godzina</label><input id="m-dt" class="btd-v3-input" value="Czwartek 18:30"></div>
           <div><label class="btd-v3-label">Punkt zbiórki / Miasto</label><input id="m-place" class="btd-v3-input" placeholder="np. Poznań — Park Cytadela"></div>
           <div><label class="btd-v3-label">Grupy tempowe / Założenia</label><input id="m-groups" class="btd-v3-input" value="Grupa A: 4:30/km · Grupa B: 5:15/km"></div>
@@ -1061,8 +1421,8 @@ V3_SUITE_HTML = r'''
       const rec = acts.filter(a => { const t = new Date(getActDate(a)); return t >= d30 && t <= ref; });
       const prv = acts.filter(a => { const t = new Date(getActDate(a)); return t >= d60 && t < d30; });
 
-      const kmRec = rec.reduce((s, a) => s + (parseFloat(a.km || a.dist || 0)), 0);
-      const kmPrv = prv.reduce((s, a) => s + (parseFloat(a.km || a.dist || 0)), 0);
+      const kmRec = rec.reduce((s, a) => s + parseKm(a), 0);
+      const kmPrv = prv.reduce((s, a) => s + parseKm(a), 0);
       const diff = kmRec - kmPrv;
 
       document.getElementById('ghost-kpis').innerHTML = `
@@ -1090,14 +1450,14 @@ V3_SUITE_HTML = r'''
         const ch = echarts.init(document.getElementById('ghost-chart'));
         ch.setOption({
           tooltip: { trigger: 'axis' },
-          grid: { left: 45, right: 20, top: 20, bottom: 35 },
+          grid: { left: 45, right: 20, top: 30, bottom: 35, containLabel: true },
           xAxis: { type: 'category', data: ['Poprzednie 30 dni (Ghost)', 'Ostatnie 30 dni (Aktualnie)'] },
           yAxis: { type: 'value', name: 'km' },
           series: [{
             type: 'bar',
             data: [
               { value: Number(kmPrv.toFixed(1)), itemStyle: { color: '#D4B297', borderRadius: [6,6,0,0] } },
-              { value: Number(kmRec.toFixed(1)), itemStyle: { color: '#00423A', borderRadius: [6,6,0,0] } }
+              { value: Number(kmRec.toFixed(1)), itemStyle: { color: isDarkMode() ? '#10B981' : '#00423A', borderRadius: [6,6,0,0] } }
             ],
             barMaxWidth: 56
           }]
@@ -1120,7 +1480,8 @@ V3_SUITE_HTML = r'''
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    startLabelObserver();
+    patchECharts();
+    enhanceUniversalGymUI();
     injectStreakBadges();
     buildStarty();
     buildPlans();
@@ -1129,7 +1490,7 @@ V3_SUITE_HTML = r'''
   });
 })();
 </script>
-<!-- ================= END BTD FULL SUITE V3.3 ================= -->
+<!-- ================= END BTD FULL SUITE V3.7 ================= -->
 '''
 
 BAT_CONTENT = """@echo off
@@ -1144,50 +1505,29 @@ def main():
         with open(BTD_PATH, "r", encoding="utf-8") as f:
             btd_code = f.read()
 
-        orig_len = len(btd_code)
-
-        # Chirurgiczne wycięcie każdego osieroconego bloku (nawet gdy brakuje otwierającego komentarza <!-- === BTD)
         while "END BTD" in btd_code:
             end_m = re.search(r"<!--\s*=+\s*END BTD[^>]*-->\s*", btd_code)
-            if not end_m:
-                break
+            if not end_m: break
             end_pos = end_m.end()
             chunk = btd_code[:end_pos]
-            starts = [
-                chunk.rfind("<!-- ================= BTD"),
-                chunk.rfind("<style>\n  .btd-v3-view"),
-                chunk.rfind("<style>\r\n  .btd-v3-view"),
-                chunk.rfind("<style>\n  /* Dopasowanie do kanonu BTD"),
-                chunk.rfind("<style>\r\n  /* Dopasowanie do kanonu BTD"),
-                chunk.rfind("<style>\n  .btd-streak-badge"),
-                chunk.rfind("<style>\r\n  .btd-streak-badge"),
-            ]
+            starts = [chunk.rfind("<!-- ================= BTD"), chunk.rfind("<style>\n  .btd-v3-view"), chunk.rfind("<style>\r\n  .btd-v3-view")]
             start_pos = max(starts)
-            if start_pos != -1:
-                btd_code = btd_code[:start_pos] + btd_code[end_pos:]
-            else:
-                break
+            if start_pos != -1: btd_code = btd_code[:start_pos] + btd_code[end_pos:]
+            else: break
 
         btd_code = btd_code.replace('"\n</body>"', '"</body>"').replace("'\n</body>'", "'</body>'")
-
-        with open(BTD_PATH, "w", encoding="utf-8") as f:
-            f.write(btd_code)
-
-        removed = orig_len - len(btd_code)
+        with open(BTD_PATH, "w", encoding="utf-8") as f: f.write(btd_code)
         compile(btd_code, BTD_PATH, "exec")
-        print(f"[OK] Oczyszczono btd.py (usunięto {removed} znaków starych skryptów) i zweryfikowano składnię.")
+        print("[OK] btd.py oczyszczony i zweryfikowany.")
 
-    with open(V3_HTML_PATH, "w", encoding="utf-8") as f:
-        f.write(V3_SUITE_HTML.strip())
-    print("[OK] Zapisano v3_suite.html (zwarty pasek boczny + Welcome Page + naprawiony Carter).")
+    with open(V3_HTML_PATH, "w", encoding="utf-8") as f: f.write(V3_SUITE_HTML.strip())
+    print("[OK] Zapisano v3_suite.html (V3.7).")
 
-    with open(APP_PATH, "w", encoding="utf-8") as f:
-        f.write(APP_PY)
+    with open(APP_PATH, "w", encoding="utf-8") as f: f.write(APP_PY)
     compile(APP_PY, APP_PATH, "exec")
     print("[OK] Zaktualizowano app.py.")
 
-    with open(BAT_PATH, "w", encoding="utf-8") as f:
-        f.write(BAT_CONTENT)
+    with open(BAT_PATH, "w", encoding="utf-8") as f: f.write(BAT_CONTENT)
     print("[OK] Zaktualizowano start_btd.bat.")
 
 if __name__ == "__main__":

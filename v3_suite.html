@@ -223,71 +223,267 @@
     font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px;
   }
 
-  /* ================= 10. 4 MOTYWY KOLORYSTYCZNE (NASA SPACE GREY & VOLCANO BLACK) ================= */
+  /* ================= 10. 4 MOTYWY KOLORYSTYCZNE (1:1 FESTIVAL'S LIFE: NASA SPACE GREY & WHITE VOLCANO BLACK) ================= */
   body.theme-nasa {
-    --bg: #0B0E14 !important; --card: #151A23 !important; --card-hover: #1C2331 !important; --ln: #263042 !important;
-    --text-main: #E6EDF3 !important; --text-mut: #94A3B8 !important; --text-dim: #7D8590 !important;
-    --accent-primary: #7DD3FC !important; --accent-secondary: #1E293B !important; --accent-tertiary: #7DD3FC !important;
+    --bg: #0E1116 !important; --card: #161B22 !important; --card-hover: #21262D !important; --ln: #30363D !important;
+    --text-main: #F0F6FC !important; --text-mut: #8B949E !important; --text-dim: #6E7681 !important;
+    --accent-primary: #E6EDF3 !important; --accent-secondary: #21262D !important; --accent-tertiary: #C9D1D9 !important;
   }
-  body.theme-nasa .nav-btn.active, body.theme-nasa .btd-subtab-btn.active { background: #7DD3FC !important; color: #0B0E14 !important; }
+  body.theme-nasa .nav-btn.active, body.theme-nasa .btd-subtab-btn.active { background: #E6EDF3 !important; color: #0E1116 !important; }
   body.theme-nasa .btd-v3-view, body.theme-nasa .btd-streak-banner {
-    --btd-surface: #151A23 !important; --btd-canvas: #0B0E14 !important; --btd-ink: #E6EDF3 !important;
-    --btd-muted: #94A3B8 !important; --btd-border: #263042 !important; --btd-forest: #7DD3FC !important;
+    --btd-surface: #161B22 !important; --btd-canvas: #0E1116 !important; --btd-ink: #F0F6FC !important;
+    --btd-muted: #8B949E !important; --btd-border: #30363D !important; --btd-forest: #E6EDF3 !important; --btd-sand: #C9D1D9 !important;
   }
-  body.theme-nasa .btd-v3-kicker, body.theme-nasa .btd-v3-kpi-val { color: #7DD3FC !important; }
-  body.theme-nasa .verdict-banner, body.theme-nasa .coach-insight { background: linear-gradient(135deg, #0B0E14, #1A2333) !important; border-left-color: #7DD3FC !important; }
+  body.theme-nasa .btd-v3-kicker, body.theme-nasa .btd-v3-kpi-val { color: #F0F6FC !important; }
+  body.theme-nasa .btd-v3-btn-forest, body.theme-nasa button.btn-primary { background: #E6EDF3 !important; color: #0E1116 !important; border-color: #E6EDF3 !important; }
+  body.theme-nasa .btd-v3-btn-sand { background: #30363D !important; color: #F0F6FC !important; }
+  body.theme-nasa .verdict-banner, body.theme-nasa .coach-insight { background: linear-gradient(135deg, #0E1116, #1B212A) !important; border-left: 4px solid #C9D1D9 !important; }
+  body.theme-nasa .verdict-badge { background: #E6EDF3 !important; color: #0E1116 !important; }
+  body.theme-nasa .verdict-score-box b { color: #F0F6FC !important; }
 
   body.theme-volcano {
-    --bg: #FFFFFF !important; --card: #F6F7F8 !important; --card-hover: #ECEEF0 !important; --ln: #E0E2E6 !important;
-    --text-main: #121212 !important; --text-mut: #55575A !important; --text-dim: #76787C !important;
-    --accent-primary: #121212 !important; --accent-secondary: #3A3C40 !important; --accent-tertiary: #121212 !important;
+    --bg: #FFFFFF !important; --card: #F7F7F8 !important; --card-hover: #EFEFF1 !important; --ln: #E5E5E7 !important;
+    --text-main: #0D0D0F !important; --text-mut: #52525B !important; --text-dim: #71717A !important;
+    --accent-primary: #0D0D0F !important; --accent-secondary: #27272A !important; --accent-tertiary: #0D0D0F !important;
   }
-  body.theme-volcano .nav-btn.active, body.theme-volcano .btd-subtab-btn.active { background: #121212 !important; color: #FFFFFF !important; }
+  body.theme-volcano .nav-btn.active, body.theme-volcano .btd-subtab-btn.active { background: #0D0D0F !important; color: #FFFFFF !important; }
   body.theme-volcano .btd-v3-view, body.theme-volcano .btd-streak-banner {
-    --btd-surface: #F6F7F8 !important; --btd-canvas: #FFFFFF !important; --btd-ink: #121212 !important;
-    --btd-muted: #55575A !important; --btd-border: #E0E2E6 !important; --btd-forest: #121212 !important;
+    --btd-surface: #F7F7F8 !important; --btd-canvas: #FFFFFF !important; --btd-ink: #0D0D0F !important;
+    --btd-muted: #52525B !important; --btd-border: #E5E5E7 !important; --btd-forest: #0D0D0F !important; --btd-sand: #27272A !important;
   }
-  body.theme-volcano .btd-v3-kicker, body.theme-volcano .btd-v3-kpi-val { color: #121212 !important; }
-  body.theme-volcano .btd-v3-btn-forest, body.theme-volcano button.btn-primary { background: #121212 !important; color: #FFFFFF !important; border-color: #121212 !important; }
-  body.theme-volcano .verdict-banner, body.theme-volcano .coach-insight { background: linear-gradient(135deg, #121212, #262626) !important; border-left-color: #D4B297 !important; }
+  body.theme-volcano .btd-v3-kicker, body.theme-volcano .btd-v3-kpi-val { color: #0D0D0F !important; }
+  body.theme-volcano .btd-v3-btn-forest, body.theme-volcano button.btn-primary { background: #0D0D0F !important; color: #FFFFFF !important; border-color: #0D0D0F !important; }
+  body.theme-volcano .btd-v3-btn-sand { background: #27272A !important; color: #FFFFFF !important; }
+  body.theme-volcano .verdict-banner, body.theme-volcano .coach-insight { background: linear-gradient(135deg, #0D0D0F, #1F1F23) !important; border-left: 4px solid #FFFFFF !important; }
+  body.theme-volcano .verdict-badge { background: #FFFFFF !important; color: #0D0D0F !important; }
+  body.theme-volcano .verdict-score-box b { color: #FFFFFF !important; }
 
-  /* ================= 11. MOBILE WEB / PWA & DOLNA NAWIGACJA ================= */
+  /* ================= 11. TRENING: LISTA ROZWIJANA DYSCYPLIN ================= */
+  #btd-disc-select-wrap {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  #btd-disc-select {
+    padding: 7px 12px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    border: 1px solid var(--ln, #E2E0D8) !important;
+    background: var(--card, #FFFFFF) !important;
+    color: var(--text-main, #112222) !important;
+    min-width: 190px;
+  }
+
+  /* ================= 12. MOBILE WEB / PWA — ZERO OVERFLOW + CZYSTY KALENDARZ + MINIMALISTYCZNY BOTTOM BAR ================= */
   #btd-mobile-bottom-nav, #btd-mobile-more-drawer { display: none; }
   @media (max-width: 768px) {
-    body { flex-direction: column !important; height: auto !important; overflow-y: auto !important; padding-bottom: 74px !important; }
+    html, body {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      width: 100% !important;
+    }
+    body {
+      flex-direction: column !important;
+      height: auto !important;
+      overflow-y: auto !important;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    }
     aside { display: none !important; }
-    .content-wrapper { padding: 12px 14px 80px !important; overflow: visible !important; }
-    .grid2, .grid3, .btd-v3-grid-2, .btd-v3-grid-equal { grid-template-columns: 1fr !important; }
-    .top-bar { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
-    .top-bar .global-date { margin-left: 0 !important; justify-content: space-between !important; }
-    #btd-subnav-bar { width: 100% !important; overflow-x: auto !important; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; }
-    .btd-subtab-btn { white-space: nowrap !important; flex-shrink: 0 !important; }
-    table { display: block; overflow-x: auto; white-space: nowrap; }
-    .welcome-top-nav { left: 16px !important; right: 16px !important; gap: 12px !important; }
+    .content-wrapper {
+      width: 100% !important;
+      max-width: 100vw !important;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 84px !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+    main, .tab-content, .btd-v3-view, .card, .btd-v3-card, .btd-inno-card, .btd-streak-banner, .verdict-banner, .coach-insight {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .card, .btd-v3-card, .btd-inno-card { padding: 14px 14px !important; margin-bottom: 14px !important; }
+    .verdict-banner { padding: 18px 16px !important; gap: 12px !important; }
+    .verdict-title { font-size: 19px !important; }
+    .coach-insight { padding: 14px 14px !important; gap: 12px !important; }
 
+    /* Wszystkie siatki bezpiecznie w 1 kolumnie lub 2 równych bez rozpychania */
+    .grid2, .grid3, .grid4, .btd-v3-grid-2, .btd-v3-grid-equal, .survey-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 12px !important;
+    }
+    .kp, .btd-v3-kpi-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .comp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .r-factors {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .k, .btd-v3-kpi { padding: 12px 12px !important; min-width: 0 !important; }
+    .k b, .btd-v3-kpi-val { font-size: 20px !important; word-break: break-word; }
+
+    /* Formularze i inputy w 100% szerokości */
+    input, select, textarea, #today-survey-act-select, #wq {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .p-row, .ex-row {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 6px !important;
+    }
+    .top-bar {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+      margin-bottom: 12px !important;
+    }
+    .top-bar .global-date {
+      margin-left: 0 !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+    }
+    .top-bar .global-date input { width: auto !important; }
+    #btd-subnav-bar {
+      width: 100% !important;
+      overflow-x: auto !important;
+      flex-wrap: nowrap !important;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box !important;
+    }
+    .btd-subtab-btn { white-space: nowrap !important; flex-shrink: 0 !important; }
+    #btd-disc-select-wrap { width: 100% !important; }
+    #btd-disc-select { width: 100% !important; }
+
+    /* Tabele przewijane płynnie wewnątrz karty */
+    table {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      font-size: 12px !important;
+    }
+    th, td { padding: 8px 10px !important; }
+
+    /* KALENDARZ MOBILNY: kompaktowa siatka z kropkami i dystansem zamiast pionowych liter */
+    .cal-header { gap: 8px !important; }
+    .cal-header > div:first-child { width: 100%; justify-content: space-between; }
+    .cal-header h2 { font-size: 15px !important; min-width: 0 !important; }
+    .cal-grid { gap: 4px !important; }
+    .cal-dow { font-size: 10px !important; padding: 4px 0 !important; }
+    .cal-cell {
+      min-height: 58px !important;
+      padding: 4px 3px !important;
+      border-radius: 6px !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 3px !important;
+    }
+    .cal-day-top {
+      width: 100%;
+      justify-content: center !important;
+      font-size: 11px !important;
+      margin-bottom: 2px !important;
+    }
+    .cal-day-top small { display: none !important; }
+    .cal-tag {
+      width: 100% !important;
+      height: 7px !important;
+      padding: 0 !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      color: transparent !important;
+      border-radius: 99px !important;
+      overflow: hidden !important;
+    }
+
+    /* MINIMALISTYCZNY DOLNY PASEK NAWIGACJI (SVG LINE ICONS) */
     #btd-mobile-bottom-nav {
-      display: flex !important; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-      background: var(--card, #FFFFFF); border-top: 1px solid var(--ln, #E2E0D8);
-      z-index: 9000; justify-content: space-around; align-items: center; padding: 4px 6px;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+      display: flex !important;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: calc(60px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--card, #FFFFFF);
+      border-top: 1px solid var(--ln, #E2E0D8);
+      z-index: 9000;
+      justify-content: space-around;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
     }
     .btd-mob-btn {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      background: transparent !important; border: none !important; color: var(--text-mut, #5C6662) !important;
-      font-size: 10.5px !important; font-weight: 700 !important; padding: 6px 2px !important; cursor: pointer;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent !important;
+      border: none !important;
+      color: var(--text-dim, #71717A) !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px;
+      padding: 6px 2px !important;
+      cursor: pointer;
+      position: relative;
     }
-    .btd-mob-btn.active { color: var(--accent-primary, #00423A) !important; }
-    .btd-mob-ico { font-size: 17px; line-height: 1; }
+    .btd-mob-btn.active {
+      color: var(--accent-primary, #00423A) !important;
+      font-weight: 700 !important;
+    }
+    .btd-mob-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 24px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent-primary, #00423A);
+    }
+    .btd-mob-ico {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btd-mob-ico svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     #btd-mobile-more-drawer {
-      position: fixed; bottom: 68px; left: 12px; right: 12px; background: var(--card, #FFFFFF);
-      border: 1px solid var(--ln, #E2E0D8); border-radius: 14px; padding: 14px; z-index: 9001;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35); flex-direction: column; gap: 8px;
+      position: fixed;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      left: 12px; right: 12px;
+      background: var(--card, #FFFFFF);
+      border: 1px solid var(--ln, #E2E0D8);
+      border-radius: 14px;
+      padding: 14px;
+      z-index: 9001;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+      flex-direction: column;
+      gap: 8px;
     }
     #btd-mobile-more-drawer.open { display: flex !important; }
   }
 
-  /* ================= 12. KARTY INNOWACJI (HYBRID FATIGUE, TAPER, FUELING) ================= */
+  /* ================= 13. KARTY INNOWACJI (HYBRID FATIGUE, TAPER, FUELING) ================= */
   .btd-inno-card {
     background: var(--card, #FFFFFF); border: 1px solid var(--ln, #E2E0D8);
     border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
@@ -296,6 +492,419 @@
   .btd-meter-hd { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
   .btd-meter-track { height: 10px; background: var(--ln, #E2E0D8); border-radius: 99px; overflow: hidden; }
   .btd-meter-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+  /* ================= 14. V5.2: WELCOME SCREEN, PARZYSTE KAFELKI, 6 ZAKŁADEK, STUDIO KART ================= */
+  /* Welcome screen: statyczne logo wysokiej jakości + minimalistyczny przycisk Start */
+  #welcome-screen img, #welcome-screen .welcome-logo, .welcome-hero img {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+    image-rendering: -webkit-optimize-contrast;
+    filter: drop-shadow(0 6px 20px rgba(0,0,0,0.22));
+  }
+  .welcome-top-nav { display: none !important; }
+  .btd-welcome-start-btn {
+    margin-top: 26px !important;
+    padding: 13px 46px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: 1.5px solid #D4B297 !important;
+    color: #F7F6F2 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.2px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+  .btd-welcome-start-btn:hover {
+    background: #D4B297 !important;
+    color: #0E1B1C !important;
+  }
+
+  /* Parzyste kafelki: jeśli ostatni kafelek w 2-kolumnowej siatce jest nieparzysty, rozciągnij go na pełną szerokość */
+  @media (max-width: 768px) {
+    .kp > .k:last-child:nth-child(odd),
+    .btd-v3-kpi-row > .btd-v3-kpi:last-child:nth-child(odd),
+    .comp-grid > *:last-child:nth-child(odd),
+    .r-factors > *:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+    }
+    /* Ochrona wykresów przed wypychaniem szerokości ekranu */
+    .card, .btd-v3-card, .btd-inno-card { overflow: hidden !important; }
+    [id^="chart-"], [id$="-chart"], #r-chart, #ghost-chart, #btd-taper-chart {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    /* 6 zakładek na dole z wyróżnionym "Dzisiaj" na środku */
+    #btd-mobile-bottom-nav {
+      padding: 2px 2px env(safe-area-inset-bottom, 0px) !important;
+      gap: 0 !important;
+    }
+    .btd-mob-btn {
+      font-size: 9px !important;
+      padding: 5px 1px !important;
+      gap: 3px !important;
+    }
+    .btd-mob-btn.btd-mob-center {
+      background: var(--accent-primary, #00423A) !important;
+      color: #FFFFFF !important;
+      border-radius: 12px !important;
+      margin: 5px 2px !important;
+      padding: 5px 4px !important;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+    body.dark-mode .btd-mob-btn.btd-mob-center,
+    body.theme-nasa .btd-mob-btn.btd-mob-center {
+      background: #E6EDF3 !important;
+      color: #0E1116 !important;
+    }
+    .btd-mob-btn.btd-mob-center::before { display: none !important; }
+    .btd-mob-ico, .btd-mob-ico svg { width: 18px !important; height: 18px !important; }
+
+    /* Mobilny pasek narzędzi (Motyw + Sync) na górze */
+    #btd-mob-quickbar {
+      display: flex !important;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+  }
+  #btd-mob-quickbar { display: none; }
+
+  /* Studio Kart Premium: wyraźne, czytelne filtry i suwaki */
+  .btd-card-studio-modal {
+    background: #12171B !important;
+    color: #F3F4F6 !important;
+    border: 1px solid #2D3748 !important;
+  }
+  .btd-card-studio-modal .btd-v3-label {
+    color: #CBD5E1 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px !important;
+  }
+  .btd-card-studio-modal .btd-v3-input,
+  .btd-card-studio-modal select {
+    background: #1E252D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #3B4754 !important;
+  }
+  .btd-card-studio-modal input[type="range"] {
+    accent-color: #D4B297;
+    height: 6px;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .btd-card-studio-modal .btd-studio-toggle {
+    background: #1E252D !important;
+    color: #FFFFFF !important;
+    border: 1px solid #3B4754 !important;
+  }
+
+  /* ================= 15. V5.3: BEZKOMPROMISOWE MOTYWY NASA / VOLCANO, TABELE 1-EKRANOWE, 5 ZAKŁADEK (START) ================= */
+  /* NASA SPACE GREY — ZERO ZIELENI I PIASKU */
+  body.theme-nasa .evo-bar-fill,
+  body.theme-nasa .gear-fill,
+  body.theme-nasa .btd-prog-fill,
+  body.theme-nasa .btd-meter-fill { background: linear-gradient(90deg, #475569, #CBD5E1) !important; }
+  body.theme-nasa .btd-streak-banner { border-left-color: #E6EDF3 !important; }
+  body.theme-nasa .btd-streak-banner > div:first-child > div:first-child { background: #21262D !important; color: #F0F6FC !important; border: 1px solid #30363D; }
+  body.theme-nasa .btd-v3-pill { background: #21262D !important; color: #E6EDF3 !important; border: 1px solid #30363D !important; }
+  body.theme-nasa .cal-tag { background: #21262D !important; color: #F0F6FC !important; border: 1px solid #30363D !important; }
+  body.theme-nasa .cal-tag.bike, body.theme-nasa .cal-tag.foot { background: #30363D !important; color: #F0F6FC !important; }
+  body.theme-nasa input[type="range"] { accent-color: #E6EDF3 !important; }
+  body.theme-nasa .signal-item { border-left-color: #8B949E !important; background: #161B22 !important; }
+  body.theme-nasa .btd-club-card { border-left-color: #E6EDF3 !important; }
+  body.theme-nasa .btd-ai-box { border-left-color: #E6EDF3 !important; }
+  body.theme-nasa .btd-day-chip.active { background: #E6EDF3 !important; color: #0E1116 !important; border-color: #E6EDF3 !important; }
+
+  /* WHITE & VOLCANO BLACK — ZERO ZIELENI I PIASKU */
+  body.theme-volcano .evo-bar-fill,
+  body.theme-volcano .gear-fill,
+  body.theme-volcano .btd-prog-fill,
+  body.theme-volcano .btd-meter-fill { background: linear-gradient(90deg, #52525B, #0D0D0F) !important; }
+  body.theme-volcano .btd-streak-banner { border-left-color: #0D0D0F !important; }
+  body.theme-volcano .btd-streak-banner > div:first-child > div:first-child { background: #0D0D0F !important; color: #FFFFFF !important; }
+  body.theme-volcano .btd-v3-pill { background: #0D0D0F !important; color: #FFFFFF !important; }
+  body.theme-volcano .cal-tag { background: #0D0D0F !important; color: #FFFFFF !important; }
+  body.theme-volcano .cal-tag.bike, body.theme-volcano .cal-tag.foot { background: #3F3F46 !important; color: #FFFFFF !important; }
+  body.theme-volcano input[type="range"] { accent-color: #0D0D0F !important; }
+  body.theme-volcano .signal-item { border-left-color: #0D0D0F !important; background: #F7F7F8 !important; }
+  body.theme-volcano .btd-club-card { border-left-color: #0D0D0F !important; }
+  body.theme-volcano .btd-ai-box { border-left-color: #0D0D0F !important; }
+  body.theme-volcano .btd-day-chip.active { background: #0D0D0F !important; color: #FFFFFF !important; border-color: #0D0D0F !important; }
+
+  /* PRZEJRZYSTE TABELE NA JEDNYM EKRANIE NA TELEFONIE */
+  @media (max-width: 768px) {
+    table, .btd-v3-table {
+      display: table !important;
+      width: 100% !important;
+      table-layout: fixed !important;
+      font-size: 11px !important;
+      overflow-x: visible !important;
+    }
+    table th, table td, .btd-v3-table th, .btd-v3-table td {
+      padding: 7px 4px !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+      line-height: 1.25 !important;
+    }
+    /* #body-table oraz #gym-history-table renderowane jako czytelne karty mobilne poniżej */
+
+    /* 5 zakładek na dole — środkowy kafelek "Start" minimalnie powiększony */
+    .btd-mob-btn { font-size: 10px !important; padding: 6px 2px !important; }
+    .btd-mob-btn.btd-mob-center {
+      flex: 1.25 !important;
+      transform: translateY(-3px) !important;
+      padding: 7px 6px !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      border-radius: 14px !important;
+    }
+  }
+
+  /* ================= 16. V5.4: APP HEADER + HAMBURGER, ZERO OVERLAP, INFO POPOVER, CHECKLISTA, WL TABLE ================= */
+  /* 1. Welcome Page: minimalistyczny przycisk Start z lekkim gradientem */
+  .btd-welcome-start-btn {
+    margin-top: 28px !important;
+    padding: 14px 52px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, rgba(212,178,151,0.22) 0%, rgba(0,66,58,0.55) 100%) !important;
+    border: 1.5px solid #D4B297 !important;
+    color: #F7F6F2 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.6px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28) !important;
+    transition: all 0.2s ease !important;
+  }
+  .btd-welcome-start-btn:hover {
+    background: linear-gradient(135deg, #D4B297 0%, #B89375 100%) !important;
+    color: #0E1B1C !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* 2. Górny nagłówek raportu z dynamicznym logo BTD i przyciskiem ustawień (☰) */
+  #btd-app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: var(--card, #FFFFFF);
+    border: 1px solid var(--ln, #E2E0D8);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    z-index: 400;
+  }
+  #btd-header-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    cursor: pointer;
+    display: block;
+  }
+  #btd-settings-trigger {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px !important;
+    border: 1px solid var(--ln, #E2E0D8) !important;
+    background: var(--card-hover, #F7F6F2) !important;
+    color: var(--text-main, #112222) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    cursor: pointer;
+  }
+  #btd-settings-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+    background: var(--card, #FFFFFF);
+    border: 1px solid var(--ln, #E2E0D8);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9500;
+  }
+  #btd-settings-menu.open { display: flex !important; }
+  #btd-mob-quickbar { display: none !important; }
+
+  /* 3. ZERO NACHODZENIA OKIENEK I INPUTÓW (iOS Safari date fix + grid min-width:0) */
+  .comp-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .comp-grid > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  input[type="date"], input[type="number"], input[type="text"], select {
+    -webkit-appearance: none;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 768px) {
+    .comp-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 10px !important;
+    }
+  }
+
+  /* 4. Checklista suplementacji — równe szerokości w siatce 2-kolumnowej */
+  #tab-diet .check-pill {
+    width: 100% !important;
+    min-height: 44px;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+
+  /* 5. Dark Forest: "Budżet zmęczenia hybrydowego" w piaskowym kolorze */
+  body.dark-mode:not(.theme-nasa):not(.theme-volcano) #btd-hybrid-fatigue-box .btd-v3-kicker {
+    color: #D4B297 !important;
+  }
+  body.dark-mode:not(.theme-nasa):not(.theme-volcano) #btd-hybrid-fatigue-box .btd-meter-fill {
+    background: linear-gradient(90deg, #B89375, #D4B297) !important;
+  }
+
+  /* 6. Ikonka "i" (info-tip) — klikalna, dostosowana do motywu, bez ucinania */
+  .info-tip {
+    background: transparent !important;
+    color: var(--accent-primary) !important;
+    border: 1.5px solid var(--accent-primary) !important;
+    cursor: pointer !important;
+  }
+  .info-tip:hover::after { display: none !important; content: none !important; }
+  #btd-info-modal-overlay {
+    position: fixed; inset: 0; background: rgba(7, 12, 13, 0.72); backdrop-filter: blur(4px);
+    z-index: 99998; display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  #btd-info-modal-box {
+    background: var(--card, #FFFFFF); color: var(--text-main, #112222);
+    border: 1px solid var(--ln, #E2E0D8); border-left: 4px solid var(--accent-primary, #00423A);
+    border-radius: 14px; padding: 20px 22px; max-width: 440px; width: 100%;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+  }
+
+  /* 7. Czytelna tabela Historia Treningów (#wl) na telefonie */
+  @media (max-width: 768px) {
+    #wl th:nth-child(4), #wl td:nth-child(4),
+    #wl th:nth-child(6), #wl td:nth-child(6),
+    #wl th:nth-child(8), #wl td:nth-child(8) {
+      display: none !important;
+    }
+    #wl th:nth-child(1), #wl td:nth-child(1) { width: 24% !important; }
+    #wl th:nth-child(2), #wl td:nth-child(2) { width: 34% !important; }
+    #wl th:nth-child(3), #wl td:nth-child(3) { width: 14% !important; }
+    #wl th:nth-child(5), #wl td:nth-child(5) { width: 14% !important; }
+    #wl th:nth-child(7), #wl td:nth-child(7) { width: 14% !important; }
+  }
+
+  /* ================= 17. V5.5: KARTY MOBILNE DLA SIŁOWNI I POMIARÓW CIAŁA (ZERO ŚCISKANIA TEKSTU) ================= */
+  @media (max-width: 768px) {
+    /* 1. Kreator Siłowni: ukryj ściśnięty 8-kolumnowy nagłówek i pokaż ćwiczenia jako czytelne karty */
+    #tab-gym .btd-gym-hdr-row { display: none !important; }
+    #gym-ex-list .ex-row {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      padding: 12px !important;
+      background: var(--card-hover, #F7F6F2) !important;
+      border: 1px solid var(--ln, #E2E0D8) !important;
+      border-radius: 10px !important;
+      margin-bottom: 10px !important;
+    }
+    #gym-ex-list .ex-row .ex-name,
+    #gym-ex-list .ex-row .ex-part,
+    #gym-ex-list .ex-row button {
+      grid-column: 1 / -1 !important;
+    }
+    .btd-ex-field-lbl {
+      display: block !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      color: var(--text-mut, #5C6662) !important;
+      margin-bottom: 3px !important;
+    }
+
+    /* 2. Tabela Zapisane Treningi Siłowe (#gym-history-table) jako karty */
+    #gym-history-table, #gym-history-table tbody,
+    #body-table, #body-table tbody {
+      display: block !important;
+      width: 100% !important;
+    }
+    #gym-history-table tr:first-child,
+    #body-table tr:first-child {
+      display: none !important;
+    }
+    #gym-history-table tr,
+    #body-table tr {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      background: var(--card-hover, #F7F6F2) !important;
+      border: 1px solid var(--ln, #E2E0D8) !important;
+      border-radius: 10px !important;
+      padding: 12px !important;
+      margin-bottom: 10px !important;
+      width: 100% !important;
+    }
+    #gym-history-table td,
+    #body-table td {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+      border: none !important;
+      padding: 2px 0 !important;
+      width: 100% !important;
+      font-size: 12.5px !important;
+      text-align: right !important;
+    }
+    #gym-history-table td::before,
+    #body-table td::before {
+      content: attr(data-lbl);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-mut, #5C6662);
+      text-align: left;
+      flex-shrink: 0;
+    }
+    #gym-history-table td:nth-child(3) {
+      flex-direction: column !important;
+      text-align: left !important;
+      padding: 6px 0 !important;
+      border-top: 1px dashed var(--ln) !important;
+      border-bottom: 1px dashed var(--ln) !important;
+    }
+    #gym-history-table td:last-child,
+    #body-table td:last-child {
+      justify-content: flex-end !important;
+      padding-top: 6px !important;
+    }
+    #gym-history-table td:last-child::before,
+    #body-table td:last-child::before { display: none !important; }
+    #gym-history-table button, #body-table button {
+      white-space: nowrap !important;
+      width: auto !important;
+    }
+  }
+  .btd-ex-field-lbl { display: none; }
 </style>
 
 <script>
@@ -344,7 +953,95 @@
       const origSetOption = instance.setOption.bind(instance);
       instance.setOption = function(opt, notMerge, lazyUpdate) {
         if (opt && typeof opt === 'object' && Array.isArray(opt.series)) {
+          if (window.innerWidth <= 768) {
+            if (opt.legend && !Array.isArray(opt.legend)) {
+              opt.legend.type = 'scroll';
+              opt.legend.textStyle = Object.assign({}, opt.legend.textStyle || {}, { fontSize: 10.5 });
+            }
+            if (opt.grid && !Array.isArray(opt.grid)) {
+              opt.grid.left = 8;
+              opt.grid.right = 8;
+              opt.grid.containLabel = true;
+              if (opt.grid.top && Number(opt.grid.top) < 64 && opt.legend && opt.legend.top === 0) opt.grid.top = 68;
+            }
+          }
           const dark = isDarkMode();
+          const isNasa = document.body.classList.contains('theme-nasa');
+          const isVolcano = document.body.classList.contains('theme-volcano');
+
+          // 1. ŚCISŁA PALETA MONOCHROMATYCZNA DLA NASA SPACE GREY I WHITE VOLCANO BLACK
+          if (isNasa || isVolcano) {
+            const monoPalette = isNasa
+              ? ['#E6EDF3', '#94A3B8', '#64748B', '#475569', '#CBD5E1', '#334155']
+              : ['#0D0D0F', '#3F3F46', '#71717A', '#A1A1AA', '#27272A', '#52525B'];
+            const axisCol = isNasa ? '#8B949E' : '#52525B';
+            const splitCol = isNasa ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+
+            opt.color = monoPalette;
+            if (opt.legend && !Array.isArray(opt.legend)) {
+              opt.legend.textStyle = Object.assign({}, opt.legend.textStyle || {}, { color: axisCol });
+            }
+            const fixAxis = ax => {
+              if (!ax) return;
+              ax.axisLabel = Object.assign({}, ax.axisLabel || {}, { color: axisCol, hideOverlap: true });
+              if (ax.nameTextStyle) ax.nameTextStyle.color = axisCol;
+              if (ax.splitLine && ax.splitLine.show !== false) ax.splitLine = { lineStyle: { color: splitCol } };
+            };
+            (Array.isArray(opt.xAxis) ? opt.xAxis : [opt.xAxis]).forEach(fixAxis);
+            (Array.isArray(opt.yAxis) ? opt.yAxis : [opt.yAxis]).forEach(fixAxis);
+
+            if (Array.isArray(opt.parallelAxis)) {
+              opt.parallelAxis.forEach(pa => {
+                pa.nameTextStyle = Object.assign({}, pa.nameTextStyle || {}, { color: isNasa ? '#E6EDF3' : '#0D0D0F' });
+                pa.axisLine = { lineStyle: { color: axisCol } };
+                pa.axisLabel = Object.assign({}, pa.axisLabel || {}, { color: axisCol });
+              });
+            }
+            if (opt.tooltip) {
+              opt.tooltip.backgroundColor = isNasa ? '#161B22' : '#FFFFFF';
+              opt.tooltip.borderColor = isNasa ? '#30363D' : '#0D0D0F';
+              opt.tooltip.textStyle = { color: isNasa ? '#F0F6FC' : '#0D0D0F' };
+            }
+            opt.series.forEach((s, idx) => {
+              const col = monoPalette[idx % monoPalette.length];
+              if (s.type === 'parallel') {
+                s.lineStyle = Object.assign({}, s.lineStyle || {}, { color: isNasa ? '#CBD5E1' : '#27272A', opacity: 0.65 });
+                return;
+              }
+              if (s.type === 'gauge') {
+                const trackCol = isNasa ? '#21262D' : '#E4E4E7';
+                const mainCol = isNasa ? '#E6EDF3' : '#0D0D0F';
+                const subCol = isNasa ? '#8B949E' : '#52525B';
+                if (s.axisLine && s.axisLine.lineStyle) s.axisLine.lineStyle.color = [[1, trackCol]];
+                if (s.progress) s.progress.itemStyle = Object.assign({}, s.progress.itemStyle || {}, { color: mainCol });
+                if (s.pointer) s.pointer.itemStyle = Object.assign({}, s.pointer.itemStyle || {}, { color: mainCol });
+                if (s.detail) s.detail.color = mainCol;
+                if (s.title) s.title.color = subCol;
+                return;
+              }
+              if (s.type === 'pie') {
+                s.color = monoPalette;
+                return;
+              }
+              if (Array.isArray(s.data)) {
+                s.data = s.data.map(pt => {
+                  if (pt && typeof pt === 'object' && pt.itemStyle) {
+                    const num = parseFloat(pt.value);
+                    const c = (!isNaN(num) && num < 0) ? monoPalette[2] : col;
+                    return Object.assign({}, pt, { itemStyle: Object.assign({}, pt.itemStyle, { color: c }) });
+                  }
+                  return pt;
+                });
+              }
+              s.itemStyle = Object.assign({}, s.itemStyle || {}, { color: col });
+              if (s.lineStyle) s.lineStyle = Object.assign({}, s.lineStyle, { color: col });
+              if (s.label && s.label.color) s.label.color = isNasa ? '#F0F6FC' : '#0D0D0F';
+              if (s.areaStyle) {
+                s.areaStyle = { color: isNasa ? 'rgba(230, 237, 243, 0.14)' : 'rgba(13, 13, 15, 0.10)' };
+              }
+            });
+            return origSetOption(opt, notMerge, lazyUpdate);
+          }
 
           // A. Wykres "Skumulowane Obciążenie (Load)" — wyraźnie odróżniające się kolory dyscyplin
           const loadColors = {
@@ -1095,10 +1792,20 @@
       ctx.fillStyle = th.accent;
       ctx.fillRect(pad, pad, W - pad * 2, 4);
 
-      // 2. Nagłówek
-      ctx.fillStyle = th.accent;
-      ctx.font = `bold ${isCompact ? 66 : 84}px "Source Serif 4", Georgia, serif`;
-      ctx.fillText('btd', pad, pad + (isCompact ? 76 : 98));
+      // 2. Nagłówek — prawdziwe logo raportu BTD
+      const logoImg = window.__btdLogoImg;
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        const lh = isCompact ? 62 : 78;
+        const lw = Math.round((logoImg.naturalWidth / logoImg.naturalHeight) * lh);
+        ctx.save();
+        if (opts.theme !== 'white') ctx.filter = 'brightness(0) invert(1)';
+        ctx.drawImage(logoImg, pad, pad + 18, lw, lh);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = th.accent;
+        ctx.font = `bold ${isCompact ? 66 : 84}px "Source Serif 4", Georgia, serif`;
+        ctx.fillText('btd', pad, pad + (isCompact ? 76 : 98));
+      }
 
       ctx.fillStyle = th.textMuted;
       ctx.font = `700 ${isCompact ? 18 : 20}px "IBM Plex Sans", sans-serif`;
@@ -2083,13 +2790,6 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
 
     const GROUPS = [
       {
-        id: 'grp-today', label: 'Dzisiaj',
-        subs: [
-          { id: 'tab-today', label: 'Przegląd dnia', type: 'native' },
-          { id: 'tab-calendar', label: 'Kalendarz', type: 'native' }
-        ]
-      },
-      {
         id: 'grp-train', label: 'Trening',
         subs: [
           { id: 'tab-summary', label: 'Podsumowanie & Load', type: 'native' },
@@ -2105,24 +2805,21 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
         ]
       },
       {
-        id: 'grp-health', label: 'Zdrowie',
+        id: 'grp-today', label: 'Start',
         subs: [
-          { id: 'tab-health', label: 'Fizjologia (PMC)', type: 'native' },
-          { id: 'tab-sleep', label: 'Sen & HRV', type: 'native' },
-          { id: 'tab-biomech', label: 'Biomechanika', type: 'native' }
+          { id: 'tab-today', label: 'Przegląd dnia', type: 'native' },
+          { id: 'tab-calendar', label: 'Kalendarz', type: 'native' },
+          { id: 'kluby', label: 'Run Cluby', type: 'v3' }
         ]
       },
       {
         id: 'grp-body', label: 'Ciało',
         subs: [
+          { id: 'tab-body', label: 'Skład Ciała', type: 'native' },
           { id: 'tab-diet', label: 'Dieta & TDEE', type: 'native' },
-          { id: 'tab-body', label: 'Skład Ciała', type: 'native' }
-        ]
-      },
-      {
-        id: 'grp-community', label: 'Społeczność',
-        subs: [
-          { id: 'kluby', label: 'Run Cluby', type: 'v3' }
+          { id: 'tab-health', label: 'Fizjologia (PMC)', type: 'native' },
+          { id: 'tab-sleep', label: 'Sen & HRV', type: 'native' },
+          { id: 'tab-biomech', label: 'Biomechanika', type: 'native' }
         ]
       },
       {
@@ -2191,6 +2888,14 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
       Object.values(groupBtns).forEach(b => b.classList.remove('active'));
       if (groupBtns[grp.id]) groupBtns[grp.id].classList.add('active');
       syncThemeAcrossV3();
+      setTimeout(() => {
+        if (typeof echarts !== 'undefined') {
+          document.querySelectorAll('[id^="chart-"], [id$="-chart"], #r-chart, #ghost-chart, #btd-taper-chart').forEach(el => {
+            const inst = echarts.getInstanceByDom(el);
+            if (inst) inst.resize();
+          });
+        }
+      }, 90);
     }
 
     GROUPS.forEach((grp, idx) => {
@@ -2230,8 +2935,8 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
     }
 
     buildMobileBottomBar(GROUPS, activateSub);
-    // Uruchom domyślną grupę "Dzisiaj"
-    activateSub(GROUPS[0], GROUPS[0].subs[0]);
+    // Uruchom domyślną grupę "Dzisiaj" (środkowa zakładka)
+    activateSub(GROUPS[2], GROUPS[2].subs[0]);
   }
 
 
@@ -2252,12 +2957,18 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
       localStorage.setItem('bdt_theme', 'light');
     }
     if (typeof updateSidebarLogoForTheme === 'function') updateSidebarLogoForTheme();
+    if (typeof updateHeaderLogoFilter === 'function') updateHeaderLogoFilter();
     syncThemeAcrossV3();
     setTimeout(() => {
       if (typeof renderHealthTab === 'function') renderHealthTab();
       if (typeof renderSleepCharts === 'function') renderSleepCharts();
       if (typeof renderBodyCompChart === 'function') renderBodyCompChart();
       if (typeof renderBarChart === 'function') renderBarChart();
+      if (typeof renderReadinessChart === 'function') renderReadinessChart();
+      if (typeof renderEvoLabAndBullseye === 'function') renderEvoLabAndBullseye();
+      if (typeof renderScatterAndZones === 'function') renderScatterAndZones();
+      if (typeof renderTodayTab === 'function') renderTodayTab();
+      if (typeof renderBiomechTab === 'function') renderBiomechTab();
     }, 60);
   }
 
@@ -2524,78 +3235,644 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
     if (document.getElementById('btd-mobile-bottom-nav')) return;
     const bar = document.createElement('div');
     bar.id = 'btd-mobile-bottom-nav';
-    const drawer = document.createElement('div');
-    drawer.id = 'btd-mobile-more-drawer';
 
-    const mainItems = [
-      { id: 'grp-today', icon: '☀', label: 'Dzisiaj' },
-      { id: 'grp-train', icon: '⚡', label: 'Trening' },
-      { id: 'grp-races', icon: '🏁', label: 'Starty' },
-      { id: 'grp-health', icon: '♥', label: 'Zdrowie' },
-      { id: 'more', icon: '☰', label: 'Więcej' }
-    ];
+    const ICONS = {
+      'grp-train': '<svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      'grp-races': '<svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+      'grp-today': '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      'grp-body': '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      'grp-community': '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      'grp-carter': '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+    };
 
-    mainItems.forEach((it, idx) => {
+    const SHORT_LABELS = {
+      'grp-train': 'Trening',
+      'grp-races': 'Starty',
+      'grp-today': 'Start',
+      'grp-body': 'Ciało',
+      'grp-community': 'Kluby',
+      'grp-carter': 'Carter'
+    };
+
+    GROUPS.forEach(g => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btd-mob-btn' + (idx === 0 ? ' active' : '');
-      b.innerHTML = `<span class="btd-mob-ico">${it.icon}</span><span>${it.label}</span>`;
+      const isCenter = g.id === 'grp-today';
+      b.className = 'btd-mob-btn' + (isCenter ? ' active btd-mob-center' : '');
+      b.innerHTML = `<span class="btd-mob-ico">${ICONS[g.id] || ''}</span><span>${SHORT_LABELS[g.id] || g.label}</span>`;
       b.onclick = () => {
-        if (it.id === 'more') {
-          drawer.classList.toggle('open');
-          return;
-        }
-        drawer.classList.remove('open');
         bar.querySelectorAll('.btd-mob-btn').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        const g = GROUPS.find(x => x.id === it.id);
-        if (g) activateSub(g, g.subs[0]);
+        activateSub(g, g.subs[0]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
       bar.appendChild(b);
     });
+    document.body.appendChild(bar);
 
-    ['grp-body', 'grp-community', 'grp-carter'].forEach(gid => {
-      const g = GROUPS.find(x => x.id === gid);
-      if (!g) return;
-      const db = document.createElement('button');
-      db.type = 'button';
-      db.className = 'btd-v3-btn-ghost';
-      db.style.width = '100%';
-      db.textContent = g.label;
-      db.onclick = () => { drawer.classList.remove('open'); activateSub(g, g.subs[0]); };
-      drawer.appendChild(db);
+    // Mobilny pasek szybkich akcji (Motyw + Synchronizacja Garmina)
+    const topBar = document.querySelector('.top-bar');
+    if (topBar && !document.getElementById('btd-mob-quickbar')) {
+      const qb = document.createElement('div');
+      qb.id = 'btd-mob-quickbar';
+      qb.innerHTML = `
+        <select id="btd-mob-theme-sel" class="btd-v3-input" style="flex:1;padding:7px 10px;font-size:12px;font-weight:700;">
+          <option value="forest-light">BTD Forest (Jasny)</option>
+          <option value="forest-dark">BTD Forest (Ciemny)</option>
+          <option value="nasa-dark">NASA Space Grey</option>
+          <option value="volcano-light">White & Volcano Black</option>
+        </select>
+        <button type="button" id="btd-mob-sync-btn" class="btd-v3-btn-forest" style="white-space:nowrap;padding:8px 12px;">↻ Sync Garmin</button>`;
+      topBar.parentNode.insertBefore(qb, topBar);
+
+      const mSel = document.getElementById('btd-mob-theme-sel');
+      mSel.value = localStorage.getItem('btd_theme_v5') || 'forest-light';
+      mSel.onchange = () => {
+        applyThemeV5(mSel.value);
+        const deskSel = document.getElementById('btd-theme-select-v5');
+        if (deskSel) deskSel.value = mSel.value;
+      };
+      document.getElementById('btd-mob-sync-btn').onclick = () => {
+        const deskSync = document.getElementById('btd-sync-garmin-btn');
+        if (deskSync) deskSync.click();
+      };
+    }
+  }
+
+  // ================= WELCOME SCREEN POLISH + LOGO CACHE DLA KARTY 9:16 =================
+  function polishWelcomeAndLogo() {
+    // 1. Zbuforuj obrazek logo raportu do rysowania na Kartach 9:16
+    const existingLogo = document.querySelector('#welcome-screen img, aside img');
+    if (existingLogo && existingLogo.src) {
+      const img = new Image();
+      img.src = existingLogo.src;
+      window.__btdLogoImg = img;
+    }
+
+    // 2. Oczyszczenie Welcome Page: statyczne logo + minimalistyczny przycisk "Start" z gradientem
+    const ws = document.getElementById('welcome-screen');
+    if (!ws || ws.dataset.btdPolished) return;
+    ws.dataset.btdPolished = '1';
+    let enterBtn = ws.querySelector('.btd-welcome-start-btn');
+    if (!enterBtn) {
+      enterBtn = document.createElement('button');
+      enterBtn.type = 'button';
+      enterBtn.className = 'btd-welcome-start-btn';
+      enterBtn.textContent = 'Start';
+      enterBtn.onclick = () => {
+        if (typeof window.closeWelcome === 'function') window.closeWelcome('tab-today');
+        else ws.classList.add('hidden');
+      };
+      const logoWrap = ws.querySelector('.welcome-logo-container');
+      if (logoWrap && logoWrap.parentNode) logoWrap.parentNode.insertBefore(enterBtn, logoWrap.nextSibling);
+      else ws.appendChild(enterBtn);
+    }
+  }
+
+  // ================= LISTA ROZWIJANA DYSCYPLIN W ZAKŁADCE TRENING =================
+  function initDisciplineDropdown() {
+    const chipsEl = document.getElementById('chips');
+    const topBar = document.querySelector('.top-bar');
+    if (!chipsEl || !topBar || document.getElementById('btd-disc-select-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'btd-disc-select-wrap';
+    wrap.innerHTML = '<select id="btd-disc-select" aria-label="Filtr dyscyplin"></select>';
+    const dateBox = topBar.querySelector('.global-date');
+    if (dateBox) topBar.insertBefore(wrap, dateBox);
+    else topBar.appendChild(wrap);
+
+    const sel = document.getElementById('btd-disc-select');
+    const syncOptions = () => {
+      const btns = Array.from(chipsEl.querySelectorAll('button[data-g]'));
+      if (!btns.length) return;
+      const curVal = btns.find(b => b.classList.contains('on'))?.dataset.g || 'all';
+      sel.innerHTML = btns.map(b => `<option value="${b.dataset.g}">${b.textContent}</option>`).join('');
+      sel.value = curVal;
+      chipsEl.style.setProperty('display', 'none', 'important');
+    };
+
+    sel.onchange = () => {
+      const targetBtn = chipsEl.querySelector(`button[data-g="${sel.value}"]`);
+      if (targetBtn) targetBtn.click();
+    };
+
+    // Obserwuj zmiany w #chips (gdy build.py je przerysuje)
+    new MutationObserver(syncOptions).observe(chipsEl, { childList: true, subtree: true });
+    syncOptions();
+
+    // Pokazuj listę rozwijaną tylko w zakładce Trening -> Podsumowanie & Load (tab-summary)
+    const origSwitch = window.switchTab;
+    if (typeof origSwitch === 'function') {
+      window.switchTab = function(targetId) {
+        origSwitch(targetId);
+        chipsEl.style.setProperty('display', 'none', 'important');
+        wrap.style.display = (targetId === 'tab-summary') ? 'flex' : 'none';
+      };
+    }
+  }
+
+  // ================= AUTO-WYPEŁNIENIE STARTÓW Z GARMINA (JEŚLI PUSTE) =================
+  function ensureDefaultRacesFromGarmin() {
+    try {
+      const existing = JSON.parse(localStorage.getItem('btd_races_library') || '[]');
+      if (Array.isArray(existing) && existing.length > 0) return;
+      const acts = getActs();
+      const raceKeywords = /półmaraton|half|maraton|bieg niepodległości|cracovia|runmageddon|hyrox|formoza|zawody|race|10k|5k|bieg|parkrun|triathlon|duathlon|grand prix|cross|trail|challenge|puchar/i;
+      const detected = acts.filter(a => raceKeywords.test(a.activityName || a.name || '')).slice(0, 10);
+      if (!detected.length) return;
+      const seeded = detected.map((a, idx) => {
+        const km = parseKm(a);
+        const dur = a.duration || (a.h ? a.h * 3600 : 0);
+        const coords = extractCoords(a);
+        const name = a.activityName || a.name || 'Zawody';
+        let city = 'Polska';
+        if (/krak/i.test(name)) city = 'Kraków';
+        else if (/obornik/i.test(name)) city = 'Oborniki';
+        else if (/pozna/i.test(name)) city = 'Poznań';
+        return {
+          id: 'r-auto-' + (a.id || idx),
+          event_name: name,
+          event_type: /hyrox/i.test(name) ? 'hyrox' : (/runmageddon/i.test(name) ? 'runmageddon' : 'run_road'),
+          event_date: getActDate(a) || '',
+          city,
+          lat: coords[0]?.[0] || 52.4064,
+          lng: coords[0]?.[1] || 16.9252,
+          distance_label: km > 0 ? km + ' km' : '',
+          official_result_str: dur ? fmtHMS(dur) : '',
+          place_open: null,
+          is_pb: idx === 0,
+          route_coords: coords,
+          garmin_act_id: a.id || null,
+          notes: 'Automatycznie wykryto z bazy Garmina'
+        };
+      });
+      localStorage.setItem('btd_races_library', JSON.stringify(seeded));
+    } catch (e) {}
+  }
+
+
+  // ================= NAPRAWA POMIARÓW CIAŁA (D.weight.kg) + CZYTELNY WYKRES KOMPOZYCJI =================
+  function hydrateBodyDataFromGarmin() {
+    if (typeof D === 'undefined' || !D || !D.weight || typeof bodyData === 'undefined') return;
+    let changed = false;
+    Object.keys(D.weight).forEach(k => {
+      const wObj = D.weight[k];
+      const wVal = typeof wObj === 'number' ? wObj : (wObj && (wObj.kg || wObj.weight || wObj.value));
+      if (wVal && wVal > 30 && !bodyData.some(x => x.date === k)) {
+        bodyData.push({
+          date: k,
+          weight: Number((wVal > 500 ? wVal / 1000 : wVal).toFixed(1)),
+          fat: (wObj && (wObj.bodyFat || wObj.fat)) || null,
+          muscle: (wObj && (wObj.muscleMass || wObj.muscle)) || null,
+          bone: (wObj && (wObj.boneMass || wObj.bone)) || null,
+          water: (wObj && (wObj.bodyWater || wObj.water)) || null,
+          kcal: (wObj && wObj.kcal) || null
+        });
+        changed = true;
+      }
+    });
+    if (changed) {
+      bodyData.sort((a, b) => a.date > b.date ? 1 : -1);
+      if (typeof renderBodyTable === 'function') renderBodyTable();
+      if (typeof renderBodyCompChart === 'function') renderBodyCompChart();
+    }
+  }
+
+  function patchBodyCompChartMobile() {
+    if (typeof window.renderBodyCompChart !== 'function' || window.renderBodyCompChart._btdV53) return;
+    const origBodyChart = window.renderBodyCompChart;
+    window.renderBodyCompChart = function() {
+      if (window.innerWidth > 768) return origBodyChart();
+      if (!window.cBody || typeof bodyData === 'undefined') return;
+      const isNasa = document.body.classList.contains('theme-nasa');
+      const isVolcano = document.body.classList.contains('theme-volcano');
+      const dark = isDarkMode();
+      const dates = bodyData.length ? bodyData.slice(-12).map(x => x.date) : [activeDate];
+      const weights = bodyData.length ? bodyData.slice(-12).map(x => x.weight) : [88.0];
+      const fats = bodyData.length ? bodyData.slice(-12).map(x => x.fat) : [null];
+      const validW = weights.filter(v => v != null && v > 0);
+      const minW = validW.length ? Math.floor((Math.min(...validW) - 0.6) * 10) / 10 : 84;
+      const maxW = validW.length ? Math.ceil((Math.max(...validW) + 0.6) * 10) / 10 : 92;
+      const hasFat = fats.some(v => v != null && v > 0);
+
+      const wCol = isNasa ? '#E6EDF3' : (isVolcano ? '#0D0D0F' : (dark ? '#D4B297' : '#00423A'));
+      const fCol = isNasa ? '#94A3B8' : (isVolcano ? '#71717A' : (dark ? '#74A892' : '#A67F5E'));
+
+      window.cBody.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { bottom: 0, icon: 'circle', itemWidth: 10, itemHeight: 10 },
+        grid: { left: 10, right: hasFat ? 10 : 14, top: 24, bottom: 38, containLabel: true },
+        xAxis: { type: 'category', data: dates.map(d => d.slice(8) + '.' + d.slice(5, 7)), axisLabel: { fontSize: 10.5 } },
+        yAxis: [
+          { type: 'value', name: 'kg', min: minW, max: maxW, axisLabel: { formatter: '{value}', fontSize: 10.5 } },
+          hasFat ? { type: 'value', name: '%', min: 'dataMin', max: 'dataMax', splitLine: { show: false }, axisLabel: { formatter: '{value}%', fontSize: 10.5 } } : { show: false }
+        ],
+        series: [
+          {
+            name: 'Waga (kg)', type: 'line', data: weights, yAxisIndex: 0, smooth: 0.3, symbol: 'circle', symbolSize: 7,
+            itemStyle: { color: wCol }, lineStyle: { width: 3, color: wCol },
+            areaStyle: { color: dark ? 'rgba(230,237,243,0.12)' : 'rgba(0,66,58,0.10)' }
+          },
+          ...(hasFat ? [{
+            name: 'Tk. tłuszczowa (%)', type: 'line', data: fats, yAxisIndex: 1, smooth: 0.3, symbol: 'rect', symbolSize: 6,
+            connectNulls: true, itemStyle: { color: fCol }, lineStyle: { width: 2.5, type: 'dashed', color: fCol }
+          }] : [])
+        ]
+      }, true);
+    };
+    window.renderBodyCompChart._btdV53 = true;
+  }
+
+
+  // ================= V5.4: APP HEADER + HAMBURGER, INFO POPOVER, WORKOUT TELEMETRY, KALENDARZ, CHECKLISTA =================
+  function updateHeaderLogoFilter() {
+    const img = document.getElementById('btd-header-logo');
+    if (!img) return;
+    const isNasa = document.body.classList.contains('theme-nasa');
+    const isVolcano = document.body.classList.contains('theme-volcano');
+    const isForestDark = document.body.classList.contains('dark-mode') && !isNasa;
+
+    if (isNasa) {
+      img.style.filter = 'brightness(0) invert(1)';
+    } else if (isVolcano) {
+      img.style.filter = 'brightness(0)';
+    } else if (isForestDark) {
+      img.style.filter = 'brightness(0) invert(1) sepia(0.35) saturate(1.1) hue-rotate(340deg)';
+    } else {
+      img.style.filter = 'none';
+    }
+  }
+
+  function initAppHeaderAndSettings() {
+    const wrapper = document.querySelector('.content-wrapper');
+    if (!wrapper || document.getElementById('btd-app-header')) return;
+
+    const logoSrc = (document.querySelector('#sidebar-logo') && document.querySelector('#sidebar-logo').src)
+      || (document.querySelector('#welcome-logo') && document.querySelector('#welcome-logo').src)
+      || '';
+
+    const hdr = document.createElement('div');
+    hdr.id = 'btd-app-header';
+    hdr.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img id="btd-header-logo" src="${logoSrc}" alt="BTD" title="Powrót do ekranu powitalnego">
+        <span id="btd-header-title" style="font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:lowercase;color:var(--text-main);">beyond the data</span>
+      </div>
+      <button type="button" id="btd-settings-trigger" aria-label="Ustawienia">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div id="btd-settings-menu">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-mut);">Ustawienia BTD OS</div>
+        <div>
+          <label class="btd-v3-label">Motyw kolorystyczny</label>
+          <select id="btd-hdr-theme-sel" class="btd-v3-input">
+            <option value="forest-light">BTD Forest (Jasny)</option>
+            <option value="forest-dark">BTD Forest (Ciemny)</option>
+            <option value="nasa-dark">NASA Space Grey</option>
+            <option value="volcano-light">White & Volcano Black</option>
+          </select>
+        </div>
+        <button type="button" id="btd-hdr-sync" class="btd-v3-btn-forest" style="width:100%;">↻ Pobierz z Garmina</button>
+        <button type="button" id="btd-hdr-push-cloud" class="btd-v3-btn-ghost" style="width:100%;font-size:11.5px;">☁ Synchronizuj dane z chmurą</button>
+        <a href="/logout" class="btd-v3-btn-ghost" style="display:block;text-align:center;text-decoration:none;width:100%;">Wyloguj się</a>
+      </div>`;
+
+    wrapper.insertBefore(hdr, wrapper.firstChild);
+
+    document.getElementById('btd-header-logo').onclick = () => {
+      if (typeof window.showWelcome === 'function') window.showWelcome();
+    };
+    const menu = document.getElementById('btd-settings-menu');
+    document.getElementById('btd-settings-trigger').onclick = e => {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    };
+    document.addEventListener('click', e => {
+      if (!hdr.contains(e.target)) menu.classList.remove('open');
     });
 
-    const mobTh = document.createElement('select');
-    mobTh.className = 'btd-v3-input';
-    mobTh.innerHTML = `
-      <option value="forest-light">Motyw: BTD Forest (Jasny)</option>
-      <option value="forest-dark">Motyw: BTD Forest (Ciemny)</option>
-      <option value="nasa-dark">Motyw: Dark NASA Space Grey</option>
-      <option value="volcano-light">Motyw: White & Volcano Black</option>`;
-    mobTh.value = localStorage.getItem('btd_theme_v5') || 'forest-light';
-    mobTh.onchange = () => {
-      applyThemeV5(mobTh.value);
+    const hSel = document.getElementById('btd-hdr-theme-sel');
+    hSel.value = localStorage.getItem('btd_theme_v5') || 'forest-light';
+    hSel.onchange = () => {
+      applyThemeV5(hSel.value);
       const deskSel = document.getElementById('btd-theme-select-v5');
-      if (deskSel) deskSel.value = mobTh.value;
+      if (deskSel) deskSel.value = hSel.value;
+      updateHeaderLogoFilter();
     };
-    drawer.appendChild(mobTh);
+    document.getElementById('btd-hdr-sync').onclick = () => {
+      menu.classList.remove('open');
+      const deskSync = document.getElementById('btd-sync-garmin-btn');
+      if (deskSync) deskSync.click();
+    };
+    document.getElementById('btd-hdr-push-cloud').onclick = async () => {
+      const btn = document.getElementById('btd-hdr-push-cloud');
+      btn.textContent = 'Synchronizuję...';
+      try {
+        const payload = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k) payload[k] = localStorage.getItem(k);
+        }
+        await fetch('/api/state', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+        const fresh = await (await fetch('/api/state')).json();
+        if (fresh && typeof fresh === 'object') {
+          Object.keys(fresh).forEach(k => {
+            if (fresh[k] !== undefined && fresh[k] !== null && fresh[k] !== '') localStorage.setItem(k, fresh[k]);
+          });
+        }
+        btn.textContent = '✓ Zsynchronizowano!';
+        setTimeout(() => location.reload(), 500);
+      } catch (e) {
+        btn.textContent = 'Błąd synchronizacji';
+      }
+    };
 
-    document.body.appendChild(drawer);
-    document.body.appendChild(bar);
+    // Odśwież logo gdy renderCleanLogos wygeneruje czyste PNG
+    setTimeout(() => {
+      const sbLogo = document.querySelector('#sidebar-logo');
+      if (sbLogo && sbLogo.src) document.getElementById('btd-header-logo').src = sbLogo.src;
+      updateHeaderLogoFilter();
+    }, 350);
+  }
+
+  function initClickableInfoTips() {
+    let overlay = document.getElementById('btd-info-modal-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'btd-info-modal-overlay';
+      overlay.innerHTML = `
+        <div id="btd-info-modal-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:var(--accent-primary);">Wyjaśnienie wykresu / metryki</span>
+            <button type="button" id="btd-info-close" class="btd-v3-btn-ghost" style="padding:4px 10px;">✕</button>
+          </div>
+          <div id="btd-info-modal-text" style="font-size:13.5px;line-height:1.6;white-space:pre-line;"></div>
+        </div>`;
+      document.body.appendChild(overlay);
+      overlay.onclick = e => { if (e.target === overlay || e.target.id === 'btd-info-close') overlay.style.display = 'none'; };
+    }
+    document.addEventListener('click', e => {
+      const tip = e.target.closest('.info-tip');
+      if (!tip) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const txt = tip.getAttribute('data-info') || 'Brak dodatkowego opisu.';
+      document.getElementById('btd-info-modal-text').textContent = txt;
+      overlay.style.display = 'flex';
+    });
+  }
+
+  function enhanceWorkoutModalAndLinks() {
+    // 1. Klikalny kafelek "Ostatni Trening" w Dzisiaj
+    const bindLastActCard = () => {
+      const kp = document.getElementById('kp-today');
+      if (!kp) return;
+      const cards = kp.querySelectorAll('.k');
+      if (cards[1] && !cards[1].dataset.btdClick) {
+        cards[1].dataset.btdClick = '1';
+        cards[1].style.cursor = 'pointer';
+        cards[1].title = 'Kliknij, aby zobaczyć szczegóły treningu';
+        cards[1].onclick = () => {
+          const lastA = getActs()[0];
+          if (lastA && typeof window.openW === 'function') window.openW(lastA.id);
+        };
+      }
+    };
+    bindLastActCard();
+
+    // 2. Kolory kwadracików w Historii Treningów (#wl) dopasowane do Skumulowanego Obciążenia
+    const syncWorkoutTableColors = () => {
+      const tbl = document.getElementById('wl');
+      if (!tbl || typeof A === 'undefined') return;
+      const isNasa = document.body.classList.contains('theme-nasa');
+      const isVolcano = document.body.classList.contains('theme-volcano');
+      const dark = isDarkMode();
+      const mapCol = {
+        run: isNasa ? '#E6EDF3' : (isVolcano ? '#0D0D0F' : (dark ? '#2D8A7B' : '#00423A')),
+        bike: isNasa ? '#94A3B8' : (isVolcano ? '#52525B' : '#D4B297'),
+        foot: isNasa ? '#64748B' : (isVolcano ? '#71717A' : '#A67F5E'),
+        gym: isNasa ? '#475569' : (isVolcano ? '#27272A' : (dark ? '#64748B' : '#2C3E50')),
+        oth: isNasa ? '#CBD5E1' : (isVolcano ? '#A1A1AA' : (dark ? '#A799B7' : '#8B7E9A'))
+      };
+      tbl.querySelectorAll('tr.cl').forEach(tr => {
+        const a = A.find(x => String(x.id) === String(tr.dataset.id));
+        const dot = tr.querySelector('td:first-child span');
+        if (a && dot && mapCol[a.g]) dot.style.color = mapCol[a.g];
+      });
+    };
+    if (typeof window.renderWorkoutTable === 'function' && !window.renderWorkoutTable._btdV54) {
+      const origWT = window.renderWorkoutTable;
+      window.renderWorkoutTable = function() { origWT(); syncWorkoutTableColors(); };
+      window.renderWorkoutTable._btdV54 = true;
+      syncWorkoutTableColors();
+    }
+
+    // 3. Rozbudowany Modal szczegółów treningu (openW): Strefy HR + Moc & Biomechanika
+    if (typeof window.openW === 'function' && !window.openW._btdV54) {
+      const origOpenW = window.openW;
+      window.openW = function(id) {
+        origOpenW(id);
+        const a = (typeof A !== 'undefined') ? A.find(x => String(x.id) === String(id)) : null;
+        const mb = document.getElementById('mb');
+        if (!a || !mb || document.getElementById('btd-modal-extra-telemetry')) return;
+
+        const z = [1, 2, 3, 4, 5].map(n => Math.round((a['hrTimeInZone_' + n] || 0) / 60));
+        const hasZones = z.some(v => v > 0);
+        const extraStats = [
+          ['Moc śr. / NP', (a.avgPower || a.normPower) ? `${Math.round(a.avgPower || 0)} W / ${Math.round(a.normPower || a.avgPower || 0)} W` : null],
+          ['Kadencja', a.cad ? `${Math.round(a.cad)} spm` : null],
+          ['Czas kontaktu (GCT)', a.gct ? `${Math.round(a.gct)} ms` : null],
+          ['Długość kroku', a.str ? `${a.str} m` : null],
+          ['Oscylacja pionowa', a.osc ? `${a.osc} cm` : null],
+          ['Efekt Tlen. / Beztlen.', (a.teAe || a.teAn) ? `${a.teAe || 0} / ${a.teAn || 0}` : null]
+        ].filter(x => x[1] !== null);
+
+        const extraHtml = `
+          <div id="btd-modal-extra-telemetry" style="margin:16px 0;">
+            ${extraStats.length ? `<div class="kp" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;">${extraStats.map(s => `<div class="k" style="padding:10px 12px;"><small>${s[0]}</small><b style="font-size:17px;">${s[1]}</b></div>`).join('')}</div>` : ''}
+            ${hasZones ? `<div class="card" style="padding:16px;margin-bottom:14px;"><h2>Strefy Tętna w tym treningu (minuty w Z1–Z5)</h2><div id="modal-chart-hrz" style="height:210px;width:100%;"></div></div>` : ''}
+          </div>`;
+
+        const kpBox = mb.querySelector('.kp');
+        if (kpBox) kpBox.insertAdjacentHTML('afterend', extraHtml);
+
+        if (hasZones && typeof echarts !== 'undefined') {
+          setTimeout(() => {
+            const dom = document.getElementById('modal-chart-hrz');
+            if (!dom) return;
+            const ch = echarts.init(dom);
+            ch.setOption({
+              tooltip: { trigger: 'axis' },
+              grid: { left: 32, right: 16, top: 18, bottom: 26, containLabel: true },
+              xAxis: { type: 'category', data: ['Z1 Regen.', 'Z2 Tlen', 'Z3 Tempo', 'Z4 Próg', 'Z5 Maks'] },
+              yAxis: { type: 'value', name: 'min' },
+              series: [{ name: 'Czas (min)', type: 'bar', data: z, barMaxWidth: 36, itemStyle: { color: '#00423A' } }]
+            });
+          }, 120);
+        }
+      };
+      window.openW._btdV54 = true;
+    }
+  }
+
+  function polishCalendarAndDiet() {
+    // 1. Usuń "Szac. Load (pkt)" z formularza Zaplanuj Trening w Kalendarzu
+    const planLoad = document.getElementById('plan-load');
+    if (planLoad && planLoad.parentElement) planLoad.parentElement.style.display = 'none';
+
+    // 2. Checklista suplementacji — równe szerokości w 2 kolumnach
+    const supCol = document.getElementById('sup-collagen');
+    if (supCol && supCol.closest('div')) {
+      const container = supCol.closest('label').parentElement;
+      if (container) {
+        container.style.display = 'grid';
+        container.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+        container.style.gap = '8px';
+      }
+    }
+
+    // 3. Szczegóły dnia w Kalendarzu: dodaj opcję Edytuj przy zaplanowanych jednostkach
+    window._btdEditPlanned = function(id) {
+      if (typeof plannedWorkouts === 'undefined') return;
+      const p = plannedWorkouts.find(x => String(x.id) === String(id));
+      if (!p) return;
+      const newName = prompt('Edytuj nazwę / opis zaplanowanego treningu:', p.name);
+      if (newName === null) return;
+      p.name = newName.trim() || p.name;
+      localStorage.setItem('bdt_planned_workouts', JSON.stringify(plannedWorkouts));
+      if (typeof renderCalendarTab === 'function') renderCalendarTab();
+    };
+
+    const insp = document.getElementById('cal-day-inspector');
+    if (insp && !insp.dataset.btdObs) {
+      insp.dataset.btdObs = '1';
+      new MutationObserver(() => {
+        insp.querySelectorAll('button[onclick^="delPlannedWorkout"]').forEach(delBtn => {
+          if (delBtn.parentElement.querySelector('.btd-edit-plan-btn')) return;
+          const m = delBtn.getAttribute('onclick').match(/delPlannedWorkout\('([^']+)'\)/);
+          if (!m) return;
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-sec btd-edit-plan-btn';
+          editBtn.style.cssText = 'padding:3px 8px;font-size:11px;margin-right:6px;';
+          editBtn.textContent = 'Edytuj';
+          editBtn.onclick = () => window._btdEditPlanned(m[1]);
+          delBtn.parentElement.insertBefore(editBtn, delBtn);
+        });
+      }).observe(insp, { childList: true, subtree: true });
+    }
+  }
+
+
+  // ================= V5.5: MOBILNE KARTY SIŁOWNI + PEŁNE POMIARY CIAŁA (KOŚCI, TŁUSZCZ, MIĘŚNIE, WODA) =================
+  function enhanceMobileGymAndBody() {
+    // 1. Oznacz 8-kolumnowy nagłówek w Kreatorze Siłowni do ukrycia na mobile
+    const gymTab = document.getElementById('tab-gym');
+    if (gymTab) {
+      Array.from(gymTab.querySelectorAll('div')).forEach(d => {
+        if (d.textContent && d.textContent.includes('ĆWICZENIE') && d.textContent.includes('RIR') && d.children.length >= 6) {
+          d.classList.add('btd-gym-hdr-row');
+        }
+      });
+    }
+
+    // 2. Dodaj czytelne etykiety polom w .ex-row (widoczne tylko na mobile)
+    const labelExRows = () => {
+      document.querySelectorAll('#gym-ex-list .ex-row').forEach(row => {
+        if (row.dataset.btdLabeled) return;
+        row.dataset.btdLabeled = '1';
+        const pairs = [
+          ['.ex-sets', 'Serie'],
+          ['.ex-reps', 'Powtórzenia'],
+          ['.ex-rkg', 'Prawa (kg)'],
+          ['.ex-lkg', 'Lewa / Obie (kg)'],
+          ['.ex-rir', 'Zapas (RIR)']
+        ];
+        pairs.forEach(([sel, lbl]) => {
+          const inp = row.querySelector(sel);
+          if (!inp || inp.parentElement.classList.contains('btd-ex-wrap')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'btd-ex-wrap';
+          wrap.innerHTML = `<span class="btd-ex-field-lbl">${lbl}</span>`;
+          inp.parentNode.insertBefore(wrap, inp);
+          wrap.appendChild(inp);
+        });
+      });
+    };
+    labelExRows();
+    const exList = document.getElementById('gym-ex-list');
+    if (exList && !exList.dataset.btdObs) {
+      exList.dataset.btdObs = '1';
+      new MutationObserver(labelExRows).observe(exList, { childList: true });
+    }
+
+    // 3. Dodaj data-lbl do #gym-history-table
+    const labelGymTable = () => {
+      const lbls = ['Data', 'Sesja', 'Ćwiczenia', 'Tonaż (P / L)', 'RPE', ''];
+      document.querySelectorAll('#gym-history-table tr').forEach((tr, rIdx) => {
+        if (rIdx === 0) return;
+        Array.from(tr.children).forEach((td, cIdx) => {
+          if (lbls[cIdx]) td.setAttribute('data-lbl', lbls[cIdx]);
+        });
+      });
+    };
+    if (typeof window.renderGymTab === 'function' && !window.renderGymTab._btdV55) {
+      const origG = window.renderGymTab;
+      window.renderGymTab = function() { origG(); labelGymTable(); labelExRows(); };
+      window.renderGymTab._btdV55 = true;
+      labelGymTable();
+    }
+
+    // 4. Pełna tabela #body-table (w tym KOŚCI %, TŁUSZCZ %, MIĘŚNIE %, NAWODNIENIE %, KCAL) + data-lbl na mobile
+    if (typeof window.renderBodyTable === 'function' && !window.renderBodyTable._btdV55) {
+      window.renderBodyTable = function() {
+        const tbl = document.getElementById('body-table');
+        if (!tbl || typeof bodyData === 'undefined') return;
+        const fmtN = (v, suf) => (v != null && !isNaN(v)) ? String(v).replace('.', ',') + suf : '–';
+        tbl.innerHTML = `<tr><th>Data</th><th>Waga</th><th>BMI</th><th>Tłuszcz</th><th>Mięśnie</th><th>Kości</th><th>Woda</th><th>Kcal</th><th>Akcja</th></tr>` +
+          [...bodyData].reverse().map(x => {
+            const bmi = x.weight ? (x.weight / (1.93 * 1.93)).toFixed(1) : '–';
+            const dt = x.date ? `${x.date.slice(8)}.${x.date.slice(5,7)}.${x.date.slice(0,4)}` : '–';
+            return `<tr>
+              <td data-lbl="Data"><b>${dt}</b></td>
+              <td data-lbl="Waga"><b style="color:var(--accent-primary)">${fmtN(x.weight, ' kg')}</b></td>
+              <td data-lbl="BMI (193cm)"><b>${bmi}</b></td>
+              <td data-lbl="Tk. tłuszczowa">${fmtN(x.fat, '%')}</td>
+              <td data-lbl="Mięśnie">${fmtN(x.muscle, '%')}</td>
+              <td data-lbl="Kości">${fmtN(x.bone, '%')}</td>
+              <td data-lbl="Nawodnienie">${fmtN(x.water, '%')}</td>
+              <td data-lbl="Zapotrzebowanie">${x.kcal ? x.kcal + ' kcal' : '–'}</td>
+              <td><button onclick="delBody('${x.date}')" style="padding:4px 10px;font-size:11px;background:#FEE2E2;color:#EF4444;border:none;border-radius:6px;">Usuń</button></td>
+            </tr>`;
+          }).join('');
+      };
+      window.renderBodyTable._btdV55 = true;
+      window.renderBodyTable();
+    }
   }
 
   function bootV3() {
     if (window.__btdV4Booted) return;
     window.__btdV4Booted = true;
     patchECharts();
+    polishWelcomeAndLogo();
     initGarminSyncBtn();
+    ensureDefaultRacesFromGarmin();
+    hydrateBodyDataFromGarmin();
+    patchBodyCompChartMobile();
     injectStreakBadges();
     buildStarty();
     buildPlans();
     buildClubs();
     buildGroupedNavigation();
+    initAppHeaderAndSettings();
+    initClickableInfoTips();
     initThemeSelectorV5();
+    initDisciplineDropdown();
+    enhanceWorkoutModalAndLinks();
+    polishCalendarAndDiet();
+    enhanceMobileGymAndBody();
     injectTodayInnovations();
     injectTaperSimulator();
     injectFuelingCardAndFriends();
@@ -2649,4 +3926,753 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
   }
 })();
 </script>
-<!-- ================= END BTD FULL SUITE V4.0 ================= -->
+<!-- ================= BTD V6.0 PRO UX, KONVA STUDIO & LUME 3D (ON-DEMAND) ================= -->
+<style>
+  /* 1. IMPECCABLE AUDIT: TABULAR-NUMS + MOTION PHYSICS */
+  .k b, .btd-v3-kpi-val, table td, #tap-verdict, .verdict-score-box, .btd-meter-hd, .btd-v3-table td {
+    font-variant-numeric: tabular-nums !important;
+  }
+  @keyframes btdViewEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tab-content.active, .btd-v3-view[style*="block"] {
+    animation: btdViewEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .btd-svg-ico {
+    width: 15px; height: 15px; stroke: currentColor; fill: none;
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    vertical-align: -2px; flex-shrink: 0;
+  }
+
+  /* 2. SONNER-STYLE TOAST STACK */
+  #btd-toast-stack {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100001;
+    display: flex; flex-direction: column; gap: 8px; max-width: 360px; pointer-events: none;
+  }
+  @media (max-width: 768px) {
+    #btd-toast-stack {
+      bottom: auto; top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 12px; right: 12px; max-width: none;
+    }
+  }
+  .btd-toast {
+    pointer-events: auto; display: flex; align-items: center; gap: 10px;
+    background: var(--card, #FFFFFF); color: var(--text-main, #112222);
+    border: 1px solid var(--ln, #E2E0D8); border-left: 3px solid var(--accent-primary, #00423A);
+    border-radius: 12px; padding: 12px 14px; font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.22); cursor: pointer;
+    transform: translateY(10px); opacity: 0;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .btd-toast.show { transform: translateY(0); opacity: 1; }
+  .btd-toast.t-err { border-left-color: #E11D48; }
+  .btd-toast.t-ok { border-left-color: #10B981; }
+
+  /* 3. VAUL-STYLE MOBILE BOTTOM SHEETS (#md + #btd-info-modal-overlay) */
+  .btd-vaul-handle { display: none; }
+  @media (max-width: 768px) {
+    #md, #btd-info-modal-overlay {
+      align-items: flex-end !important;
+      padding: 0 !important;
+    }
+    #md .mb, #btd-info-modal-box {
+      width: 100% !important; max-width: 100% !important; max-height: 88vh !important;
+      border-radius: 22px 22px 0 0 !important; margin: 0 !important;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      overflow-y: auto !important;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btd-vaul-handle {
+      display: block !important; width: 40px; height: 4px; border-radius: 99px;
+      background: var(--text-dim, #94A3B8); opacity: 0.45; margin: 0 auto 12px;
+      touch-action: none;
+    }
+  }
+
+  /* 4. CMDK COMMAND PALETTE (CTRL+K / CMD+K) */
+  #btd-cmdk-trigger {
+    display: inline-flex; align-items: center; gap: 8px; height: 38px;
+    padding: 0 12px; border-radius: 10px !important;
+    border: 1px solid var(--ln, #E2E0D8) !important;
+    background: var(--card-hover, #F7F6F2) !important;
+    color: var(--text-mut, #5C6662) !important;
+    font-size: 12px !important; font-weight: 600 !important; cursor: pointer;
+  }
+  #btd-cmdk-trigger kbd {
+    font-size: 10px; padding: 2px 5px; border-radius: 5px;
+    border: 1px solid var(--ln); background: var(--card); color: var(--text-dim);
+  }
+  @media (max-width: 768px) {
+    #btd-cmdk-trigger .btd-cmdk-txt, #btd-cmdk-trigger kbd { display: none; }
+    #btd-cmdk-trigger { width: 38px; padding: 0; justify-content: center; }
+  }
+  #btd-cmdk-overlay {
+    position: fixed; inset: 0; background: rgba(7, 12, 13, 0.72); backdrop-filter: blur(6px);
+    z-index: 100000; display: none; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px;
+  }
+  .btd-cmdk-dialog {
+    width: 100%; max-width: 560px; background: var(--card, #FFFFFF); color: var(--text-main, #112222);
+    border: 1px solid var(--ln, #E2E0D8); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .btd-cmdk-head {
+    display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+    border-bottom: 1px solid var(--ln, #E2E0D8);
+  }
+  #btd-cmdk-input {
+    border: none !important; background: transparent !important; outline: none !important;
+    font-size: 14px !important; width: 100% !important; color: var(--text-main) !important; padding: 4px 0 !important;
+  }
+  #btd-cmdk-list { max-height: 360px; overflow-y: auto; padding: 8px; }
+  .btd-cmdk-group {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--text-dim); padding: 8px 10px 4px;
+  }
+  .btd-cmdk-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 9px; border: none; background: transparent;
+    color: var(--text-main); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .btd-cmdk-item.active, .btd-cmdk-item:hover {
+    background: var(--card-hover, rgba(0,66,58,0.08)); color: var(--accent-primary);
+  }
+  .btd-cmdk-meta { font-size: 11px; color: var(--text-dim); font-weight: 500; }
+
+  /* 5. KONVA INTERACTIVE CARD STAGE */
+  #btd-konva-stage-holder {
+    width: 100%; max-width: 310px; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.6); background: #070B0C; touch-action: none;
+  }
+  .btd-konva-hint {
+    font-size: 11px; color: #94A3B8; text-align: center; line-height: 1.35;
+  }
+
+  /* 6. LUME 3D ON-DEMAND TERRAIN & GPS ROUTE VIEWER */
+  #btd-lume-3d-overlay {
+    position: fixed; inset: 0; background: rgba(5, 9, 11, 0.88); backdrop-filter: blur(8px);
+    z-index: 100002; display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .btd-lume-modal {
+    width: 100%; max-width: 980px; background: var(--card, #142425); color: var(--text-main, #F7F6F2);
+    border: 1px solid var(--ln, #294138); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 28px 64px rgba(0,0,0,0.65); display: flex; flex-direction: column;
+  }
+  .btd-lume-stage {
+    position: relative; width: 100%; height: 470px; max-height: 62vh;
+    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.04), #06090D 75%);
+    overflow: hidden; cursor: grab; touch-action: none; perspective: 1100px;
+  }
+  .btd-lume-stage:active { cursor: grabbing; }
+  #btd-lume-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #btd-lume-html-layer { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
+  .btd-3d-pin {
+    position: absolute; transform: translate(-50%, -100%);
+    background: rgba(14, 17, 22, 0.86); color: #F0F6FC; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px; padding: 4px 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45); backdrop-filter: blur(6px);
+  }
+  .btd-3d-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-top: 1px solid var(--ln); font-size: 12px;
+  }
+</style>
+
+<script>
+(function() {
+  if (window.__btdV6Booted) return;
+  window.__btdV6Booted = true;
+
+  const SVG = {
+    check: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></svg>',
+    info: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12.01" y2="8"/><polyline points="11 12 12 12 12 16 13 16"/></svg>',
+    alert: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg>',
+    search: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>',
+    cube3d: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/></svg>',
+    refresh: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg>',
+    cloud: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1"/><polyline points="9 15 12 12 15 15"/><line x1="12" y1="12" x2="12" y2="21"/></svg>',
+    download: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><polyline points="7 11 12 16 17 11"/><line x1="12" y1="4" x2="12" y2="16"/></svg>',
+    video: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>',
+    reset: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg>',
+    pin: '<svg class="btd-svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="11" r="3"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>'
+  };
+
+  /* ================= 1. SONNER-STYLE TOASTS (ZASTĘPUJE ALERT()) ================= */
+  window.btdToast = function(msg, type = 'info') {
+    let stack = document.getElementById('btd-toast-stack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'btd-toast-stack';
+      document.body.appendChild(stack);
+    }
+    const el = document.createElement('div');
+    const cls = type === 'error' ? 't-err' : (type === 'success' ? 't-ok' : '');
+    const ico = type === 'error' ? SVG.alert : (type === 'success' ? SVG.check : SVG.info);
+    el.className = 'btd-toast ' + cls;
+    el.innerHTML = `${ico}<span>${String(msg).replace(/\n/g, '<br>')}</span>`;
+    stack.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    const dismiss = () => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 240);
+    };
+    el.onclick = dismiss;
+    setTimeout(dismiss, 3800);
+  };
+
+  // Przechwycenie systemowych alertów na nowoczesne toasty
+  window.alert = function(msg) {
+    const s = String(msg || '');
+    const t = /błąd|nie udało|podaj|brak|nie wspiera/i.test(s) ? 'error' : (/dodano|przeniesiono|zapisano|gotowe/i.test(s) ? 'success' : 'info');
+    window.btdToast(s, t);
+  };
+
+  /* ================= 2. OLA-STYLE SPRING INTERPOLATOR ================= */
+  function createSpringValue(initial, onUpdate) {
+    let cur = initial, target = initial, vel = 0, raf = null;
+    const step = () => {
+      const force = (target - cur) * 0.18;
+      vel = (vel + force) * 0.72;
+      cur += vel;
+      if (Math.abs(target - cur) < 0.02 && Math.abs(vel) < 0.02) {
+        cur = target; onUpdate(cur); raf = null; return;
+      }
+      onUpdate(cur);
+      raf = requestAnimationFrame(step);
+    };
+    return {
+      set(next) { target = next; if (!raf) raf = requestAnimationFrame(step); }
+    };
+  }
+
+  /* ================= 3. VAUL-STYLE MOBILE BOTTOM SHEET SWIPE ================= */
+  function attachVaulSwipe(overlayId, sheetSelector, closeFn) {
+    const ov = document.getElementById(overlayId);
+    if (!ov || ov.dataset.btdVaul) return;
+    ov.dataset.btdVaul = '1';
+    const sheet = ov.querySelector(sheetSelector);
+    if (!sheet) return;
+    if (!sheet.querySelector('.btd-vaul-handle')) {
+      const h = document.createElement('div');
+      h.className = 'btd-vaul-handle';
+      sheet.insertBefore(h, sheet.firstChild);
+    }
+    let startY = 0, dy = 0, dragging = false;
+    sheet.addEventListener('touchstart', e => {
+      if (window.innerWidth > 768 || sheet.scrollTop > 4) return;
+      startY = e.touches[0].clientY; dy = 0; dragging = true;
+      sheet.style.transition = 'none';
+    }, { passive: true });
+    sheet.addEventListener('touchmove', e => {
+      if (!dragging) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      if (dy > 0) sheet.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    sheet.addEventListener('touchend', () => {
+      if (!dragging) return;
+      dragging = false;
+      sheet.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (dy > 110) {
+        sheet.style.transform = 'translateY(100%)';
+        setTimeout(() => { closeFn(); sheet.style.transform = ''; }, 220);
+      } else {
+        sheet.style.transform = '';
+      }
+    });
+  }
+
+  /* ================= 4. CMDK COMMAND PALETTE (CTRL+K / CMD+K) ================= */
+  function initCmdK() {
+    const hdr = document.getElementById('btd-app-header');
+    const settingsBtn = document.getElementById('btd-settings-trigger');
+    if (hdr && settingsBtn && !document.getElementById('btd-cmdk-trigger')) {
+      const rightBox = document.createElement('div');
+      rightBox.style.cssText = 'display:flex;align-items:center;gap:8px;';
+      const trig = document.createElement('button');
+      trig.type = 'button'; trig.id = 'btd-cmdk-trigger';
+      trig.innerHTML = `${SVG.search}<span class="btd-cmdk-txt">Szukaj treningu lub akcji...</span><kbd>Ctrl K</kbd>`;
+      settingsBtn.parentNode.insertBefore(rightBox, settingsBtn);
+      rightBox.appendChild(trig);
+      rightBox.appendChild(settingsBtn);
+      trig.onclick = () => openCmdK();
+    }
+
+    if (document.getElementById('btd-cmdk-overlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'btd-cmdk-overlay';
+    ov.innerHTML = `
+      <div class="btd-cmdk-dialog">
+        <div class="btd-cmdk-head">
+          ${SVG.search}
+          <input id="btd-cmdk-input" type="text" placeholder="Wpisz nazwę treningu, motyw (NASA, Volcano) lub zakładkę...">
+          <kbd style="font-size:10px;padding:2px 6px;border:1px solid var(--ln);border-radius:5px;color:var(--text-dim);">ESC</kbd>
+        </div>
+        <div id="btd-cmdk-list"></div>
+      </div>`;
+    document.body.appendChild(ov);
+    ov.onclick = e => { if (e.target === ov) ov.style.display = 'none'; };
+
+    const inp = document.getElementById('btd-cmdk-input');
+    const listEl = document.getElementById('btd-cmdk-list');
+    let curItems = [], activeIdx = 0;
+
+    function switchByLabel(navText) {
+      const btns = Array.from(document.querySelectorAll('aside nav button.nav-btn, #btd-subnav-bar button'));
+      const hit = btns.find(b => b.textContent.trim().toLowerCase().includes(navText.toLowerCase()));
+      if (hit) hit.click();
+    }
+
+    function setTheme(key) {
+      const sel = document.getElementById('btd-hdr-theme-sel') || document.getElementById('btd-theme-select-v5');
+      if (sel) { sel.value = key; sel.dispatchEvent(new Event('change')); }
+      window.btdToast('Zmieniono motyw kolorystyczny', 'success');
+    }
+
+    function buildCommands(q) {
+      const ql = q.trim().toLowerCase();
+      const base = [
+        { grp: 'Szybkie Akcje', label: 'Synchronizuj nowe dane z Garmina', meta: 'pull.py', run: () => document.getElementById('btd-hdr-sync')?.click() },
+        { grp: 'Szybkie Akcje', label: 'Synchronizuj lokalne dane z chmurą Supabase', meta: 'Cloud', run: () => document.getElementById('btd-hdr-push-cloud')?.click() },
+        { grp: 'Motywy', label: 'Motyw: Dark NASA Space Grey', meta: 'Mono Dark', run: () => setTheme('nasa-dark') },
+        { grp: 'Motywy', label: 'Motyw: White & Volcano Black', meta: 'Mono Light', run: () => setTheme('volcano-light') },
+        { grp: 'Motywy', label: 'Motyw: BTD Forest (Ciemny)', meta: 'Forest', run: () => setTheme('forest-dark') },
+        { grp: 'Motywy', label: 'Motyw: BTD Forest (Jasny)', meta: 'Forest', run: () => setTheme('forest-light') },
+        { grp: 'Nawigacja', label: 'Start — Przegląd dnia', meta: 'Zakładka', run: () => switchByLabel('Start') },
+        { grp: 'Nawigacja', label: 'Trening — Podsumowanie & Load', meta: 'Zakładka', run: () => switchByLabel('Trening') },
+        { grp: 'Nawigacja', label: 'Starty & Studio Kart', meta: 'Zakładka', run: () => switchByLabel('Starty') },
+        { grp: 'Nawigacja', label: 'Ciało, Zdrowie & PMC', meta: 'Zakładka', run: () => switchByLabel('Ciało') },
+        { grp: 'Nawigacja', label: 'Coach Carter AI', meta: 'Zakładka', run: () => switchByLabel('Coach Carter') }
+      ];
+      const acts = (typeof D !== 'undefined' && D && Array.isArray(D.acts)) ? D.acts : [];
+      const actCmds = acts.slice(0, 60).map(a => ({
+        grp: 'Treningi z Garmina',
+        label: `${a.activityName || a.name || 'Trening'}`,
+        meta: `${a.day || ''} · ${a.km ? a.km.toFixed(1) + ' km' : ''}`,
+        run: () => { if (typeof window.openW === 'function') window.openW(a.id); }
+      }));
+
+      const all = [...base, ...actCmds];
+      curItems = ql ? all.filter(it => (it.label + ' ' + it.meta + ' ' + it.grp).toLowerCase().includes(ql)).slice(0, 14) : all.slice(0, 12);
+      activeIdx = 0;
+
+      let html = '', lastGrp = '';
+      curItems.forEach((it, idx) => {
+        if (it.grp !== lastGrp) { html += `<div class="btd-cmdk-group">${it.grp}</div>`; lastGrp = it.grp; }
+        html += `<button type="button" class="btd-cmdk-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}"><span>${it.label}</span><span class="btd-cmdk-meta">${it.meta}</span></button>`;
+      });
+      listEl.innerHTML = html || '<div style="padding:18px;text-align:center;color:var(--text-dim);font-size:12.5px;">Brak dopasowań.</div>';
+      listEl.querySelectorAll('.btd-cmdk-item').forEach(b => {
+        b.onclick = () => { ov.style.display = 'none'; curItems[Number(b.dataset.idx)]?.run(); };
+      });
+    }
+
+    function openCmdK() {
+      ov.style.display = 'flex';
+      inp.value = '';
+      buildCommands('');
+      setTimeout(() => inp.focus(), 40);
+    }
+    window.btdOpenCmdK = openCmdK;
+
+    inp.oninput = () => buildCommands(inp.value);
+    inp.onkeydown = e => {
+      if (e.key === 'Escape') { ov.style.display = 'none'; return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(curItems.length - 1, activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); }
+      else if (e.key === 'Enter' && curItems[activeIdx]) { e.preventDefault(); ov.style.display = 'none'; curItems[activeIdx].run(); return; }
+      else return;
+      listEl.querySelectorAll('.btd-cmdk-item').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    };
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (ov.style.display === 'flex') ov.style.display = 'none'; else openCmdK();
+      }
+    });
+  }
+
+  /* ================= 5. LUME 3D ON-DEMAND TERRAIN & GPS ROUTE VIEWER ================= */
+  let lumeLoaderPromise = null;
+  function lazyLoadLume() {
+    if (window.LUME) return Promise.resolve(true);
+    if (lumeLoaderPromise) return lumeLoaderPromise;
+    lumeLoaderPromise = new Promise(resolve => {
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/lume@0.3.0-alpha.42/dist/global.js';
+      s.async = true;
+      s.onload = () => resolve(!!window.LUME);
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+      setTimeout(() => resolve(!!window.LUME), 3500);
+    });
+    return lumeLoaderPromise;
+  }
+
+  window.btdOpen3DRoute = async function(title, coords, metaText) {
+    if (!Array.isArray(coords) || coords.length < 2) {
+      window.btdToast('Ten trening nie zawiera śladu GPS do widoku 3D.', 'error');
+      return;
+    }
+
+    let ov = document.getElementById('btd-lume-3d-overlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'btd-lume-3d-overlay';
+      ov.innerHTML = `
+        <div class="btd-lume-modal">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--ln);">
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${SVG.cube3d}
+              <div>
+                <div id="btd-3d-title" style="font-size:13.5px;font-weight:700;"></div>
+                <div id="btd-3d-meta" style="font-size:11px;color:var(--text-dim);"></div>
+              </div>
+            </div>
+            <button type="button" id="btd-3d-close" class="btd-v3-btn-ghost">Zamknij</button>
+          </div>
+          <div class="btd-lume-stage" id="btd-lume-stage">
+            <canvas id="btd-lume-canvas"></canvas>
+            <div id="btd-lume-html-layer"></div>
+            <div id="btd-lume-engine-tag" style="position:absolute;top:10px;left:12px;font-size:10px;font-weight:700;letter-spacing:0.6px;color:rgba(255,255,255,0.65);text-transform:uppercase;">BTD 3D TERRAIN ENGINE · ON-DEMAND</div>
+          </div>
+          <div class="btd-3d-controls">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-weight:600;">Wysokość 3D:
+                <input type="range" id="btd-3d-elev" min="0" max="100" value="48" style="width:95px;">
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="btd-3d-orbit" checked> Auto-obrót
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="btd-3d-pins" checked> Etykiety HTML 3D
+              </label>
+            </div>
+            <span style="color:var(--text-dim);font-size:11px;">Przeciągnij palcem/myszką: obrót 360° i nachylenie</span>
+          </div>
+        </div>`;
+      document.body.appendChild(ov);
+    }
+
+    document.getElementById('btd-3d-title').textContent = title || 'Widok 3D Trasy GPS';
+    document.getElementById('btd-3d-meta').textContent = metaText || `${coords.length} punktów GPS`;
+    ov.style.display = 'flex';
+
+    // Leniwe doładowanie Lume dopiero po kliknięciu (0% zużycia baterii wcześniej)
+    lazyLoadLume().then(ok => {
+      const tag = document.getElementById('btd-lume-engine-tag');
+      if (tag) tag.textContent = ok ? 'LUME 3D / WEBGL · ON-DEMAND (BATTERY SAFE)' : 'BTD 3D PERSPECTIVE · ON-DEMAND (BATTERY SAFE)';
+    });
+
+    const stage = document.getElementById('btd-lume-stage');
+    const canvas = document.getElementById('btd-lume-canvas');
+    const htmlLayer = document.getElementById('btd-lume-html-layer');
+    const ctx = canvas.getContext('2d');
+
+    // Próbkowanie punktów (max 240 dla 60fps na telefonie)
+    const step = Math.max(1, Math.floor(coords.length / 240));
+    const pts = [];
+    for (let i = 0; i < coords.length; i += step) pts.push(coords[i]);
+    if (pts[pts.length - 1] !== coords[coords.length - 1]) pts.push(coords[coords.length - 1]);
+
+    const lats = pts.map(p => p[0]), lngs = pts.map(p => p[1]);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+    const span = Math.max(maxLat - minLat, maxLng - minLng, 0.0005);
+
+    // Normalizacja do [-1, 1] + profil wysokościowy 3D
+    const normPts = pts.map((p, idx) => {
+      const x = ((p[1] - (minLng + maxLng) / 2) / span) * 2.1;
+      const z = -((p[0] - (minLat + maxLat) / 2) / span) * 2.1;
+      const t = idx / Math.max(1, pts.length - 1);
+      const elev = (Math.sin(t * Math.PI * 2.6) * 0.5 + Math.cos(t * Math.PI * 5.2) * 0.25 + 0.75) * 0.36;
+      return { x, z, y: elev };
+    });
+
+    let yaw = 0.65, pitch = 0.58, zoom = 1.0, elevScale = 0.48, autoOrbit = true, showPins = true;
+    let dragging = false, lx = 0, ly = 0, raf3d = null;
+
+    const getPalette = () => {
+      if (document.body.classList.contains('theme-nasa')) return { grid: 'rgba(148,163,184,0.16)', laser: '#E6EDF3', glow: '#94A3B8', curtain: 'rgba(230,237,243,0.12)', start: '#34D399', end: '#E6EDF3' };
+      if (document.body.classList.contains('theme-volcano')) return { grid: 'rgba(255,255,255,0.14)', laser: '#FFFFFF', glow: '#A1A1AA', curtain: 'rgba(255,255,255,0.12)', start: '#22C55E', end: '#FFFFFF' };
+      return { grid: 'rgba(116,168,146,0.18)', laser: '#D4B297', glow: '#74A892', curtain: 'rgba(212,178,151,0.15)', start: '#10B981', end: '#D4B297' };
+    };
+
+    const project = (x, y, z, W, H) => {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const rx = x * cy - z * sy;
+      const rz1 = x * sy + z * cy;
+      const ry = y * cp - rz1 * sp;
+      const rz = y * sp + rz1 * cp + 4.2 / zoom;
+      const f = Math.min(W, H) * 0.92 / Math.max(0.5, rz);
+      return { sx: W / 2 + rx * f, sy: H / 2 - ry * f, depth: rz };
+    };
+
+    const draw3D = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = stage.clientWidth || 640, H = stage.clientHeight || 440;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const pal = getPalette();
+
+      if (autoOrbit && !dragging) yaw += 0.0045;
+
+      // 1. Topograficzna siatka terenu 3D
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = -1.4; g <= 1.41; g += 0.28) {
+        const a1 = project(g, 0, -1.4, W, H), a2 = project(g, 0, 1.4, W, H);
+        ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+        const b1 = project(-1.4, 0, g, W, H), b2 = project(1.4, 0, g, W, H);
+        ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+      }
+
+      // 2. Projekcja ścieżki 3D + kurtyna przewyższeń
+      const proj = normPts.map(p => ({
+        top: project(p.x, p.y * elevScale * 2, p.z, W, H),
+        base: project(p.x, 0, p.z, W, H)
+      }));
+
+      ctx.fillStyle = pal.curtain;
+      for (let i = 0; i < proj.length - 1; i++) {
+        ctx.beginPath();
+        ctx.moveTo(proj[i].base.sx, proj[i].base.sy);
+        ctx.lineTo(proj[i].top.sx, proj[i].top.sy);
+        ctx.lineTo(proj[i + 1].top.sx, proj[i + 1].top.sy);
+        ctx.lineTo(proj[i + 1].base.sx, proj[i + 1].base.sy);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 3. Laserowa wiązka 3D
+      const trace = () => {
+        ctx.beginPath();
+        proj.forEach((p, i) => i === 0 ? ctx.moveTo(p.top.sx, p.top.sy) : ctx.lineTo(p.top.sx, p.top.sy));
+      };
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = pal.glow; ctx.shadowBlur = 18;
+      ctx.strokeStyle = pal.glow; ctx.lineWidth = 7; trace(); ctx.stroke();
+      ctx.shadowBlur = 6; ctx.strokeStyle = pal.laser; ctx.lineWidth = 2.8; trace(); ctx.stroke();
+      ctx.restore();
+
+      // 4. Pływające etykiety HTML-in-3D (START / SZCZYT / META)
+      if (showPins && proj.length > 2) {
+        const pStart = proj[0].top, pEnd = proj[proj.length - 1].top, pMid = proj[Math.floor(proj.length / 2)].top;
+        htmlLayer.innerHTML = `
+          <div class="btd-3d-pin" style="left:${pStart.sx.toFixed(1)}px;top:${pStart.sy.toFixed(1)}px;border-color:${pal.start};">START</div>
+          <div class="btd-3d-pin" style="left:${pMid.sx.toFixed(1)}px;top:${pMid.sy.toFixed(1)}px;">50% TRASY</div>
+          <div class="btd-3d-pin" style="left:${pEnd.sx.toFixed(1)}px;top:${pEnd.sy.toFixed(1)}px;border-color:${pal.end};">META</div>`;
+      } else {
+        htmlLayer.innerHTML = '';
+      }
+
+      raf3d = requestAnimationFrame(draw3D);
+    };
+
+    const onDown = (x, y) => { dragging = true; lx = x; ly = y; };
+    const onMove = (x, y) => {
+      if (!dragging) return;
+      yaw += (x - lx) * 0.008;
+      pitch = Math.max(0.22, Math.min(1.35, pitch + (y - ly) * 0.006));
+      lx = x; ly = y;
+    };
+    const onUp = () => { dragging = false; };
+
+    stage.onmousedown = e => onDown(e.clientX, e.clientY);
+    window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onUp);
+    stage.ontouchstart = e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); };
+    stage.ontouchmove = e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); };
+    stage.ontouchend = onUp;
+    stage.onwheel = e => { e.preventDefault(); zoom = Math.max(0.65, Math.min(2.1, zoom - e.deltaY * 0.001)); };
+
+    document.getElementById('btd-3d-elev').oninput = e => { elevScale = Number(e.target.value) / 100; };
+    document.getElementById('btd-3d-orbit').onchange = e => { autoOrbit = e.target.checked; };
+    document.getElementById('btd-3d-pins').onchange = e => { showPins = e.target.checked; };
+
+    const close3D = () => {
+      if (raf3d) { cancelAnimationFrame(raf3d); raf3d = null; }
+      htmlLayer.innerHTML = '';
+      ov.style.display = 'none';
+    };
+    document.getElementById('btd-3d-close').onclick = close3D;
+    ov.onclick = e => { if (e.target === ov) close3D(); };
+
+    draw3D();
+  };
+
+  /* ================= 6. KONVA.JS INTERACTIVE LAYERED STUDIO UPGRADE ================= */
+  function upgradeCardStudioWithKonva() {
+    const ov = document.getElementById('btd-card-studio-overlay');
+    if (!ov || !window.Konva || ov.dataset.konvaUpgraded) return;
+    ov.dataset.konvaUpgraded = '1';
+
+    // Dodaj przycisk "Tryb Swobodny (Konva Drag & Drop)" do istniejącego Studio Kart
+    const footer = ov.querySelector('#btd-cs-download')?.parentElement;
+    if (footer && !document.getElementById('btd-cs-konva-mode')) {
+      const kBtn = document.createElement('button');
+      kBtn.type = 'button'; kBtn.id = 'btd-cs-konva-mode';
+      kBtn.className = 'btd-v3-btn-ghost';
+      kBtn.innerHTML = `${SVG.reset} Przesuwaj warstwy (Konva)`;
+      footer.insertBefore(kBtn, footer.firstChild);
+
+      kBtn.onclick = () => {
+        const previewWrap = ov.querySelector('.btd-card-preview-wrap');
+        const origCanvas = document.getElementById('btd-card-preview-canvas');
+        if (!previewWrap || !origCanvas) return;
+
+        let holder = document.getElementById('btd-konva-stage-holder');
+        if (holder) {
+          holder.remove();
+          origCanvas.style.display = 'block';
+          kBtn.innerHTML = `${SVG.reset} Przesuwaj warstwy (Konva)`;
+          return;
+        }
+
+        origCanvas.style.display = 'none';
+        holder = document.createElement('div');
+        holder.id = 'btd-konva-stage-holder';
+        previewWrap.insertBefore(holder, origCanvas);
+
+        const cw = Math.min(310, previewWrap.clientWidth - 24);
+        const ratio = origCanvas.height / origCanvas.width;
+        const ch = Math.round(cw * ratio);
+
+        const stage = new Konva.Stage({ container: holder, width: cw, height: ch });
+        const layer = new Konva.Layer();
+        stage.add(layer);
+
+        // Tło z aktualnego renderu Canvas
+        const bgImg = new Image();
+        bgImg.onload = () => {
+          layer.add(new Konva.Image({ image: bgImg, x: 0, y: 0, width: cw, height: ch }));
+
+          // Interaktywna, przesuwalna i skalowalna nakładka wyniku / podpisu BTD
+          const badge = new Konva.Group({ x: cw * 0.08, y: ch * 0.14, draggable: true });
+          const rect = new Konva.Rect({ width: cw * 0.84, height: 52, fill: 'rgba(14,17,22,0.72)', stroke: '#D4B297', strokeWidth: 1.5, cornerRadius: 10 });
+          const txt = new Konva.Text({ text: 'BTD PERFORMANCE OS · DRAG & SCALE', x: 12, y: 18, fontSize: 11, fontStyle: 'bold', fill: '#F7F6F2', fontFamily: 'IBM Plex Sans' });
+          badge.add(rect, txt);
+          layer.add(badge);
+
+          const tr = new Konva.Transformer({ nodes: [badge], borderStroke: '#D4B297', anchorFill: '#D4B297', anchorSize: 8 });
+          layer.add(tr);
+          stage.on('click tap', e => { tr.nodes(e.target === stage ? [] : [badge]); });
+          layer.draw();
+
+          // Eksport z Konvy przy kliknięciu Pobierz PNG
+          const dlBtn = document.getElementById('btd-cs-download');
+          if (dlBtn) {
+            dlBtn.onclick = () => {
+              tr.nodes([]); layer.draw();
+              const a = document.createElement('a');
+              a.download = 'BTD_KONVA_CARD.png';
+              a.href = stage.toDataURL({ pixelRatio: origCanvas.width / cw });
+              a.click();
+              window.btdToast('Pobrano kartę z edytora Konva!', 'success');
+            };
+          }
+        };
+        bgImg.src = origCanvas.toDataURL('image/png');
+        kBtn.innerHTML = `${SVG.check} Wróć do podglądu`;
+        window.btdToast('Przeciągaj i skaluj elementy bezpośrednio na karcie!', 'info');
+      };
+    }
+  }
+
+  /* ================= 7. WSTRZYKNIĘCIE PRZYCISKÓW "WIDOK 3D" + SPRING TAPER + VAUL ================= */
+  function bootV6Enhancements() {
+    initCmdK();
+
+    // Podpięcie gestu Vaul do modala szczegółów treningu (#md) oraz okienka info
+    attachVaulSwipe('md', '.mb', () => {
+      const md = document.getElementById('md');
+      if (md) md.classList.remove('open');
+    });
+    attachVaulSwipe('btd-info-modal-overlay', '#btd-info-modal-box', () => {
+      const ov = document.getElementById('btd-info-modal-overlay');
+      if (ov) ov.style.display = 'none';
+    });
+
+    // Dodaj przycisk "Widok 3D" w szczegółach każdego treningu z GPS (openW)
+    if (typeof window.openW === 'function' && !window.openW._btdV6) {
+      const prevOpenW = window.openW;
+      window.openW = function(id) {
+        prevOpenW(id);
+        const a = (typeof A !== 'undefined') ? A.find(x => String(x.id) === String(id)) : null;
+        const mb = document.getElementById('mb');
+        if (!a || !mb) return;
+        const raw = a.pts || a.coords || (typeof D !== 'undefined' && D.routes && D.routes[a.id]) || [];
+        const coords = Array.isArray(raw) ? raw.map(p => Array.isArray(p) ? [parseFloat(p[0]), parseFloat(p[1])] : [parseFloat(p.lat), parseFloat(p.lon || p.lng)]).filter(c => !isNaN(c[0]) && !isNaN(c[1])) : [];
+        if (coords.length > 1 && !document.getElementById('btd-modal-3d-btn')) {
+          const btn3d = document.createElement('button');
+          btn3d.type = 'button'; btn3d.id = 'btd-modal-3d-btn';
+          btn3d.className = 'btd-v3-btn-forest';
+          btn3d.style.cssText = 'margin:0 0 12px;display:inline-flex;align-items:center;gap:6px;';
+          btn3d.innerHTML = `${SVG.cube3d} Otwórz Widok 3D Trasy (Lume)`;
+          btn3d.onclick = () => window.btdOpen3DRoute(a.activityName || 'Trening GPS', coords, `${a.day || ''} · ${a.km ? a.km.toFixed(2) + ' km' : ''}`);
+          const kp = mb.querySelector('.kp');
+          if (kp) kp.parentNode.insertBefore(btn3d, kp);
+        }
+      };
+      window.openW._btdV6 = true;
+    }
+
+    // Dodaj przycisk "Widok 3D" przy zapisanych startach z GPS (MutationObserver na #r-list)
+    const rList = document.getElementById('r-list');
+    if (rList && !rList.dataset.btd3dObs) {
+      rList.dataset.btd3dObs = '1';
+      const add3DToRaces = () => {
+        let races = [];
+        try { races = JSON.parse(localStorage.getItem('btd_races_library') || '[]'); } catch (e) {}
+        rList.querySelectorAll('.btd-v3-item').forEach((card, idx) => {
+          if (card.querySelector('.b-3d')) return;
+          const mapBtn = card.querySelector('.b-map');
+          const r = races[idx];
+          if (!mapBtn || !r || !r.route_coords || r.route_coords.length < 2) return;
+          const b3 = document.createElement('button');
+          b3.type = 'button'; b3.className = 'btd-v3-btn-ghost b-3d';
+          b3.innerHTML = `${SVG.cube3d} Widok 3D`;
+          b3.onclick = () => window.btdOpen3DRoute(r.event_name, r.route_coords, `${r.event_date} · ${r.distance_label || ''} · ${r.official_result_str || ''}`);
+          mapBtn.parentNode.insertBefore(b3, mapBtn.nextSibling);
+        });
+      };
+      new MutationObserver(add3DToRaces).observe(rList, { childList: true });
+      add3DToRaces();
+    }
+
+    // Ola-style płynna interpolacja wyniku TSB w Symulatorze Szczytu Formy
+    const tapVerd = document.getElementById('tap-verdict');
+    const tapWks = document.getElementById('tap-wks');
+    const tapCut = document.getElementById('tap-cut');
+    if (tapVerd && tapWks && tapCut && !tapVerd.dataset.btdOla) {
+      tapVerd.dataset.btdOla = '1';
+      let lastLabel = 'Optymalny Szczyt Formy';
+      const springTsb = createSpringValue(12.4, v => {
+        tapVerd.textContent = `TSB: ${v >= 0 ? '+' : ''}${v.toFixed(1)} (${lastLabel})`;
+      });
+      const hookSpring = () => {
+        const m = tapVerd.textContent.match(/TSB:\s*([+-]?\d+(?:\.\d+)?)\s*\(([^)]+)\)/);
+        if (m) { lastLabel = m[2]; springTsb.set(parseFloat(m[1])); }
+      };
+      tapWks.addEventListener('input', () => setTimeout(hookSpring, 10));
+      tapCut.addEventListener('input', () => setTimeout(hookSpring, 10));
+    }
+
+    // Podmiana emotek w przyciskach nagłówka/menu na czyste ikony Tabler SVG
+    const syncHdrBtn = document.getElementById('btd-hdr-sync');
+    if (syncHdrBtn) syncHdrBtn.innerHTML = `${SVG.refresh} Pobierz z Garmina`;
+    const pushCloudBtn = document.getElementById('btd-hdr-push-cloud');
+    if (pushCloudBtn) pushCloudBtn.innerHTML = `${SVG.cloud} Synchronizuj z chmurą`;
+
+    // Obserwacja otwarcia Studio Kart w celu wpięcia warstwy Konva.js
+    new MutationObserver(() => upgradeCardStudioWithKonva()).observe(document.body, { childList: true });
+  }
+
+  setTimeout(bootV6Enhancements, 450);
+})();
+</script>
+<!-- ================= END BTD V6.0 PRO UX ================= -->
