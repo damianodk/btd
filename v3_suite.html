@@ -6553,3 +6553,1088 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
 })();
 </script>
 <!-- ================= END BTD V9.0 ================= -->
+<!-- ================= BTD V10.0: WELCOME NO-GRADIENT + SERIF BRAND, WATCH WORKOUT EDITOR, THREE.JS 3D MANNEQUIN (32 EXERCISES / 18 UPPER), BODY CHART MONO FIX ================= -->
+<style>
+  /* 1. WELCOME PAGE: ZERO GRADIENTU, WIĘKSZE LOGO + "Beyond the Data" W CZCIONCE LOGOTYPU (SOURCE SERIF 4) */
+  #welcome-screen {
+    background: #0B1415 !important;
+    animation: none !important;
+  }
+  #welcome-screen .btd-w7-topbar img {
+    height: 62px !important;
+    width: auto !important;
+  }
+  #welcome-screen .btd-w7-topbar .btd-w8-brand,
+  #btd-header-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    text-transform: none !important;
+    letter-spacing: -0.015em !important;
+  }
+  #welcome-screen .btd-w7-topbar .btd-w8-brand {
+    font-size: clamp(22px, 2.5vw, 32px) !important;
+    font-weight: 500 !important;
+    color: #F4F3EE !important;
+  }
+  #btd-header-title {
+    font-size: 20px !important;
+    font-weight: 500 !important;
+  }
+  #welcome-screen .btd-w7-cta {
+    background: #D4B297 !important;
+    color: #0B1415 !important;
+  }
+
+  /* 2. EDYTOR TRENINGU Z ZEGARKA (W MODALU #mb) */
+  .btd-we-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--ln);
+  }
+  .btd-we-panel {
+    border: 1px solid var(--accent-primary); border-radius: 12px;
+    background: var(--card); padding: 16px; margin: 0 0 16px;
+  }
+  .btd-we-ex-item {
+    border: 1px solid var(--ln); border-radius: 10px; padding: 10px 12px;
+    background: var(--bg); margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .btd-we-summary-list {
+    border: 1px solid var(--ln); border-radius: 12px; padding: 14px 16px;
+    background: var(--bg); margin: 0 0 14px;
+  }
+  .btd-we-summary-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 7px 0; border-bottom: 1px solid var(--ln); font-size: 13px;
+  }
+  .btd-we-summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* 3. SCENA 3D THREE.JS (MANEKIN ANATOMICZNY) */
+  .btd-3d-ex-stage {
+    position: relative; width: 100%; height: 320px; border-radius: 12px;
+    border: 1px solid var(--ln); background: #0C1416; overflow: hidden;
+    cursor: grab; touch-action: none; margin: 10px 0;
+  }
+  .btd-3d-ex-stage:active { cursor: grabbing; }
+  body.theme-volcano .btd-3d-ex-stage { background: #F4F4F5; }
+  body.theme-nasa .btd-3d-ex-stage { background: #0D1117; }
+  .btd-3d-hud-row {
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center;
+    margin: 8px 0 10px;
+  }
+  .btd-3d-cam-grp { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .btd-3d-cam-btn {
+    padding: 5px 10px !important; border-radius: 7px !important; font-size: 11.5px !important;
+    border: 1px solid var(--ln) !important; background: var(--bg) !important; color: var(--text-mut) !important; cursor: pointer;
+  }
+  .btd-3d-cam-btn.on {
+    background: var(--accent-primary) !important; color: var(--bg) !important; border-color: var(--accent-primary) !important;
+  }
+</style>
+
+<script>
+(function() {
+  if (window.__btdV10Booted) return;
+  window.__btdV10Booted = true;
+
+  /* ================= 1. SPÓJNA SCENA TELEMETRYCZNA WELCOME PAGE (ZERO GRADIENTU) + NAZWA "Beyond the Data" ================= */
+  function upgradeWelcomeV10() {
+    const hdrTitle = document.getElementById('btd-header-title');
+    if (hdrTitle) hdrTitle.textContent = 'Beyond the Data';
+
+    const ws = document.getElementById('welcome-screen');
+    if (!ws) return;
+    const brand = ws.querySelector('.btd-w8-brand, .btd-w7-topbar span');
+    if (brand) brand.textContent = 'Beyond the Data';
+
+    // Podmień animację Canvas na tę samą czystą matową scenę bez gradientów co w /login
+    const oldCanvas = document.getElementById('btd-welcome-canvas');
+    if (oldCanvas && !oldCanvas.dataset.v10Matte) {
+      const fresh = oldCanvas.cloneNode(false);
+      fresh.dataset.v10Matte = '1';
+      oldCanvas.parentNode.replaceChild(fresh, oldCanvas);
+      const ctx = fresh.getContext('2d');
+      let W = 1, H = 1, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+      const resize = () => { W = fresh.width = ws.clientWidth || innerWidth; H = fresh.height = ws.clientHeight || innerHeight; };
+      resize(); window.addEventListener('resize', resize);
+      ws.addEventListener('pointermove', e => { tx = e.clientX / Math.max(1, W); ty = e.clientY / Math.max(1, H); });
+
+      const loop = t => {
+        if (!ws.classList.contains('hidden')) {
+          const s = t * 0.0005;
+          mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+          ctx.fillStyle = '#0B1415';
+          ctx.fillRect(0, 0, W, H);
+
+          const step = 44, ox = (mx - 0.5) * -18, oy = (my - 0.5) * -18;
+          ctx.fillStyle = 'rgba(244, 243, 238, 0.065)';
+          for (let x = (ox % step); x < W; x += step) {
+            for (let y = (oy % step); y < H; y += step) ctx.fillRect(x, y, 1.4, 1.4);
+          }
+          for (let w = 0; w < 4; w++) {
+            ctx.beginPath();
+            ctx.strokeStyle = w === 1 ? 'rgba(212, 178, 151, 0.24)' : 'rgba(116, 168, 146, 0.13)';
+            ctx.lineWidth = w === 1 ? 1.6 : 1;
+            const baseY = H * (0.58 + w * 0.085);
+            for (let x = 0; x <= W; x += 14) {
+              const y = baseY + Math.sin(x * 0.0045 + s * (2.0 + w * 0.45) + w * 1.4) * (20 + w * 6) + Math.cos(x * 0.009 - s * 1.4) * 8 + (my - 0.5) * 18;
+              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          const px = ((t * 0.075) % (W + 120)) - 60;
+          const py = H * 0.665 + Math.sin(px * 0.0045 + s * 2.45 + 1.4) * 26 + Math.cos(px * 0.009 - s * 1.4) * 8 + (my - 0.5) * 18;
+          ctx.fillStyle = '#D4B297';
+          ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(212,178,151,0.35)';
+          ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.stroke();
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+
+  /* ================= 2. ROZBUDOWANA BAZA 32 ĆWICZEŃ (18 GÓRNE PARTIE + 4 CORE + 10 DÓŁ/ACL) ================= */
+  const CATALOG_V10 = [
+    // KLATKA PIERSIOWA (6)
+    { id: 'bp_db_flat', grp: 'Klatka piersiowa', name: 'Wyciskanie hantli na ławce płaskiej', part: 'Klatka', canUni: true, defUni: false, pose: 'bench_press', muscle: 'Klatka + Triceps', glow: ['chest','armR','armL'], prop: 'bench_db', cue: 'Łopatki ściągnięte i wbite w ławkę · łokcie ~45° od tułowia · pełna kontrola w dół 2s.' },
+    { id: 'bp_db_inc',  grp: 'Klatka piersiowa', name: 'Wyciskanie hantli na ławce skośnej w górę', part: 'Klatka', canUni: true, defUni: false, pose: 'incline_press', muscle: 'Górna klatka + Barki', glow: ['chest','shR','shL'], prop: 'incline_db', cue: 'Kąt ławki 30–35° · tor hantli lekko po łuku nad górną część klatki.' },
+    { id: 'bp_bar',     grp: 'Klatka piersiowa', name: 'Wyciskanie sztangi na ławce płaskiej', part: 'Klatka', canUni: false, defUni: false, pose: 'bench_press', muscle: 'Klatka piersiowa', glow: ['chest','armR','armL'], prop: 'bench_bar', cue: 'Stopy stabilnie na podłodze · dotknięcie sztangą dolnej linii klatki · dynamiczny wyprost.' },
+    { id: 'pushup',     grp: 'Klatka piersiowa', name: 'Pompki klasyczne / z obciążeniem', part: 'Klatka', canUni: false, defUni: false, pose: 'pushup', muscle: 'Klatka + Core', glow: ['chest','armR','armL'], prop: 'mat', cue: 'Ciało w jednej linii (napięty brzuch i pośladki) · klatka schodzi nisko między dłonie.' },
+    { id: 'fly_db',     grp: 'Klatka piersiowa', name: 'Rozpiętki z hantlami / na bramie', part: 'Klatka', canUni: true, defUni: false, pose: 'chest_fly', muscle: 'Rozciągnięcie klatki', glow: ['chest'], prop: 'bench_db', cue: 'Stałe lekkie ugięcie łokci · szerokie otwarcie klatki · mocne spięcie u góry.' },
+    { id: 'dips',       grp: 'Klatka piersiowa', name: 'Pompki na poręczach (Dipy)', part: 'Klatka', canUni: false, defUni: false, pose: 'dips', muscle: 'Dolna klatka + Triceps', glow: ['chest','armR','armL'], prop: 'dip_bars', cue: 'Lekki pochyl tułowia w przód dla klatki · barki opuszczone daleko od uszu.' },
+
+    // PLECY (6)
+    { id: 'pullup',     grp: 'Plecy', name: 'Podciąganie na drążku nachwytem', part: 'Plecy', canUni: false, defUni: false, pose: 'pullup', muscle: 'Najszerszy grzbietu', glow: ['torso','armR','armL'], prop: 'pullup_bar', cue: 'Zacznij ruch od ściągnięcia łopatek w dół · klatka w stronę drążka · powolne opuszczenie.' },
+    { id: 'lat_pull',   grp: 'Plecy', name: 'Ściąganie drążka wyciągu górnego do klatki', part: 'Plecy', canUni: true, defUni: false, pose: 'lat_pulldown', muscle: 'Najszerszy + Środek pleców', glow: ['torso','shR','shL'], prop: 'cable_top', cue: 'Łokcie ciągnij pionowo w dół do bioder · lekki odchyl tułowia 10–15°.' },
+    { id: 'row_1db',    grp: 'Plecy', name: 'Wiosłowanie hantlem jednorącz w opadzie', part: 'Plecy', canUni: true, defUni: true, pose: 'db_row', muscle: 'Najszerszy + Równoległoboczny', glow: ['torso','armR'], prop: 'db_single', cue: 'Stabilny tułów bez rotacji · ciągnij łokieć w stronę biodra · pauza 1s w spięciu.' },
+    { id: 'row_bar',    grp: 'Plecy', name: 'Wiosłowanie sztangą w opadzie tułowia', part: 'Plecy', canUni: false, defUni: false, pose: 'barbell_row', muscle: 'Grubość pleców', glow: ['torso','armR','armL'], prop: 'bar', cue: 'Neutralny kręgosłup pod kątem ~45° · sztanga prowadzona w kierunku pępka.' },
+    { id: 'row_seat',   grp: 'Plecy', name: 'Przyciąganie linki wyciągu dolnego siedząc', part: 'Plecy', canUni: true, defUni: false, pose: 'seated_row', muscle: 'Środek pleców + Łopatki', glow: ['torso','shR','shL'], prop: 'cable_low', cue: 'Wyprostowana klatka · ściągaj łopatki do siebie na końcu ruchu.' },
+    { id: 'face_pull',  grp: 'Plecy', name: 'Face Pull (ściąganie sznura do twarzy)', part: 'Plecy', canUni: false, defUni: false, pose: 'face_pull', muscle: 'Tylny bark + Stożek rotatorów', glow: ['shR','shL'], prop: 'cable_mid', cue: 'Łokcie wysoko na linii barków · rotacja zewnętrzna dłoni na zewnątrz twarzy.' },
+
+    // BARKI (4)
+    { id: 'ohp_stand',  grp: 'Barki', name: 'Wyciskanie żołnierskie (OHP) stojąc', part: 'Barki', canUni: true, defUni: false, pose: 'ohp', muscle: 'Barki (przód/bok) + Core', glow: ['shR','shL','armR','armL'], prop: 'bar', cue: 'Napięte pośladki i brzuch (brak wygięcia lędźwi) · głowa delikatnie w przód pod ciężarem.' },
+    { id: 'ohp_seat',   grp: 'Barki', name: 'Wyciskanie hantli nad głowę siedząc', part: 'Barki', canUni: true, defUni: false, pose: 'seated_ohp', muscle: 'Mięsień naramienny', glow: ['shR','shL'], prop: 'incline_db', cue: 'Łokcie lekko przed linią barków (płaszczyzna łopatki) · pełna kontrola opuszczania.' },
+    { id: 'lat_raise',  grp: 'Barki', name: 'Wznosy hantli bokiem (Lateral Raises)', part: 'Barki', canUni: true, defUni: false, pose: 'lateral_raise', muscle: 'Boczny akton barku', glow: ['shR','shL'], prop: 'db_pair', cue: 'Prowadź ruch łokciem do linii barków · bez szarpania tułowiem.' },
+    { id: 'rear_delt',  grp: 'Barki', name: 'Wznosy hantli w opadzie (tylny akton barku)', part: 'Barki', canUni: true, defUni: false, pose: 'rear_delt', muscle: 'Tylny akton barku', glow: ['shR','shL'], prop: 'db_pair', cue: 'Głęboki opad tułowia · odwodzenie ramion szeroko z lekkim ugięciem łokci.' },
+
+    // RAMIONA (2)
+    { id: 'biceps_db',  grp: 'Ramiona', name: 'Uginanie ramion z hantlami (Biceps / Młotkowe)', part: 'Ramiona', canUni: true, defUni: false, pose: 'biceps_curl', muscle: 'Biceps + Ramienny', glow: ['armR','armL'], prop: 'db_pair', cue: 'Łokcie nieruchomo przy żebrach · pełne rozciągnięcie na dole · bez bujania plecami.' },
+    { id: 'triceps_ex', grp: 'Ramiona', name: 'Prostowanie ramion na wyciągu / Francuskie (Triceps)', part: 'Ramiona', canUni: true, defUni: false, pose: 'triceps_pushdown', muscle: 'Triceps', glow: ['armR','armL'], prop: 'cable_top', cue: 'Ramiona przyklejone do tułowia · pełny wyprost w stawie łokciowym na dole.' },
+
+    // CORE & STABILIZACJA (4)
+    { id: 'plank',      grp: 'Core & Stabilizacja', name: 'Plank / Deska z unoszeniem nogi', part: 'Core', canUni: false, defUni: false, pose: 'plank', muscle: 'Brzuch + Antywyprost', glow: ['torso'], prop: 'mat', cue: 'Podwinięta miednica · napięte pośladki · spokojny oddech żebrowy.' },
+    { id: 'copen',      grp: 'Core & Stabilizacja', name: 'Kopenhaskie przywodzenie (Copenhagen Plank)', part: 'Przywodziciele', canUni: true, defUni: true, pose: 'side_plank', muscle: 'Przywodziciele + Skośne', glow: ['thighR','torso'], prop: 'box', cue: 'Biodra wysoko w jednej linii · silna praca przywodziciela górnej nogi.' },
+    { id: 'pallof',     grp: 'Core & Stabilizacja', name: 'Pallof Press z gumą / wyciągiem (antyrotacja)', part: 'Core', canUni: true, defUni: true, pose: 'pallof', muscle: 'Skośne brzucha + Stabilizacja', glow: ['torso'], prop: 'cable_mid', cue: 'Wypychaj dłonie prosto przed mostek przeciwstawiając się skrętowi tułowia.' },
+    { id: 'dead_bug',   grp: 'Core & Stabilizacja', name: 'Dead Bug z oporem gumy / hantlem', part: 'Core', canUni: false, defUni: false, pose: 'dead_bug', muscle: 'Głęboki Core (TVA)', glow: ['torso'], prop: 'mat', cue: 'Odcinek lędźwiowy dociśnięty do maty przez cały wydech podczas prostowania nogi.' },
+
+    // DWUGŁOWE & ACL + SIŁA NÓG (10)
+    { id: 'ham_band',   grp: 'Dwugłowe & ACL', name: 'Uginanie podudzi z gumą leżąc (ekscentryka 3s)', part: 'Dwugłowe', canUni: true, defUni: true, pose: 'hamstring_curl', muscle: 'Dwugłowe uda', glow: ['thighR'], prop: 'band', cue: '1s zgięcie · 1s pauza · 3s powolne opuszczanie · miednica doklejona do maty.' },
+    { id: 'ham_mach',   grp: 'Dwugłowe & ACL', name: 'Uginanie podudzi na maszynie (Leg Curl)', part: 'Dwugłowe', canUni: true, defUni: true, pose: 'hamstring_curl', muscle: 'Dwugłowe uda', glow: ['thighR'], prop: 'bench', cue: 'Kontrola fazy ekscentrycznej · brak odrywania bioder od siedziska.' },
+    { id: 'nordic',     grp: 'Dwugłowe & ACL', name: 'Nordic Hamstring Curl (ekscentryka)', part: 'Dwugłowe', canUni: false, defUni: false, pose: 'nordic', muscle: 'Dwugłowe (ochrona ACL)', glow: ['thighR','thighL'], prop: 'mat', cue: 'Biodra w linii z kolanami · maksymalnie wolne hamowanie opadu tyłem uda.' },
+    { id: 'rdl_1',      grp: 'Dwugłowe & ACL', name: 'RDL jednonóż z hantlami (Rumuński Martwy Ciąg)', part: 'Dwugłowe', canUni: true, defUni: true, pose: 'rdl_single', muscle: 'Dwugłowe + Pośladek', glow: ['thighR','pelvis'], prop: 'db_pair', cue: 'Kolano podporowe lekko ugięte · biodra równolegle do podłogi · hantle blisko piszczela.' },
+    { id: 'rdl_2',      grp: 'Dwugłowe & ACL', name: 'Martwy ciąg rumuński (RDL obunóż)', part: 'Dwugłowe', canUni: false, defUni: false, pose: 'rdl_bilateral', muscle: 'Taśma tylna', glow: ['thighR','thighL','pelvis'], prop: 'bar', cue: 'Zawias biodrowy (hip hinge) · sztanga prowadzona tuż przy udach.' },
+    { id: 'bridge_1',   grp: 'Dwugłowe & ACL', name: 'Most biodrowy jednonóż na boxie / stepperze', part: 'Pośladki', canUni: true, defUni: true, pose: 'glute_bridge', muscle: 'Pośladek + Dwugłowe', glow: ['pelvis','thighR'], prop: 'box', cue: 'Nacisk piętą w box · pełny wyprost biodra bez przeprostu w lędźwiach.' },
+    { id: 'hip_th',     grp: 'Siła nóg', name: 'Hip Thrust ze sztangą / hantlem', part: 'Pośladki', canUni: true, defUni: false, pose: 'glute_bridge', muscle: 'Pośladki', glow: ['pelvis'], prop: 'box', cue: 'Broda schowana, wzrok przed siebie · pełne spięcie pośladka na górze.' },
+    { id: 'bulg',       grp: 'Siła nóg', name: 'Przysiad bułgarski z hantlami', part: 'Nogi', canUni: true, defUni: true, pose: 'bulgarian', muscle: 'Czworogłowe + Pośladek', glow: ['thighR','pelvis'], prop: 'db_box', cue: 'Kontrola osi kolano–stopa · zejście 2s · mocne wybicie ze śródstopia.' },
+    { id: 'squat',      grp: 'Siła nóg', name: 'Przysiad ze sztangą / Goblet Squat', part: 'Nogi', canUni: false, defUni: false, pose: 'squat', muscle: 'Czworogłowe + Pośladek', glow: ['thighR','thighL','pelvis'], prop: 'bar', cue: 'Stabilny bracing brzucha · równomierny nacisk całą stopą · głębokość kontrolowana.' },
+    { id: 'calf',       grp: 'Siła nóg', name: 'Wspięcia na palce (łydki) na stopniu', part: 'Łydki', canUni: true, defUni: true, pose: 'calf_raise', muscle: 'Łydki (Soleus/Gastroc)', glow: ['calfR','calfL'], prop: 'step', cue: 'Pełne rozciągnięcie pięty poniżej krawędzi · pauza 1s na górze.' }
+  ];
+  window.BTD_EXERCISE_CATALOG_V10 = CATALOG_V10;
+
+  function findExV10(name) {
+    const q = String(name || '').trim().toLowerCase();
+    return CATALOG_V10.find(e => e.name.toLowerCase() === q) || null;
+  }
+
+  function buildCatalogOptionsHtml() {
+    const grps = [...new Set(CATALOG_V10.map(e => e.grp))];
+    return grps.map(g =>
+      `<optgroup label="${g}">${CATALOG_V10.filter(e => e.grp === g).map(e => `<option value="${e.id}">${e.name}</option>`).join('')}</optgroup>`
+    ).join('') + `<option value="__custom__">+ Własne ćwiczenie (wpisz ręcznie)...</option>`;
+  }
+
+  /* ================= 3. SILNIK 3D THREE.JS (MANEKIN ANATOMICZNY 3D ON-DEMAND) ================= */
+  let threePromise = null;
+  function loadThree() {
+    if (threePromise) return threePromise;
+    threePromise = import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js').catch(() => null);
+    return threePromise;
+  }
+
+  // Generator klatek 3D (współrzędne w metrach: X=prawo/lewo, Y=wysokość od podłogi 0, Z=przód/tył)
+  function getPose3D(poseKey, t) {
+    const L = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    const baseStand = () => ({
+      pelvis: [0, 0.96, 0], chest: [0, 1.40, 0], head: [0, 1.66, 0],
+      shL: [-0.21, 1.42, 0], shR: [0.21, 1.42, 0],
+      elL: [-0.24, 1.12, 0.03], elR: [0.24, 1.12, 0.03],
+      haL: [-0.23, 0.84, 0.06], haR: [0.23, 0.84, 0.06],
+      hipL: [-0.11, 0.92, 0], hipR: [0.11, 0.92, 0],
+      kL: [-0.12, 0.50, 0.02], kR: [0.12, 0.50, 0.02],
+      fL: [-0.12, 0.05, 0.02], fR: [0.12, 0.05, 0.02]
+    });
+
+    if (poseKey === 'bench_press') {
+      return {
+        pelvis: [0, 0.48, -0.18], chest: [0, 0.49, 0.24], head: [0, 0.50, 0.50],
+        shL: [-0.21, 0.48, 0.26], shR: [0.21, 0.48, 0.26],
+        elL: L([-0.39, 0.36, 0.16], [-0.26, 0.78, 0.22]), elR: L([0.39, 0.36, 0.16], [0.26, 0.78, 0.22]),
+        haL: L([-0.34, 0.62, 0.20], [-0.20, 1.08, 0.24]), haR: L([0.34, 0.62, 0.20], [0.20, 1.08, 0.24]),
+        hipL: [-0.12, 0.47, -0.20], hipR: [0.12, 0.47, -0.20],
+        kL: [-0.22, 0.46, -0.58], kR: [0.22, 0.46, -0.58],
+        fL: [-0.24, 0.05, -0.56], fR: [0.24, 0.05, -0.56]
+      };
+    }
+    if (poseKey === 'incline_press') {
+      return {
+        pelvis: [0, 0.44, -0.18], chest: [0, 0.74, 0.14], head: [0, 0.95, 0.32],
+        shL: [-0.21, 0.75, 0.14], shR: [0.21, 0.75, 0.14],
+        elL: L([-0.38, 0.62, 0.05], [-0.24, 1.02, 0.06]), elR: L([0.38, 0.62, 0.05], [0.24, 1.02, 0.06]),
+        haL: L([-0.34, 0.88, 0.04], [-0.18, 1.32, 0.05]), haR: L([0.34, 0.88, 0.04], [0.18, 1.32, 0.05]),
+        hipL: [-0.12, 0.43, -0.20], hipR: [0.12, 0.43, -0.20],
+        kL: [-0.20, 0.42, -0.56], kR: [0.20, 0.42, -0.56],
+        fL: [-0.22, 0.05, -0.52], fR: [0.22, 0.05, -0.52]
+      };
+    }
+    if (poseKey === 'chest_fly') {
+      return {
+        pelvis: [0, 0.48, -0.18], chest: [0, 0.49, 0.24], head: [0, 0.50, 0.50],
+        shL: [-0.21, 0.48, 0.26], shR: [0.21, 0.48, 0.26],
+        elL: L([-0.50, 0.44, 0.22], [-0.26, 0.76, 0.24]), elR: L([0.50, 0.44, 0.22], [0.26, 0.76, 0.24]),
+        haL: L([-0.74, 0.54, 0.22], [-0.10, 1.04, 0.24]), haR: L([0.74, 0.54, 0.22], [0.10, 1.04, 0.24]),
+        hipL: [-0.12, 0.47, -0.20], hipR: [0.12, 0.47, -0.20],
+        kL: [-0.22, 0.46, -0.58], kR: [0.22, 0.46, -0.58],
+        fL: [-0.24, 0.05, -0.56], fR: [0.24, 0.05, -0.56]
+      };
+    }
+    if (poseKey === 'pushup') {
+      return {
+        pelvis: L([0, 0.34, -0.12], [0, 0.50, -0.10]), chest: L([0, 0.24, 0.32], [0, 0.56, 0.30]), head: L([0, 0.28, 0.56], [0, 0.62, 0.54]),
+        shL: L([-0.21, 0.24, 0.32], [-0.21, 0.56, 0.30]), shR: L([0.21, 0.24, 0.32], [0.21, 0.56, 0.30]),
+        elL: L([-0.40, 0.26, 0.18], [-0.27, 0.32, 0.28]), elR: L([0.40, 0.26, 0.18], [0.27, 0.32, 0.28]),
+        haL: [-0.30, 0.04, 0.30], haR: [0.30, 0.04, 0.30],
+        hipL: L([-0.11, 0.33, -0.14], [-0.11, 0.48, -0.12]), hipR: L([0.11, 0.33, -0.14], [0.11, 0.48, -0.12]),
+        kL: L([-0.12, 0.20, -0.52], [-0.12, 0.28, -0.52]), kR: L([0.12, 0.20, -0.52], [0.12, 0.28, -0.52]),
+        fL: [-0.12, 0.06, -0.88], fR: [0.12, 0.06, -0.88]
+      };
+    }
+    if (poseKey === 'dips') {
+      const dy = t * 0.30;
+      return {
+        pelvis: [0, 0.88 + dy, -0.06], chest: [0, 1.30 + dy, 0.05], head: [0, 1.56 + dy, 0.10],
+        shL: [-0.21, 1.32 + dy, 0.04], shR: [0.21, 1.32 + dy, 0.04],
+        elL: [-0.30, 1.24 + dy * 0.45, -0.16 + t * 0.12], elR: [0.30, 1.24 + dy * 0.45, -0.16 + t * 0.12],
+        haL: [-0.29, 1.05, 0], haR: [0.29, 1.05, 0],
+        hipL: [-0.11, 0.84 + dy, -0.06], hipR: [0.11, 0.84 + dy, -0.06],
+        kL: [-0.11, 0.46 + dy, -0.04], kR: [0.11, 0.46 + dy, -0.04],
+        fL: [-0.10, 0.24 + dy, -0.26], fR: [0.10, 0.24 + dy, -0.26]
+      };
+    }
+    if (poseKey === 'pullup') {
+      const dy = t * 0.44;
+      return {
+        pelvis: [0, 0.80 + dy, 0], chest: [0, 1.24 + dy, 0], head: [0, 1.50 + dy, 0.02],
+        shL: [-0.21, 1.26 + dy, 0], shR: [0.21, 1.26 + dy, 0],
+        elL: L([-0.34, 1.54, 0], [-0.40, 1.44, 0.02]), elR: L([0.34, 1.54, 0], [0.40, 1.44, 0.02]),
+        haL: [-0.42, 1.92, 0], haR: [0.42, 1.92, 0],
+        hipL: [-0.11, 0.76 + dy, 0], hipR: [0.11, 0.76 + dy, 0],
+        kL: [-0.11, 0.38 + dy, 0.04], kR: [0.11, 0.38 + dy, 0.04],
+        fL: [-0.10, 0.16 + dy, -0.22], fR: [0.10, 0.16 + dy, -0.22]
+      };
+    }
+    if (poseKey === 'lat_pulldown') {
+      return {
+        pelvis: [0, 0.48, 0], chest: [0, 0.92, -0.06], head: [0, 1.18, -0.08],
+        shL: [-0.21, 0.94, -0.05], shR: [0.21, 0.94, -0.05],
+        elL: L([-0.36, 1.26, 0.04], [-0.34, 0.72, -0.02]), elR: L([0.36, 1.26, 0.04], [0.34, 0.72, -0.02]),
+        haL: L([-0.44, 1.62, 0.10], [-0.38, 1.04, 0.04]), haR: L([0.44, 1.62, 0.10], [0.38, 1.04, 0.04]),
+        hipL: [-0.12, 0.46, 0.02], hipR: [0.12, 0.46, 0.02],
+        kL: [-0.16, 0.48, 0.40], kR: [0.16, 0.48, 0.40],
+        fL: [-0.16, 0.05, 0.40], fR: [0.16, 0.05, 0.40]
+      };
+    }
+    if (poseKey === 'db_row' || poseKey === 'barbell_row') {
+      const uni = poseKey === 'db_row';
+      return {
+        pelvis: [0, 0.90, -0.14], chest: [0, 1.16, 0.24], head: [0, 1.32, 0.46],
+        shL: [-0.21, 1.16, 0.24], shR: [0.21, 1.16, 0.24],
+        elL: uni ? [-0.22, 0.88, 0.26] : L([-0.24, 0.86, 0.26], [-0.28, 1.24, 0.06]),
+        elR: L([0.24, 0.86, 0.26], [0.28, 1.24, 0.06]),
+        haL: uni ? [-0.20, 0.62, 0.26] : L([-0.24, 0.56, 0.26], [-0.24, 0.96, 0.08]),
+        haR: L([0.24, 0.56, 0.26], [0.24, 0.96, 0.08]),
+        hipL: [-0.11, 0.88, -0.14], hipR: [0.11, 0.88, -0.14],
+        kL: [-0.13, 0.50, 0.06], kR: [0.13, 0.50, 0.06],
+        fL: [-0.14, 0.05, 0], fR: [0.14, 0.05, 0]
+      };
+    }
+    if (poseKey === 'seated_row') {
+      return {
+        pelvis: [0, 0.46, -0.10], chest: [0, 0.90, -0.06], head: [0, 1.16, -0.06],
+        shL: [-0.21, 0.92, -0.06], shR: [0.21, 0.92, -0.06],
+        elL: L([-0.20, 0.86, 0.22], [-0.26, 0.82, -0.26]), elR: L([0.20, 0.86, 0.22], [0.26, 0.82, -0.26]),
+        haL: L([-0.10, 0.84, 0.52], [-0.14, 0.80, 0.04]), haR: L([0.10, 0.84, 0.52], [0.14, 0.80, 0.04]),
+        hipL: [-0.11, 0.44, -0.08], hipR: [0.11, 0.44, -0.08],
+        kL: [-0.13, 0.46, 0.34], kR: [0.13, 0.46, 0.34],
+        fL: [-0.14, 0.24, 0.72], fR: [0.14, 0.24, 0.72]
+      };
+    }
+    if (poseKey === 'face_pull') {
+      const s = baseStand();
+      s.elL = L([-0.18, 1.36, 0.28], [-0.42, 1.44, -0.04]);
+      s.elR = L([0.18, 1.36, 0.28], [0.42, 1.44, -0.04]);
+      s.haL = L([-0.10, 1.38, 0.58], [-0.30, 1.56, 0.06]);
+      s.haR = L([0.10, 1.38, 0.58], [0.30, 1.56, 0.06]);
+      return s;
+    }
+    if (poseKey === 'ohp' || poseKey === 'seated_ohp') {
+      const s = baseStand();
+      const yOff = poseKey === 'seated_ohp' ? -0.32 : 0;
+      if (yOff) {
+        s.pelvis[1] = 0.52; s.chest[1] = 0.96; s.head[1] = 1.22; s.shL[1] = 0.98; s.shR[1] = 0.98;
+        s.hipL = [-0.12, 0.50, 0]; s.hipR = [0.12, 0.50, 0]; s.kL = [-0.18, 0.48, 0.38]; s.kR = [0.18, 0.48, 0.38]; s.fL = [-0.18, 0.05, 0.38]; s.fR = [0.18, 0.05, 0.38];
+      }
+      const sy = s.shL[1];
+      s.elL = L([-0.34, sy - 0.14, 0.08], [-0.24, sy + 0.28, 0.02]);
+      s.elR = L([0.34, sy - 0.14, 0.08], [0.24, sy + 0.28, 0.02]);
+      s.haL = L([-0.30, sy + 0.10, 0.10], [-0.22, sy + 0.58, 0.02]);
+      s.haR = L([0.30, sy + 0.10, 0.10], [0.22, sy + 0.58, 0.02]);
+      return s;
+    }
+    if (poseKey === 'lateral_raise') {
+      const s = baseStand();
+      s.elL = L([-0.26, 1.12, 0.02], [-0.50, 1.40, 0.05]);
+      s.elR = L([0.26, 1.12, 0.02], [0.50, 1.40, 0.05]);
+      s.haL = L([-0.24, 0.84, 0.05], [-0.78, 1.41, 0.08]);
+      s.haR = L([0.24, 0.84, 0.05], [0.78, 1.41, 0.08]);
+      return s;
+    }
+    if (poseKey === 'rear_delt') {
+      return {
+        pelvis: [0, 0.88, -0.14], chest: [0, 1.08, 0.26], head: [0, 1.20, 0.48],
+        shL: [-0.21, 1.08, 0.26], shR: [0.21, 1.08, 0.26],
+        elL: L([-0.22, 0.78, 0.26], [-0.50, 1.08, 0.20]), elR: L([0.22, 0.78, 0.26], [0.50, 1.08, 0.20]),
+        haL: L([-0.18, 0.50, 0.26], [-0.76, 1.06, 0.18]), haR: L([0.18, 0.50, 0.26], [0.76, 1.06, 0.18]),
+        hipL: [-0.11, 0.86, -0.14], hipR: [0.11, 0.86, -0.14],
+        kL: [-0.13, 0.48, 0.06], kR: [0.13, 0.48, 0.06],
+        fL: [-0.14, 0.05, 0], fR: [0.14, 0.05, 0]
+      };
+    }
+    if (poseKey === 'biceps_curl') {
+      const s = baseStand();
+      s.elL = [-0.25, 1.12, 0.04]; s.elR = [0.25, 1.12, 0.04];
+      s.haL = L([-0.24, 0.82, 0.08], [-0.24, 1.36, 0.22]);
+      s.haR = L([0.24, 0.82, 0.08], [0.24, 1.36, 0.22]);
+      return s;
+    }
+    if (poseKey === 'triceps_pushdown') {
+      const s = baseStand();
+      s.elL = [-0.23, 1.12, 0.06]; s.elR = [0.23, 1.12, 0.06];
+      s.haL = L([-0.16, 1.32, 0.26], [-0.18, 0.82, 0.16]);
+      s.haR = L([0.16, 1.32, 0.26], [0.18, 0.82, 0.16]);
+      return s;
+    }
+    if (poseKey === 'pallof') {
+      const s = baseStand();
+      s.elL = L([-0.24, 1.24, 0.12], [-0.14, 1.28, 0.34]);
+      s.elR = L([0.24, 1.24, 0.12], [0.14, 1.28, 0.34]);
+      s.haL = L([-0.04, 1.28, 0.22], [-0.04, 1.28, 0.60]);
+      s.haR = L([0.04, 1.28, 0.22], [0.04, 1.28, 0.60]);
+      return s;
+    }
+    if (poseKey === 'plank' || poseKey === 'side_plank') {
+      return {
+        pelvis: [0, 0.38 + t * 0.03, -0.10], chest: [0, 0.42, 0.34], head: [0, 0.46, 0.58],
+        shL: [-0.21, 0.40, 0.34], shR: [0.21, 0.40, 0.34],
+        elL: [-0.22, 0.08, 0.34], elR: [0.22, 0.08, 0.34],
+        haL: [-0.14, 0.06, 0.56], haR: [0.14, 0.06, 0.56],
+        hipL: [-0.11, 0.36, -0.12], hipR: [0.11, 0.36, -0.12],
+        kL: [-0.11, 0.22, -0.52], kR: L([0.11, 0.22, -0.52], [0.12, 0.38, -0.50]),
+        fL: [-0.11, 0.06, -0.88], fR: L([0.11, 0.06, -0.88], [0.12, 0.46, -0.84])
+      };
+    }
+    if (poseKey === 'dead_bug') {
+      return {
+        pelvis: [0, 0.12, -0.10], chest: [0, 0.12, 0.34], head: [0, 0.16, 0.58],
+        shL: [-0.21, 0.12, 0.34], shR: [0.21, 0.12, 0.34],
+        elL: L([-0.21, 0.42, 0.34], [-0.21, 0.24, 0.58]), elR: [0.21, 0.42, 0.34],
+        haL: L([-0.21, 0.70, 0.34], [-0.21, 0.18, 0.84]), haR: [0.21, 0.70, 0.34],
+        hipL: [-0.11, 0.12, -0.10], hipR: [0.11, 0.12, -0.10],
+        kL: [-0.11, 0.52, -0.10], kR: L([0.11, 0.52, -0.10], [0.11, 0.24, -0.46]),
+        fL: [-0.11, 0.52, -0.46], fR: L([0.11, 0.52, -0.46], [0.11, 0.16, -0.84])
+      };
+    }
+    if (poseKey === 'hamstring_curl') {
+      return {
+        pelvis: [0, 0.14, 0.0], chest: [0, 0.16, 0.42], head: [0, 0.22, 0.66],
+        shL: [-0.20, 0.15, 0.42], shR: [0.20, 0.15, 0.42],
+        elL: [-0.28, 0.10, 0.54], elR: [0.28, 0.10, 0.54],
+        haL: [-0.14, 0.08, 0.70], haR: [0.14, 0.08, 0.70],
+        hipL: [-0.11, 0.14, -0.02], hipR: [0.11, 0.14, -0.02],
+        kL: [-0.12, 0.12, -0.44], kR: [0.12, 0.12, -0.44],
+        fL: [-0.12, 0.10, -0.86], fR: L([0.12, 0.10, -0.86], [0.12, 0.52, -0.26])
+      };
+    }
+    if (poseKey === 'nordic') {
+      return {
+        pelvis: L([0, 0.54, 0], [0, 0.34, 0.36]), chest: L([0, 0.96, 0], [0, 0.46, 0.76]), head: L([0, 1.22, 0], [0, 0.52, 1.00]),
+        shL: L([-0.21, 0.98, 0], [-0.21, 0.46, 0.76]), shR: L([0.21, 0.98, 0], [0.21, 0.46, 0.76]),
+        elL: L([-0.22, 0.74, 0.12], [-0.24, 0.26, 0.80]), elR: L([0.22, 0.74, 0.12], [0.24, 0.26, 0.80]),
+        haL: L([-0.14, 0.82, 0.22], [-0.22, 0.10, 0.88]), haR: L([0.14, 0.82, 0.22], [0.22, 0.10, 0.88]),
+        hipL: L([-0.11, 0.52, 0], [-0.11, 0.32, 0.36]), hipR: L([0.11, 0.52, 0], [0.11, 0.32, 0.36]),
+        kL: [-0.12, 0.08, 0], kR: [0.12, 0.08, 0],
+        fL: [-0.12, 0.08, -0.42], fR: [0.12, 0.08, -0.42]
+      };
+    }
+    if (poseKey === 'rdl_single' || poseKey === 'rdl_bilateral') {
+      const uni = poseKey === 'rdl_single';
+      return {
+        pelvis: L([0, 0.96, 0], [0, 0.88, -0.14]), chest: L([0, 1.40, 0], [0, 1.00, 0.30]), head: L([0, 1.66, 0], [0, 1.04, 0.56]),
+        shL: L([-0.21, 1.42, 0], [-0.21, 1.00, 0.30]), shR: L([0.21, 1.42, 0], [0.21, 1.00, 0.30]),
+        elL: L([-0.22, 1.12, 0.04], [-0.21, 0.70, 0.30]), elR: L([0.22, 1.12, 0.04], [0.21, 0.70, 0.30]),
+        haL: L([-0.20, 0.82, 0.08], [-0.20, 0.42, 0.30]), haR: L([0.20, 0.82, 0.08], [0.20, 0.42, 0.30]),
+        hipL: L([-0.11, 0.92, 0], [-0.11, 0.86, -0.14]), hipR: L([0.11, 0.92, 0], [0.11, 0.86, -0.14]),
+        kL: uni ? L([-0.11, 0.50, 0], [-0.12, 0.88, -0.56]) : L([-0.12, 0.50, 0.02], [-0.12, 0.50, 0.08]),
+        kR: L([0.12, 0.50, 0.02], [0.12, 0.50, 0.10]),
+        fL: uni ? L([-0.11, 0.05, 0], [-0.12, 0.90, -0.96]) : [-0.12, 0.05, 0.02],
+        fR: [0.12, 0.05, 0.02]
+      };
+    }
+    if (poseKey === 'glute_bridge') {
+      return {
+        pelvis: L([0, 0.14, 0], [0, 0.46, 0.02]), chest: [0, 0.14, 0.42], head: [0, 0.18, 0.66],
+        shL: [-0.21, 0.14, 0.42], shR: [0.21, 0.14, 0.42],
+        elL: [-0.28, 0.08, 0.22], elR: [0.28, 0.08, 0.22],
+        haL: [-0.30, 0.06, 0.0], haR: [0.30, 0.06, 0.0],
+        hipL: L([-0.11, 0.14, -0.02], [-0.11, 0.46, 0.0]), hipR: L([0.11, 0.14, -0.02], [0.11, 0.46, 0.0]),
+        kL: L([-0.12, 0.48, -0.12], [-0.12, 0.78, -0.06]), kR: L([0.12, 0.44, -0.34], [0.12, 0.54, -0.36]),
+        fL: L([-0.12, 0.74, 0.08], [-0.12, 1.06, 0.14]), fR: [0.12, 0.30, -0.60]
+      };
+    }
+    if (poseKey === 'bulgarian') {
+      return {
+        pelvis: L([0, 0.92, 0], [0, 0.58, 0.06]), chest: L([0, 1.36, 0.04], [0, 0.98, 0.16]), head: L([0, 1.62, 0.06], [0, 1.24, 0.20]),
+        shL: L([-0.21, 1.38, 0.04], [-0.21, 1.00, 0.16]), shR: L([0.21, 1.38, 0.04], [0.21, 1.00, 0.16]),
+        elL: L([-0.24, 1.08, 0.04], [-0.24, 0.70, 0.16]), elR: L([0.24, 1.08, 0.04], [0.24, 0.70, 0.16]),
+        haL: L([-0.24, 0.80, 0.04], [-0.24, 0.42, 0.16]), haR: L([0.24, 0.80, 0.04], [0.24, 0.42, 0.16]),
+        hipL: L([-0.11, 0.88, 0], [-0.11, 0.55, 0.05]), hipR: L([0.11, 0.88, 0], [0.11, 0.55, 0.05]),
+        kL: L([-0.12, 0.56, -0.26], [-0.12, 0.18, -0.22]), kR: L([0.12, 0.50, 0.22], [0.12, 0.48, 0.36]),
+        fL: [-0.12, 0.34, -0.60], fR: [0.12, 0.05, 0.30]
+      };
+    }
+    if (poseKey === 'calf_raise') {
+      const s = baseStand();
+      const dy = t * 0.12;
+      Object.keys(s).forEach(k => { if (k !== 'fL' && k !== 'fR') s[k][1] += dy; });
+      s.fL[1] = 0.08 + dy * 0.5; s.fR[1] = 0.08 + dy * 0.5;
+      return s;
+    }
+    // Domyślny: squat
+    return {
+      pelvis: L([0, 0.96, 0], [0, 0.54, -0.20]), chest: L([0, 1.40, 0], [0, 0.94, 0.02]), head: L([0, 1.66, 0], [0, 1.18, 0.10]),
+      shL: L([-0.21, 1.42, 0], [-0.21, 0.96, 0.02]), shR: L([0.21, 1.42, 0], [0.21, 0.96, 0.02]),
+      elL: L([-0.34, 1.24, 0.02], [-0.34, 0.80, 0.06]), elR: L([0.34, 1.24, 0.02], [0.34, 0.80, 0.06]),
+      haL: L([-0.36, 1.44, -0.02], [-0.36, 1.00, 0.0]), haR: L([0.36, 1.44, -0.02], [0.36, 1.00, 0.0]),
+      hipL: L([-0.12, 0.92, 0], [-0.14, 0.52, -0.20]), hipR: L([0.12, 0.92, 0], [0.14, 0.52, -0.20]),
+      kL: L([-0.14, 0.50, 0.02], [-0.20, 0.48, 0.22]), kR: L([0.14, 0.50, 0.02], [0.20, 0.48, 0.22]),
+      fL: [-0.17, 0.05, 0.02], fR: [0.17, 0.05, 0.02]
+    };
+  }
+
+  async function mountThreeMannequin(container, exObj, state) {
+    const THREE = await loadThree();
+    if (!THREE) {
+      container.innerHTML = '<div style="padding:24px;text-align:center;font-size:12.5px;color:var(--text-mut);">Nie udało się załadować silnika 3D Three.js (sprawdź połączenie z internetem).</div>';
+      return () => {};
+    }
+
+    const W = container.clientWidth || 440, H = container.clientHeight || 320;
+    const isVolcano = document.body.classList.contains('theme-volcano');
+    const isNasa = document.body.classList.contains('theme-nasa');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 30);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(W, H);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    // 3-punktowe oświetlenie studyjne
+    scene.add(new THREE.HemisphereLight(0xffffff, isVolcano ? 0xd4d4d8 : 0x162426, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(2.4, 4.2, 2.8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(isNasa ? 0x94a3b8 : 0xd4b297, 0.85);
+    rimLight.position.set(-2.6, 2.2, -2.4);
+    scene.add(rimLight);
+
+    // Platforma i siatka 3D
+    const floor = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.62, 0.04, 48),
+      new THREE.MeshStandardMaterial({ color: isVolcano ? 0xe4e4e7 : 0x132022, roughness: 0.85, metalness: 0.1 })
+    );
+    floor.position.y = -0.02;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const grid = new THREE.GridHelper(2.6, 12, isVolcano ? 0x71717a : 0x2e4a47, isVolcano ? 0xd4d4d8 : 0x1c3130);
+    grid.position.y = 0.002;
+    scene.add(grid);
+
+    // Materiały manekina (dopasowane do aktywnego motywu!)
+    const accentHex = isVolcano ? 0x0d0d0f : (isNasa ? 0xe6edf3 : 0xd4b297);
+    const bodyHex = isVolcano ? 0x3f3f46 : (isNasa ? 0x94a3b8 : 0xb8c4c0);
+    const jointHex = isVolcano ? 0x18181b : 0x223836;
+    const matBody = new THREE.MeshStandardMaterial({ color: bodyHex, roughness: 0.38, metalness: 0.18 });
+    const matJoint = new THREE.MeshStandardMaterial({ color: jointHex, roughness: 0.45, metalness: 0.35 });
+    const matGlow = new THREE.MeshStandardMaterial({ color: accentHex, emissive: accentHex, emissiveIntensity: 0.45, roughness: 0.3, metalness: 0.2 });
+    const matProp = new THREE.MeshStandardMaterial({ color: isVolcano ? 0x18181b : 0x334155, roughness: 0.35, metalness: 0.65 });
+
+    const glowSet = new Set(exObj.glow || []);
+    const makeLimb = (rTop, rBot, mat) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, 1, 18), mat);
+      m.castShadow = true; scene.add(m); return m;
+    };
+    const makeBall = (r, mat) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), mat);
+      m.castShadow = true; scene.add(m); return m;
+    };
+
+    // Segmenty anatomiczne 3D
+    const parts = {
+      head: makeBall(0.105, matBody),
+      neck: makeLimb(0.042, 0.052, matBody),
+      chest: makeLimb(0.145, 0.108, glowSet.has('chest') || glowSet.has('torso') ? matGlow : matBody),
+      pelvis: makeBall(0.118, glowSet.has('pelvis') ? matGlow : matBody),
+      shL: makeBall(0.068, glowSet.has('shL') ? matGlow : matJoint),
+      shR: makeBall(0.068, glowSet.has('shR') ? matGlow : matJoint),
+      armL: makeLimb(0.052, 0.042, glowSet.has('armL') ? matGlow : matBody),
+      armR: makeLimb(0.052, 0.042, glowSet.has('armR') ? matGlow : matBody),
+      foreL: makeLimb(0.040, 0.030, matBody),
+      foreR: makeLimb(0.040, 0.030, matBody),
+      thighL: makeLimb(0.078, 0.056, glowSet.has('thighL') ? matGlow : matBody),
+      thighR: makeLimb(0.078, 0.056, glowSet.has('thighR') ? matGlow : matBody),
+      calfL: makeLimb(0.052, 0.034, glowSet.has('calfL') ? matGlow : matBody),
+      calfR: makeLimb(0.052, 0.034, glowSet.has('calfR') ? matGlow : matBody),
+      elL: makeBall(0.042, matJoint), elR: makeBall(0.042, matJoint),
+      kL: makeBall(0.055, matJoint), kR: makeBall(0.055, matJoint),
+      fL: makeBall(0.046, matJoint), fR: makeBall(0.046, matJoint)
+    };
+    parts.chest.scale.set(1.25, 1, 0.72);
+    parts.pelvis.scale.set(1.22, 0.82, 0.78);
+    parts.fL.scale.set(0.85, 0.55, 1.75);
+    parts.fR.scale.set(0.85, 0.55, 1.75);
+
+    // Rekwizyty 3D (ławką, drążek, poręcze, box, sztanga, hantle)
+    const addBox = (w, h, d, x, y, z, rx = 0) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matProp);
+      m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; m.receiveShadow = true;
+      scene.add(m); return m;
+    };
+    if (exObj.prop === 'bench_db' || exObj.prop === 'bench_bar' || exObj.prop === 'bench') {
+      addBox(0.32, 0.07, 1.10, 0, 0.40, 0.05);
+      addBox(0.06, 0.38, 0.06, 0, 0.19, 0.45);
+      addBox(0.06, 0.38, 0.06, 0, 0.19, -0.35);
+    } else if (exObj.prop === 'incline_db') {
+      addBox(0.32, 0.07, 0.75, 0, 0.60, 0.06, -0.58);
+      addBox(0.32, 0.07, 0.36, 0, 0.38, -0.22);
+      addBox(0.06, 0.42, 0.06, 0, 0.21, 0.25);
+    } else if (exObj.prop === 'pullup_bar') {
+      addBox(1.30, 0.04, 0.04, 0, 1.94, 0);
+      addBox(0.05, 1.94, 0.05, -0.62, 0.97, 0);
+      addBox(0.05, 1.94, 0.05, 0.62, 0.97, 0);
+    } else if (exObj.prop === 'dip_bars') {
+      addBox(0.04, 0.04, 0.90, -0.30, 1.04, 0);
+      addBox(0.04, 0.04, 0.90, 0.30, 1.04, 0);
+      addBox(0.04, 1.04, 0.04, -0.30, 0.52, -0.35);
+      addBox(0.04, 1.04, 0.04, 0.30, 0.52, -0.35);
+    } else if (exObj.prop === 'box' || exObj.prop === 'db_box') {
+      addBox(0.55, 0.34, 0.45, 0, 0.17, -0.66);
+    } else if (exObj.prop === 'step') {
+      addBox(0.65, 0.08, 0.30, 0, 0.04, 0.04);
+    }
+
+    // Dynamiczne hantle / sztanga w dłoniach
+    let barMesh = null, dbL = null, dbR = null;
+    if (exObj.prop === 'bar' || exObj.prop === 'bench_bar') {
+      barMesh = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.50, 12), matProp);
+      shaft.rotation.z = Math.PI / 2;
+      const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 20), matGlow); p1.rotation.z = Math.PI / 2; p1.position.x = -0.62;
+      const p2 = p1.clone(); p2.position.x = 0.62;
+      barMesh.add(shaft, p1, p2); scene.add(barMesh);
+    } else if (['db_pair', 'bench_db', 'incline_db', 'db_box', 'db_single'].includes(exObj.prop)) {
+      const makeDB = () => {
+        const g = new THREE.Group();
+        const h = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 10), matProp); h.rotation.z = Math.PI / 2;
+        const w1 = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.05, 14), matProp); w1.rotation.z = Math.PI / 2; w1.position.x = -0.10;
+        const w2 = w1.clone(); w2.position.x = 0.10;
+        g.add(h, w1, w2); scene.add(g); return g;
+      };
+      dbR = makeDB();
+      if (exObj.prop !== 'db_single') dbL = makeDB();
+    }
+
+    const upVec = new THREE.Vector3(0, 1, 0);
+    const vA = new THREE.Vector3(), vB = new THREE.Vector3(), dir = new THREE.Vector3();
+    const placeSeg = (mesh, a, b) => {
+      vA.set(a[0], a[1], a[2]); vB.set(b[0], b[1], b[2]);
+      dir.subVectors(vB, vA);
+      const len = Math.max(0.01, dir.length());
+      mesh.position.copy(vA).addScaledVector(dir, 0.5);
+      mesh.scale.y = len;
+      mesh.quaternion.setFromUnitVectors(upVec, dir.normalize());
+    };
+
+    // Kamera orbitalna (mysz + dotyk)
+    let yaw = 0.72, pitch = 0.34, dist = 2.65, dragging = false, lx = 0, ly = 0;
+    state.setCam = preset => {
+      if (preset === '34') { yaw = 0.72; pitch = 0.34; }
+      else if (preset === 'side') { yaw = Math.PI / 2; pitch = 0.22; }
+      else if (preset === 'front') { yaw = 0.05; pitch = 0.25; }
+      else if (preset === 'back') { yaw = Math.PI - 0.15; pitch = 0.28; }
+    };
+    const onDown = (x, y) => { dragging = true; lx = x; ly = y; };
+    const onMove = (x, y) => {
+      if (!dragging) return;
+      yaw -= (x - lx) * 0.009;
+      pitch = Math.max(0.08, Math.min(1.15, pitch + (y - ly) * 0.007));
+      lx = x; ly = y;
+    };
+    const onUp = () => { dragging = false; };
+    const dom = renderer.domElement;
+    dom.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onUp);
+    dom.addEventListener('touchstart', e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    dom.addEventListener('touchmove', e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    dom.addEventListener('touchend', onUp);
+    dom.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(1.7, Math.min(4.2, dist + e.deltaY * 0.0015)); }, { passive: false });
+
+    let raf = null, lastTs = performance.now(), elapsed = 0;
+    const cycleMs = exObj.pose === 'hamstring_curl' ? 4400 : 3200;
+
+    const animate = now => {
+      const dt = (now - lastTs) * (state.paused ? 0 : (state.slow ? 0.45 : 1));
+      lastTs = now; elapsed += dt;
+      const ph = (elapsed % cycleMs) / cycleMs;
+      let t = 0, phaseLbl = 'Koncentryka';
+      if (exObj.pose === 'hamstring_curl') {
+        if (ph < 0.24) { t = 0.5 - 0.5 * Math.cos((ph / 0.24) * Math.PI); phaseLbl = 'Koncentryka 1s'; }
+        else if (ph < 0.38) { t = 1; phaseLbl = 'Pauza (izometria)'; }
+        else { t = 0.5 + 0.5 * Math.cos(((ph - 0.38) / 0.62) * Math.PI); phaseLbl = 'Ekscentryka 3s'; }
+      } else {
+        t = 0.5 - 0.5 * Math.cos(ph * Math.PI * 2);
+        phaseLbl = ph < 0.44 ? 'Faza robocza' : (ph < 0.56 ? 'Szczyt skurczu' : 'Kontrola powrotu');
+      }
+      if (state.phaseEl) state.phaseEl.textContent = phaseLbl;
+
+      const p = getPose3D(exObj.pose, t);
+      matGlow.emissiveIntensity = 0.18 + t * 0.72;
+
+      parts.head.position.set(...p.head);
+      parts.pelvis.position.set(...p.pelvis);
+      parts.shL.position.set(...p.shL); parts.shR.position.set(...p.shR);
+      parts.elL.position.set(...p.elL); parts.elR.position.set(...p.elR);
+      parts.kL.position.set(...p.kL); parts.kR.position.set(...p.kR);
+      parts.fL.position.set(...p.fL); parts.fR.position.set(...p.fR);
+
+      placeSeg(parts.neck, p.chest, p.head);
+      placeSeg(parts.chest, p.pelvis, p.chest);
+      placeSeg(parts.armL, p.shL, p.elL); placeSeg(parts.armR, p.shR, p.elR);
+      placeSeg(parts.foreL, p.elL, p.haL); placeSeg(parts.foreR, p.elR, p.haR);
+      placeSeg(parts.thighL, p.hipL, p.kL); placeSeg(parts.thighR, p.hipR, p.kR);
+      placeSeg(parts.calfL, p.kL, p.fL); placeSeg(parts.calfR, p.kR, p.fR);
+
+      if (barMesh) {
+        barMesh.position.set((p.haL[0] + p.haR[0]) / 2, (p.haL[1] + p.haR[1]) / 2, (p.haL[2] + p.haR[2]) / 2);
+      }
+      if (dbR) dbR.position.set(...p.haR);
+      if (dbL) dbL.position.set(...p.haL);
+
+      const targetY = Math.max(0.45, (p.pelvis[1] + p.chest[1]) / 2);
+      camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, targetY + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+      camera.lookAt(0, targetY, 0);
+
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(animate);
+    };
+    raf = requestAnimationFrame(animate);
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      renderer.dispose();
+    };
+  }
+
+  // Globalne otwieranie modelu 3D (wyłącznie dla ćwiczeń z katalogu!)
+  window.btdOpenMotionDemo = async function(exName) {
+    const exObj = findExV10(exName);
+    if (!exObj) {
+      window.btdToast?.('Wzorzec 3D jest dostępny tylko dla ćwiczeń wybranych z listy.', 'info');
+      return;
+    }
+    let ov = document.getElementById('btd-motion-ov');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'btd-motion-ov'; document.body.appendChild(ov); }
+    ov.innerHTML = `
+      <div class="btd-live-box" style="max-width:560px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;">
+          <div>
+            <h2 style="margin:0;">${exObj.name}</h2>
+            <div style="font-size:12px;color:var(--text-mut);">Model 3D · ${exObj.grp}</div>
+          </div>
+          <button type="button" id="btd-3d-ex-close" class="btd-v3-btn-ghost" style="padding:5px 11px;">Zamknij</button>
+        </div>
+        <div class="btd-3d-ex-stage">
+          <span id="btd-3d-phase" class="btd-kin-phase-pill">Ładowanie 3D...</span>
+          <span class="btd-kin-muscle-pill">${exObj.muscle}</span>
+          <div id="btd-3d-canvas-host" style="width:100%;height:100%;"></div>
+        </div>
+        <div class="btd-3d-hud-row">
+          <div class="btd-3d-cam-grp">
+            <button type="button" class="btd-3d-cam-btn on" data-c="34">3/4</button>
+            <button type="button" class="btd-3d-cam-btn" data-c="side">Bok</button>
+            <button type="button" class="btd-3d-cam-btn" data-c="front">Przód</button>
+            <button type="button" class="btd-3d-cam-btn" data-c="back">Tył</button>
+          </div>
+          <div class="btd-3d-cam-grp">
+            <button type="button" id="btd-3d-slow" class="btd-3d-cam-btn">0.5× Wolno</button>
+            <button type="button" id="btd-3d-play" class="btd-3d-cam-btn">Pauza</button>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--text-mut);line-height:1.55;">${exObj.cue}</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">Przeciągnij palcem lub myszką, aby obrócić model 360° · scroll przybliża.</div>
+      </div>`;
+    ov.style.display = 'flex';
+
+    const state = { paused: false, slow: false, phaseEl: ov.querySelector('#btd-3d-phase'), setCam: () => {} };
+    const cleanup = await mountThreeMannequin(ov.querySelector('#btd-3d-canvas-host'), exObj, state);
+
+    ov.querySelectorAll('.btd-3d-cam-btn[data-c]').forEach(b => {
+      b.onclick = () => {
+        ov.querySelectorAll('.btd-3d-cam-btn[data-c]').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        state.setCam(b.dataset.c);
+      };
+    });
+    ov.querySelector('#btd-3d-slow').onclick = e => { state.slow = !state.slow; e.target.classList.toggle('on', state.slow); };
+    ov.querySelector('#btd-3d-play').onclick = e => { state.paused = !state.paused; e.target.textContent = state.paused ? 'Wznów' : 'Pauza'; };
+    const close = () => { cleanup(); ov.style.display = 'none'; };
+    ov.querySelector('#btd-3d-ex-close').onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+  };
+
+  // Podmień listy ćwiczeń w kreatorze Siłowni na pełną 32-elementową bazę V10
+  function upgradeGymDropdownsToV10() {
+    const htmlOpts = buildCatalogOptionsHtml();
+    document.querySelectorAll('#gym-ex-list .v9-sel').forEach(sel => {
+      if (sel.dataset.v10Opts) return;
+      sel.dataset.v10Opts = '1';
+      const curText = sel.closest('.ex-row')?.querySelector('.ex-name')?.value || '';
+      const hit = findExV10(curText);
+      sel.innerHTML = htmlOpts;
+      sel.value = hit ? hit.id : '__custom__';
+      const kinBtn = sel.closest('.ex-row')?.querySelector('.v9-kin-btn');
+      if (kinBtn) {
+        kinBtn.textContent = 'Wzorzec 3D';
+        kinBtn.style.display = hit ? 'inline-flex' : 'none';
+      }
+      sel.onchange = () => {
+        const row = sel.closest('.ex-row');
+        const customInp = row.querySelector('.v9-custom-inp');
+        const origName = row.querySelector('.ex-name');
+        const origPart = row.querySelector('.ex-part');
+        const modeWrap = row.querySelector('.v9-mode-wrap');
+        if (sel.value === '__custom__') {
+          if (customInp) customInp.style.display = 'block';
+          if (kinBtn) kinBtn.style.display = 'none';
+          if (modeWrap) modeWrap.style.display = 'inline-flex';
+          if (origName && customInp) origName.value = customInp.value;
+        } else {
+          const item = CATALOG_V10.find(e => e.id === sel.value);
+          if (customInp) customInp.style.display = 'none';
+          if (kinBtn) kinBtn.style.display = 'inline-flex';
+          if (origName && item) origName.value = item.name;
+          if (origPart && item) origPart.value = item.part;
+          if (modeWrap && item) modeWrap.style.display = item.canUni ? 'inline-flex' : 'none';
+          if (item && !item.canUni) row.querySelector('.v9-m-bi')?.click();
+          else if (item && item.defUni) row.querySelector('.v9-m-uni')?.click();
+        }
+      };
+    });
+  }
+
+  /* ================= 4. EDYTOR ZAPISANYCH TRENINGÓW Z ZEGARKA (W MODALU openW) ================= */
+  const WATCH_EDITS_KEY = 'btd_watch_edits_v10';
+  function loadWatchEdits() {
+    try { return JSON.parse(localStorage.getItem(WATCH_EDITS_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveWatchEdits(map) {
+    localStorage.setItem(WATCH_EDITS_KEY, JSON.stringify(map));
+  }
+
+  function applySavedWatchEditsToMemory() {
+    const edits = loadWatchEdits();
+    const lists = [];
+    if (typeof A !== 'undefined' && Array.isArray(A)) lists.push(A);
+    if (typeof D !== 'undefined' && D && Array.isArray(D.acts)) lists.push(D.acts);
+    lists.forEach(arr => {
+      arr.forEach(a => {
+        const ed = edits[String(a.id)];
+        if (ed && ed.title) a.activityName = ed.title;
+      });
+    });
+  }
+
+  function installWatchWorkoutEditor() {
+    if (typeof window.openW !== 'function' || window.openW._btdV10) return;
+    const prevOpenW = window.openW;
+    window.openW = function(id) {
+      applySavedWatchEditsToMemory();
+      prevOpenW(id);
+
+      const mb = document.getElementById('mb');
+      const act = (typeof A !== 'undefined' ? A : (typeof D !== 'undefined' ? D.acts : [])).find(x => String(x.id) === String(id));
+      if (!mb || !act || document.getElementById('btd-we-root')) return;
+
+      const edits = loadWatchEdits();
+      const curEd = edits[String(act.id)] || { title: act.activityName || 'Trening', rpe: '', note: '', exercises: [] };
+
+      const root = document.createElement('div');
+      root.id = 'btd-we-root';
+
+      const renderSummaryAndBtn = () => {
+        const exList = curEd.exercises || [];
+        let totTon = 0;
+        const rowsHtml = exList.map((ex, i) => {
+          const isCat = !!findExV10(ex.name);
+          const vol = ex.uni
+            ? (Number(ex.sets) || 1) * ((Number(ex.rKg) || 0) * (Number(ex.rReps) || 0) + (Number(ex.lKg) || 0) * (Number(ex.lReps) || 0))
+            : (Number(ex.sets) || 1) * (Number(ex.reps) || 0) * (Number(ex.kg) || 0);
+          totTon += vol;
+          const desc = ex.uni
+            ? `${ex.sets}× (P: ${ex.rReps}×${ex.rKg}kg · L: ${ex.lReps}×${ex.lKg}kg)`
+            : `${ex.sets}×${ex.reps} · ${ex.kg} kg`;
+          return `<div class="btd-we-summary-row">
+            <div><b style="font-weight:500;">${i + 1}. ${ex.name}</b><div style="font-size:12px;color:var(--text-mut);">${desc}</div></div>
+            ${isCat ? `<button type="button" class="btd-v3-btn-ghost we-demo" data-n="${ex.name.replace(/"/g, '&quot;')}" style="padding:4px 9px;font-size:11px;">Wzorzec 3D</button>` : ''}
+          </div>`;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="btd-we-bar">
+            <div style="font-size:12.5px;color:var(--text-mut);">
+              ${exList.length ? `Dopisane ćwiczenia: <b>${exList.length}</b> · Tonaż: <b>${Math.round(totTon)} kg</b>` : 'Trening z zegarka Garmin — możesz edytować nazwę i dopisać ćwiczenia / serie.'}
+            </div>
+            <button type="button" id="btd-we-open-btn" class="btd-v3-btn-forest">Edytuj trening / Dodaj ćwiczenia</button>
+          </div>
+          ${exList.length || curEd.note ? `
+            <div class="btd-we-summary-list">
+              ${curEd.rpe ? `<div style="font-size:12px;color:var(--text-mut);margin-bottom:6px;">RPE: <b>${curEd.rpe}/10</b>${curEd.note ? ' · ' + curEd.note : ''}</div>` : (curEd.note ? `<div style="font-size:12px;color:var(--text-mut);margin-bottom:6px;">${curEd.note}</div>` : '')}
+              ${rowsHtml}
+            </div>` : ''}
+          <div id="btd-we-editor-slot"></div>`;
+
+        root.querySelectorAll('.we-demo').forEach(b => { b.onclick = () => window.btdOpenMotionDemo(b.dataset.n); });
+        root.querySelector('#btd-we-open-btn').onclick = () => openEditorForm();
+      };
+
+      const openEditorForm = () => {
+        const slot = root.querySelector('#btd-we-editor-slot');
+        const working = JSON.parse(JSON.stringify(curEd));
+        if (!Array.isArray(working.exercises)) working.exercises = [];
+
+        const drawForm = () => {
+          const opts = buildCatalogOptionsHtml();
+          slot.innerHTML = `
+            <div class="btd-we-panel">
+              <h2 style="margin:0 0 12px;">Edycja treningu z zegarka</h2>
+              <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px;">
+                <div><label class="btd-v3-label">Nazwa treningu</label><input id="we-title" class="btd-v3-input" value="${(working.title || '').replace(/"/g, '&quot;')}"></div>
+                <div><label class="btd-v3-label">RPE (1–10)</label><input id="we-rpe" type="number" min="1" max="10" class="btd-v3-input" value="${working.rpe || ''}" placeholder="np. 8"></div>
+              </div>
+              <div style="margin-bottom:12px;"><label class="btd-v3-label">Notatka do sesji</label><input id="we-note" class="btd-v3-input" value="${(working.note || '').replace(/"/g, '&quot;')}" placeholder="np. Progres ciężaru, świetna stabilność kolana..."></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="btd-v3-label" style="margin:0;">Ćwiczenia, serie i ciężary</span>
+                <button type="button" id="we-add-ex" class="btd-v3-btn-ghost">+ Dodaj ćwiczenie</button>
+              </div>
+              <div id="we-ex-list">
+                ${working.exercises.map((ex, idx) => {
+                  const hit = findExV10(ex.name);
+                  return `<div class="btd-we-ex-item" data-i="${idx}">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <select class="btd-v3-input we-sel" style="flex:1;min-width:190px;">${opts}</select>
+                      <div class="btd-mode-seg">
+                        <button type="button" class="we-m-bi ${!ex.uni ? 'on' : ''}">Obie</button>
+                        <button type="button" class="we-m-uni ${ex.uni ? 'on' : ''}">P / L</button>
+                      </div>
+                      ${hit ? `<button type="button" class="btd-v3-btn-ghost we-3d" style="padding:5px 8px;font-size:11px;">3D</button>` : ''}
+                      <button type="button" class="btd-v3-btn-danger we-rm" style="padding:5px 8px;">Usuń</button>
+                    </div>
+                    <input class="btd-v3-input we-cname" placeholder="Wpisz własną nazwę..." value="${(ex.name || '').replace(/"/g, '&quot;')}" style="display:${hit ? 'none' : 'block'};">
+                    ${ex.uni ? `
+                      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;">
+                        <div><span class="btd-v9-lbl">Serie</span><input type="number" class="btd-v3-input we-sets" value="${ex.sets || 3}"></div>
+                        <div><span class="btd-v9-lbl">P kg</span><input type="number" step="0.5" class="btd-v3-input we-rkg" value="${ex.rKg || 0}"></div>
+                        <div><span class="btd-v9-lbl">P powt.</span><input type="number" class="btd-v3-input we-rreps" value="${ex.rReps || 10}"></div>
+                        <div><span class="btd-v9-lbl">L kg</span><input type="number" step="0.5" class="btd-v3-input we-lkg" value="${ex.lKg || 0}"></div>
+                        <div><span class="btd-v9-lbl">L powt.</span><input type="number" class="btd-v3-input we-lreps" value="${ex.lReps || 10}"></div>
+                      </div>` : `
+                      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                        <div><span class="btd-v9-lbl">Serie</span><input type="number" class="btd-v3-input we-sets" value="${ex.sets || 3}"></div>
+                        <div><span class="btd-v9-lbl">Powtórzenia</span><input type="number" class="btd-v3-input we-reps" value="${ex.reps || 10}"></div>
+                        <div><span class="btd-v9-lbl">Ciężar (kg)</span><input type="number" step="0.5" class="btd-v3-input we-kg" value="${ex.kg || 0}"></div>
+                      </div>`}
+                  </div>`;
+                }).join('')}
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;">
+                <button type="button" id="we-save" class="btd-v3-btn-forest" style="flex:1;">Zapisz zmiany w treningu</button>
+                <button type="button" id="we-cancel" class="btd-v3-btn-ghost">Anuluj</button>
+              </div>
+            </div>`;
+
+          slot.querySelectorAll('.btd-we-ex-item').forEach(itemEl => {
+            const idx = Number(itemEl.dataset.i);
+            const ex = working.exercises[idx];
+            const hit = findExV10(ex.name);
+            const sel = itemEl.querySelector('.we-sel');
+            sel.value = hit ? hit.id : '__custom__';
+            sel.onchange = () => {
+              if (sel.value === '__custom__') { ex.name = ''; }
+              else {
+                const c = CATALOG_V10.find(x => x.id === sel.value);
+                ex.name = c.name; ex.uni = c.defUni;
+              }
+              drawForm();
+            };
+            itemEl.querySelector('.we-cname').oninput = e => { ex.name = e.target.value; };
+            itemEl.querySelector('.we-m-bi').onclick = () => { ex.uni = false; drawForm(); };
+            itemEl.querySelector('.we-m-uni').onclick = () => { ex.uni = true; drawForm(); };
+            itemEl.querySelector('.we-3d')?.addEventListener('click', () => window.btdOpenMotionDemo(ex.name));
+            itemEl.querySelector('.we-rm').onclick = () => { working.exercises.splice(idx, 1); drawForm(); };
+            const bindN = (cls, prop) => { const el = itemEl.querySelector(cls); if (el) el.oninput = () => { ex[prop] = el.value; }; };
+            bindN('.we-sets', 'sets'); bindN('.we-reps', 'reps'); bindN('.we-kg', 'kg');
+            bindN('.we-rkg', 'rKg'); bindN('.we-rreps', 'rReps'); bindN('.we-lkg', 'lKg'); bindN('.we-lreps', 'lReps');
+          });
+
+          slot.querySelector('#we-title').oninput = e => { working.title = e.target.value; };
+          slot.querySelector('#we-rpe').oninput = e => { working.rpe = e.target.value; };
+          slot.querySelector('#we-note').oninput = e => { working.note = e.target.value; };
+          slot.querySelector('#we-add-ex').onclick = () => {
+            working.exercises.push({ name: CATALOG_V10[0].name, uni: false, sets: 3, reps: 10, kg: 20, rKg: 20, lKg: 20, rReps: 10, lReps: 10 });
+            drawForm();
+          };
+          slot.querySelector('#we-cancel').onclick = () => { slot.innerHTML = ''; };
+          slot.querySelector('#we-save').onclick = () => {
+            const all = loadWatchEdits();
+            all[String(act.id)] = working;
+            saveWatchEdits(all);
+            Object.assign(curEd, working);
+            applySavedWatchEditsToMemory();
+            const h2 = mb.querySelector('h2, h3');
+            if (h2 && working.title) h2.textContent = working.title;
+            if (typeof renderWorkoutTable === 'function') renderWorkoutTable();
+            if (typeof renderCalendarTab === 'function') renderCalendarTab();
+            renderSummaryAndBtn();
+            window.btdToast?.('Zapisano edycję treningu z zegarka i zsynchronizowano z chmurą.', 'success');
+          };
+        };
+        drawForm();
+      };
+
+      const kp = mb.querySelector('.kp');
+      if (kp) kp.parentNode.insertBefore(root, kp);
+      else mb.prepend(root);
+      renderSummaryAndBtn();
+    };
+    window.openW._btdV10 = true;
+  }
+
+  /* ================= 5. FIX WYKRESU "KOMPOZYCJA CIAŁA VS OBCIĄŻENIE" W NASA I VOLCANO ================= */
+  function fixBodyChartMonoContrast() {
+    if (typeof echarts === 'undefined') return;
+    const isNasa = document.body.classList.contains('theme-nasa');
+    const isVolcano = document.body.classList.contains('theme-volcano');
+    if (!isNasa && !isVolcano) return;
+
+    const chartDom = document.getElementById('chart-body') || document.getElementById('chart-body-comp');
+    if (!chartDom) return;
+    const inst = echarts.getInstanceByDom(chartDom);
+    if (!inst) return;
+    const opt = inst.getOption();
+    if (!opt || !Array.isArray(opt.series)) return;
+
+    const barFill = isNasa ? 'rgba(148, 163, 184, 0.20)' : 'rgba(13, 13, 15, 0.09)';
+    const barBorder = isNasa ? 'rgba(148, 163, 184, 0.38)' : 'rgba(13, 13, 15, 0.20)';
+    const weightCol = isNasa ? '#FFFFFF' : '#0D0D0F';
+    const fatCol = isNasa ? '#8CA4C2' : '#71717A';
+    const bgChip = isNasa ? 'rgba(14, 17, 22, 0.78)' : 'rgba(255, 255, 255, 0.85)';
+
+    opt.series.forEach(s => {
+      const nm = String(s.name || '').toLowerCase();
+      if (s.type === 'bar' || nm.includes('load') || nm.includes('obciąż')) {
+        s.z = 1;
+        s.barMaxWidth = 30;
+        s.itemStyle = { color: barFill, borderColor: barBorder, borderWidth: 1, borderRadius: [4, 4, 0, 0] };
+      } else if (nm.includes('waga')) {
+        s.z = 4;
+        s.symbol = 'circle';
+        s.symbolSize = 8;
+        s.itemStyle = { color: weightCol, borderColor: isNasa ? '#0E1116' : '#FFFFFF', borderWidth: 2 };
+        s.lineStyle = { color: weightCol, width: 3, type: 'solid' };
+        s.areaStyle = { color: isNasa ? 'rgba(255,255,255,0.06)' : 'rgba(13,13,15,0.05)' };
+        s.labelLayout = { hideOverlap: true };
+        if (s.label) Object.assign(s.label, { position: 'top', distance: 8, color: weightCol, backgroundColor: bgChip, padding: [2, 4], borderRadius: 4 });
+      } else if (nm.includes('tłuszcz') || nm.includes('fat')) {
+        s.z = 5;
+        s.symbol = 'diamond';
+        s.symbolSize = 9;
+        s.itemStyle = { color: isNasa ? '#0E1116' : '#FFFFFF', borderColor: fatCol, borderWidth: 2.5 };
+        s.lineStyle = { color: fatCol, width: 2.5, type: [6, 4] };
+        s.labelLayout = { hideOverlap: true };
+        if (s.label) Object.assign(s.label, { position: 'bottom', distance: 8, color: fatCol, backgroundColor: bgChip, padding: [2, 4], borderRadius: 4 });
+      }
+    });
+
+    if (Array.isArray(opt.yAxis)) {
+      if (opt.yAxis[0]) opt.yAxis[0].axisLabel = Object.assign({}, opt.yAxis[0].axisLabel || {}, { color: isNasa ? '#6E7681' : '#A1A1AA' });
+      if (opt.yAxis[1]) opt.yAxis[1].axisLabel = Object.assign({}, opt.yAxis[1].axisLabel || {}, { color: weightCol });
+      if (opt.yAxis[2]) opt.yAxis[2].axisLabel = Object.assign({}, opt.yAxis[2].axisLabel || {}, { color: fatCol });
+    }
+    inst.setOption(opt, true);
+  }
+
+  function hookBodyChartFix() {
+    if (typeof window.renderBodyCompChart === 'function' && !window.renderBodyCompChart._btdV10) {
+      const prev = window.renderBodyCompChart;
+      window.renderBodyCompChart = function() {
+        prev();
+        setTimeout(fixBodyChartMonoContrast, 40);
+      };
+      window.renderBodyCompChart._btdV10 = true;
+    }
+    setTimeout(fixBodyChartMonoContrast, 200);
+  }
+
+  /* ================= BOOT V10.0 ================= */
+  function runV10() {
+    applySavedWatchEditsToMemory();
+    upgradeWelcomeV10();
+    upgradeGymDropdownsToV10();
+    installWatchWorkoutEditor();
+    hookBodyChartFix();
+  }
+
+  setTimeout(runV10, 1050);
+  const gymList = document.getElementById('gym-ex-list');
+  if (gymList) new MutationObserver(upgradeGymDropdownsToV10).observe(gymList, { childList: true, subtree: true });
+  new MutationObserver(() => { setTimeout(fixBodyChartMonoContrast, 90); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<!-- ================= END BTD V10.0 ================= -->
