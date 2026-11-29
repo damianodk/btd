@@ -5678,3 +5678,878 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
 })();
 </script>
 <!-- ================= END BTD V8.0 ================= -->
+<!-- ================= BTD V9.0: ANATOMICAL AVATAR, UNILATERAL GYM, LIVING WELCOME, PERFORMANCE TAB & MOBILE FLOW ================= -->
+<style>
+  /* 1. WELCOME PAGE: DYNAMICZNA KANWA AURORA + FALE TELEMETRYCZNE (SPÓJNA Z /login) */
+  #btd-welcome-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  }
+  #welcome-screen .btd-w8-orb, #welcome-screen .btd-w7-hills { display: none !important; }
+  #welcome-screen { background: #0B1718 !important; }
+  #welcome-screen .btd-w7-topbar,
+  #welcome-screen .btd-w7-topbar button,
+  #welcome-screen .btd-w7-title { color: #F7F6F2 !important; }
+  #welcome-screen .btd-w7-topbar img { filter: brightness(0) invert(1) sepia(0.3) saturate(1.1) hue-rotate(340deg) !important; }
+  #welcome-screen .btd-w7-sub { color: rgba(247, 246, 242, 0.78) !important; }
+  #welcome-screen .btd-w7-cta {
+    background: linear-gradient(180deg, #DFC2AA 0%, #C69E7F 100%) !important;
+    color: #0E1B1C !important; border: none !important; font-weight: 600 !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* 2. KAFELKI "DNI OD OSTATNIEJ AKTYWNOŚCI" */
+  #btd-days-since-bar {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
+  }
+  @media (max-width: 768px) {
+    #btd-days-since-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+  .btd-ds-tile {
+    background: var(--card); border: 1px solid var(--ln); border-radius: 12px; padding: 13px 14px;
+    cursor: pointer; text-align: left; transition: border-color 0.15s ease, transform 0.15s ease;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .btd-ds-tile:hover { border-color: var(--accent-primary); transform: translateY(-1px); }
+  .btd-ds-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-mut); }
+  .btd-ds-val { font-size: 20px; font-weight: 500; color: var(--text-main); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .btd-ds-sub { font-size: 11px; color: var(--text-dim); }
+  .btd-ds-bar { height: 3px; border-radius: 99px; background: var(--ln); margin-top: 6px; overflow: hidden; }
+  .btd-ds-bar > i { display: block; height: 100%; background: var(--accent-primary); border-radius: 99px; }
+
+  /* 3. MOBILNY PASEK SZYBKICH PRZESKOKÓW (QUICK-JUMP) + KOMPAKTOWE SEKCJE */
+  #btd-mob-jumps { display: none; }
+  @media (max-width: 768px) {
+    #btd-mob-jumps {
+      display: flex !important; gap: 8px; overflow-x: auto; padding: 2px 0 12px;
+      margin-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    #btd-mob-jumps::-webkit-scrollbar { display: none; }
+    .btd-jump-chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px; border: 1px solid var(--ln);
+      background: var(--card); color: var(--text-main); font-size: 12.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btd-jump-chip.accent { background: var(--accent-primary); color: var(--bg); border-color: var(--accent-primary); }
+    .btd-mob-fold-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ln);
+      background: var(--bg); color: var(--text-main); font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .btd-mob-folded > :not(.btd-mob-fold-btn):not(h2):not(.btd-v3-kicker) { display: none !important; }
+  }
+
+  /* 4. SIŁOWNIA: LISTA ROZWIJANA + TRYB OBUSTRONNY / JEDNOSTRONNY (P/L) */
+  .btd-v9-ex-card {
+    display: flex !important; flex-direction: column !important; gap: 10px !important;
+    padding: 14px !important; border-radius: 12px !important;
+    border: 1px solid var(--ln) !important; background: var(--bg) !important; margin-bottom: 12px !important;
+  }
+  .btd-v9-ex-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btd-v9-ex-top select { flex: 1; min-width: 210px; }
+  .btd-mode-seg {
+    display: inline-flex; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; background: var(--card);
+  }
+  .btd-mode-seg button {
+    border: none !important; background: transparent !important; color: var(--text-mut) !important;
+    padding: 6px 10px !important; font-size: 11.5px !important; cursor: pointer;
+  }
+  .btd-mode-seg button.on {
+    background: var(--accent-primary) !important; color: var(--bg) !important; font-weight: 500 !important;
+  }
+  .btd-v9-params {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; align-items: end;
+  }
+  .btd-v9-pl-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  @media (max-width: 600px) { .btd-v9-pl-box { grid-template-columns: 1fr; } }
+  .btd-v9-side {
+    background: var(--card); border: 1px solid var(--ln); border-radius: 9px; padding: 8px 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .btd-v9-side-title {
+    grid-column: 1 / -1; font-size: 11px; font-weight: 500; color: var(--text-mut);
+    display: flex; justify-content: space-between;
+  }
+  .btd-v9-lbl { display: block; font-size: 10.5px; color: var(--text-dim); margin-bottom: 3px; }
+  .btd-lsi-tag {
+    font-size: 11px; font-weight: 500; color: var(--accent-primary); font-variant-numeric: tabular-nums;
+  }
+
+  /* 5. ANATOMICZNY AWATAR KINEMATYCZNY (KONTROLKI + SCENA) */
+  .btd-kin-stage { height: 220px !important; position: relative; overflow: hidden; }
+  .btd-kin-svg { width: 290px !important; height: 205px !important; }
+  .btd-kin-phase-pill {
+    position: absolute; top: 10px; left: 12px; font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 99px; background: var(--card); border: 1px solid var(--ln); color: var(--text-main);
+  }
+  .btd-kin-muscle-pill {
+    position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 99px; background: var(--accent-primary); color: var(--bg);
+  }
+  .btd-kin-controls { display: flex; gap: 8px; justify-content: center; margin: 8px 0 10px; }
+
+  /* 6. PERFORMANCE TAB LAYOUT */
+  #btd-v9-perf-analytics { display: none; }
+</style>
+
+<script>
+(function() {
+  if (window.__btdV9Booted) return;
+  window.__btdV9Booted = true;
+
+  /* ================= 1. ŻYWA KANWA WELCOME PAGE (SPÓJNA Z /login) ================= */
+  function attachLivingWelcomeCanvas() {
+    const ws = document.getElementById('welcome-screen');
+    if (!ws || document.getElementById('btd-welcome-canvas')) return;
+    const c = document.createElement('canvas');
+    c.id = 'btd-welcome-canvas';
+    ws.insertBefore(c, ws.firstChild);
+    const ctx = c.getContext('2d');
+    let W = 1, H = 1, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, raf = null;
+
+    const resize = () => { W = c.width = ws.clientWidth || innerWidth; H = c.height = ws.clientHeight || innerHeight; };
+    resize();
+    window.addEventListener('resize', resize);
+    ws.addEventListener('pointermove', e => { tx = e.clientX / Math.max(1, W); ty = e.clientY / Math.max(1, H); });
+
+    const draw = t => {
+      if (ws.classList.contains('hidden')) { raf = requestAnimationFrame(draw); return; }
+      const s = t * 0.00042;
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#091516'); g.addColorStop(0.52, '#102D29'); g.addColorStop(1, '#071112');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      const orbs = [
+        [W * (0.25 + Math.sin(s * 1.15) * 0.16 + (mx - 0.5) * 0.10), H * (0.28 + Math.cos(s * 0.85) * 0.14 + (my - 0.5) * 0.08), Math.max(W, H) * 0.52, 'rgba(0, 128, 106, 0.36)'],
+        [W * (0.76 + Math.cos(s * 0.78) * 0.15 - (mx - 0.5) * 0.08), H * (0.68 + Math.sin(s * 1.1) * 0.14), Math.max(W, H) * 0.48, 'rgba(212, 178, 151, 0.24)'],
+        [W * (0.50 + Math.sin(s * 0.65) * 0.20), H * (0.20 + Math.cos(s * 0.75) * 0.12), Math.max(W, H) * 0.38, 'rgba(116, 168, 146, 0.18)']
+      ];
+      orbs.forEach(([x, y, r, col]) => {
+        const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      });
+
+      // Dynamiczne fale telemetryczne (HRV / profil trasy)
+      for (let w = 0; w < 5; w++) {
+        ctx.beginPath();
+        ctx.strokeStyle = w % 2 === 0 ? 'rgba(212,178,151,0.16)' : 'rgba(116,168,146,0.14)';
+        ctx.lineWidth = w === 2 ? 1.6 : 1.1;
+        const baseY = H * (0.52 + w * 0.085);
+        for (let x = 0; x <= W; x += 16) {
+          const y = baseY
+            + Math.sin(x * 0.0042 + s * (2.4 + w * 0.45) + w) * (26 + w * 6)
+            + Math.cos(x * 0.0022 - s * 1.5) * 14
+            + (my - 0.5) * 28;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+  }
+
+  /* ================= 2. KATALOG ĆWICZEŃ + ANATOMICZNY AWATAR 2.5D ================= */
+  const EXERCISE_CATALOG = [
+    { id: 'ham_band', grp: 'Dwugłowe & ACL', name: 'Uginanie podudzi z gumą leżąc (ekscentryka 3s)', part: 'Dwugłowe', canUni: true, defUni: true, kin: 'hamstring_curl', muscle: 'Dwugłowe uda', propType: 'band' },
+    { id: 'ham_mach', grp: 'Dwugłowe & ACL', name: 'Uginanie podudzi na maszynie (Leg Curl)', part: 'Dwugłowe', canUni: true, defUni: true, kin: 'hamstring_curl', muscle: 'Dwugłowe uda', propType: 'bench' },
+    { id: 'rdl_1', grp: 'Dwugłowe & ACL', name: 'RDL jednonóż z hantlami (Rumuński Martwy Ciąg)', part: 'Dwugłowe', canUni: true, defUni: true, kin: 'rdl_single', muscle: 'Dwugłowe + Pośladek', propType: 'db' },
+    { id: 'rdl_2', grp: 'Dwugłowe & ACL', name: 'Martwy ciąg rumuński (RDL obunóż)', part: 'Dwugłowe', canUni: false, defUni: false, kin: 'rdl_bilateral', muscle: 'Taśma tylna', propType: 'bar' },
+    { id: 'bridge_1', grp: 'Dwugłowe & ACL', name: 'Most biodrowy jednonóż na boxie / stepperze', part: 'Pośladki', canUni: true, defUni: true, kin: 'glute_bridge', muscle: 'Pośladek + Dwugłowe', propType: 'box' },
+    { id: 'hip_th', grp: 'Siła nóg', name: 'Hip Thrust ze sztangą / hantlem', part: 'Pośladki', canUni: true, defUni: false, kin: 'glute_bridge', muscle: 'Pośladki', propType: 'box' },
+    { id: 'bulg', grp: 'Siła nóg', name: 'Przysiad bułgarski z hantlami', part: 'Nogi', canUni: true, defUni: true, kin: 'bulgarian_split', muscle: 'Czworogłowe + Pośladek', propType: 'db_box' },
+    { id: 'lunge', grp: 'Siła nóg', name: 'Wykroki / Zakroki z hantlami', part: 'Nogi', canUni: true, defUni: true, kin: 'bulgarian_split', muscle: 'Czworogłowe + Pośladek', propType: 'db' },
+    { id: 'squat', grp: 'Siła nóg', name: 'Przysiad ze sztangą / Goblet Squat', part: 'Nogi', canUni: false, defUni: false, kin: 'squat_deep', muscle: 'Czworogłowe + Core', propType: 'bar' },
+    { id: 'calf', grp: 'Siła nóg', name: 'Wspięcia na palce (łydki) na stopniu', part: 'Łydki', canUni: true, defUni: true, kin: 'calf_raise', muscle: 'Łydki (Soleus/Gastroc)', propType: 'step' },
+    { id: 'copen', grp: 'Core & Góra', name: 'Kopenhaskie przywodzenie (Copenhagen Plank)', part: 'Przywodziciele', canUni: true, defUni: true, kin: 'core_plank', muscle: 'Przywodziciele + Core', propType: 'mat' },
+    { id: 'plank', grp: 'Core & Góra', name: 'Plank / Deska z unoszeniem nogi', part: 'Core', canUni: false, defUni: false, kin: 'core_plank', muscle: 'Brzuch + Stabilizacja', propType: 'mat' },
+    { id: 'press', grp: 'Core & Góra', name: 'Wyciskanie hantli na ławce / podłodze', part: 'Klatka', canUni: true, defUni: false, kin: 'chest_press', muscle: 'Klatka + Triceps', propType: 'bench_db' },
+    { id: 'row', grp: 'Core & Góra', name: 'Wiosłowanie hantlem w opadzie', part: 'Plecy', canUni: true, defUni: true, kin: 'db_row', muscle: 'Plecy (Najszerszy)', propType: 'db' }
+  ];
+
+  function findCatalogExercise(rawName) {
+    const clean = String(rawName || '').trim().toLowerCase();
+    if (!clean) return null;
+    return EXERCISE_CATALOG.find(e => e.name.toLowerCase() === clean) || null;
+  }
+
+  // Pozy anatomiczne (viewBox 0 0 220 150)
+  const AVATAR_POSES = {
+    hamstring_curl: {
+      cue: 'Tempo 1s zgięcie · 1s izometria · 3s powolna ekscentryka · biodra przyklejone do podłoża.',
+      cycleMs: 4400, asym: true, activeSeg: ['hip', 'kA'],
+      a: { head:[38,108], neck:[52,110], sh:[60,114], el:[50,122], ha:[34,120], hip:[112,114], kA:[156,115], fA:[194,116], kB:[154,120], fB:[190,121] },
+      b: { head:[38,108], neck:[52,110], sh:[60,114], el:[50,122], ha:[34,120], hip:[112,111], kA:[156,115], fA:[134,74], kB:[154,120], fB:[190,121] }
+    },
+    rdl_single: {
+      cue: 'Równowaga na jednej nodze · miękkie kolano podporowe · równoległa miednica · hantle blisko piszczela.',
+      cycleMs: 3600, activeSeg: ['hip', 'kA'],
+      a: { head:[110,24], neck:[110,35], sh:[110,44], el:[110,66], ha:[112,84], hip:[110,78], kA:[111,105], fA:[110,132], kB:[105,105], fB:[100,130] },
+      b: { head:[162,62], neck:[151,64], sh:[142,67], el:[140,91], ha:[140,111], hip:[104,74], kA:[113,104], fA:[110,132], kB:[70,71], fB:[36,68] }
+    },
+    rdl_bilateral: {
+      cue: 'Zawias biodrowy (hip hinge) · neutralny kręgosłup · sztanga prowadzona po udach.',
+      cycleMs: 3400, activeSeg: ['hip', 'kA'],
+      a: { head:[110,24], neck:[110,35], sh:[110,44], el:[112,66], ha:[114,84], hip:[108,78], kA:[110,105], fA:[110,132], kB:[104,105], fB:[104,132] },
+      b: { head:[154,60], neck:[144,63], sh:[134,67], el:[134,90], ha:[134,108], hip:[94,76], kA:[110,105], fA:[110,132], kB:[104,105], fB:[104,132] }
+    },
+    glute_bridge: {
+      cue: 'Nacisk piętą w podwyższenie · pełny wyprost w stawie biodrowym · brak przeprostu w lędźwiach.',
+      cycleMs: 3200, activeSeg: ['sh', 'hip'],
+      a: { head:[40,118], neck:[52,120], sh:[62,122], el:[82,126], ha:[102,126], hip:[102,123], kA:[134,95], fA:[162,107], kB:[122,82], fB:[142,58] },
+      b: { head:[40,118], neck:[52,120], sh:[62,122], el:[82,126], ha:[102,126], hip:[106,91], kA:[138,83], fA:[162,107], kB:[130,60], fB:[154,38] }
+    },
+    bulgarian_split: {
+      cue: 'Kontrola osi kolano–palce · kontrolowane zejście 2s · mocne odepchnięcie ze śródstopia.',
+      cycleMs: 3400, activeSeg: ['hip', 'kA'],
+      a: { head:[118,24], neck:[116,35], sh:[114,44], el:[114,66], ha:[116,84], hip:[108,76], kA:[128,104], fA:[134,132], kB:[90,98], fB:[64,102] },
+      b: { head:[126,46], neck:[122,57], sh:[119,66], el:[120,88], ha:[122,106], hip:[105,96], kA:[136,102], fA:[134,132], kB:[94,122], fB:[64,102] }
+    },
+    squat_deep: {
+      cue: 'Bracing brzucha · kolana lekko na zewnątrz · równy ciężar na całych stopach.',
+      cycleMs: 3200, activeSeg: ['hip', 'kA'],
+      a: { head:[110,24], neck:[110,35], sh:[110,44], el:[114,62], ha:[118,54], hip:[108,78], kA:[110,105], fA:[110,132], kB:[104,105], fB:[104,132] },
+      b: { head:[124,54], neck:[118,64], sh:[114,72], el:[120,86], ha:[124,78], hip:[84,99], kA:[122,102], fA:[112,132], kB:[116,102], fB:[106,132] }
+    },
+    calf_raise: {
+      cue: 'Pełne rozciągnięcie pięty poniżej poziomu stopnia · pauza 1s na górze na dużym paluchu.',
+      cycleMs: 2800, activeSeg: ['kA', 'fA'],
+      a: { head:[110,30], neck:[110,41], sh:[110,50], el:[110,72], ha:[112,90], hip:[110,84], kA:[110,109], fA:[110,134], kB:[104,109], fB:[104,134] },
+      b: { head:[110,18], neck:[110,29], sh:[110,38], el:[110,60], ha:[112,78], hip:[110,72], kA:[110,97], fA:[110,122], kB:[104,97], fB:[104,122] }
+    },
+    core_plank: {
+      cue: 'Podwinięta miednica · napięte pośladki i brzuch · linia bark–biodro–kostka bez zapadania.',
+      cycleMs: 3600, activeSeg: ['sh', 'hip'],
+      a: { head:[46,84], neck:[58,88], sh:[68,92], el:[64,122], ha:[86,124], hip:[122,96], kA:[158,108], fA:[188,124], kB:[154,111], fB:[184,124] },
+      b: { head:[46,84], neck:[58,88], sh:[68,92], el:[64,122], ha:[86,124], hip:[122,93], kA:[158,108], fA:[188,124], kB:[158,88], fB:[190,76] }
+    },
+    chest_press: {
+      cue: 'Łopatki ściągnięte i wbite w ławkę · łokcie pod kątem ~45° · kontrolowane zejście.',
+      cycleMs: 3000, activeSeg: ['sh', 'el'],
+      a: { head:[48,96], neck:[60,98], sh:[72,100], el:[72,118], ha:[74,94], hip:[126,100], kA:[156,100], fA:[160,132], kB:[152,102], fB:[156,132] },
+      b: { head:[48,96], neck:[60,98], sh:[72,100], el:[74,76], ha:[74,52], hip:[126,100], kA:[156,100], fA:[160,132], kB:[152,102], fB:[156,132] }
+    },
+    db_row: {
+      cue: 'Tułów stabilny pod kątem 45° · przyciągaj łokieć w stronę biodra · pauza w spięciu łopatki.',
+      cycleMs: 3000, activeSeg: ['sh', 'el'],
+      a: { head:[152,54], neck:[142,58], sh:[132,62], el:[134,88], ha:[136,110], hip:[94,76], kA:[108,105], fA:[106,132], kB:[88,105], fB:[82,132] },
+      b: { head:[152,54], neck:[142,58], sh:[132,62], el:[116,60], ha:[124,78], hip:[94,76], kA:[108,105], fA:[106,132], kB:[88,105], fB:[82,132] }
+    }
+  };
+
+  function taperedSeg(p1, p2, r1, r2, fill, opacity = 1) {
+    const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const pts = [
+      `${(p1[0] + nx * r1).toFixed(1)},${(p1[1] + ny * r1).toFixed(1)}`,
+      `${(p2[0] + nx * r2).toFixed(1)},${(p2[1] + ny * r2).toFixed(1)}`,
+      `${(p2[0] - nx * r2).toFixed(1)},${(p2[1] - ny * r2).toFixed(1)}`,
+      `${(p1[0] - nx * r1).toFixed(1)},${(p1[1] - ny * r1).toFixed(1)}`
+    ].join(' ');
+    return `<g opacity="${opacity}">
+      <polygon points="${pts}" fill="${fill}"/>
+      <circle cx="${p1[0].toFixed(1)}" cy="${p1[1].toFixed(1)}" r="${r1}" fill="${fill}"/>
+      <circle cx="${p2[0].toFixed(1)}" cy="${p2[1].toFixed(1)}" r="${r2}" fill="${fill}"/>
+    </g>`;
+  }
+
+  function renderAnatomicalAvatar(svgEl, exObj, state) {
+    const pose = AVATAR_POSES[exObj.kin] || AVATAR_POSES.squat_deep;
+    const lerp = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
+    let raf = null, lastTs = performance.now(), elapsed = 0;
+
+    const frame = now => {
+      if (!document.body.contains(svgEl)) return;
+      const dt = (now - lastTs) * (state.paused ? 0 : (state.slow ? 0.45 : 1));
+      lastTs = now;
+      elapsed += dt;
+
+      const phase = (elapsed % pose.cycleMs) / pose.cycleMs;
+      let t = 0, phaseTxt = 'Koncentryka';
+      if (pose.asym) {
+        if (phase < 0.24) { t = 0.5 - 0.5 * Math.cos((phase / 0.24) * Math.PI); phaseTxt = 'Koncentryka 1s'; }
+        else if (phase < 0.38) { t = 1; phaseTxt = 'Izometria (pauza)'; }
+        else { t = 0.5 + 0.5 * Math.cos(((phase - 0.38) / 0.62) * Math.PI); phaseTxt = 'Ekscentryka 3s'; }
+      } else {
+        t = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+        phaseTxt = phase < 0.45 ? 'Faza zejścia' : (phase < 0.55 ? 'Punkt zwrotny' : 'Wyprost / Koncentryka');
+      }
+      if (state.phaseEl) state.phaseEl.textContent = phaseTxt;
+
+      const p = {};
+      Object.keys(pose.a).forEach(k => { p[k] = lerp(pose.a[k], pose.b[k], t); });
+
+      // Tło i rekwizyty
+      let props = `<line x1="16" y1="135" x2="204" y2="135" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5"/>`;
+      props += `<ellipse cx="${p.hip[0].toFixed(1)}" cy="136" rx="34" ry="4.5" fill="currentColor" opacity="0.08"/>`;
+      if (exObj.propType === 'box' || exObj.propType === 'db_box') {
+        const bx = exObj.kin === 'glute_bridge' ? 148 : 48;
+        const by = exObj.kin === 'glute_bridge' ? 107 : 102;
+        props += `<rect x="${bx}" y="${by}" width="32" height="${135 - by}" rx="4" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-opacity="0.26"/>`;
+      }
+      if (exObj.propType === 'bench' || exObj.propType === 'bench_db') {
+        props += `<rect x="46" y="106" width="96" height="8" rx="3" fill="currentColor" fill-opacity="0.16"/><line x1="60" y1="114" x2="60" y2="135" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"/><line x1="128" y1="114" x2="128" y2="135" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"/>`;
+      }
+      if (exObj.propType === 'step') {
+        props += `<rect x="86" y="126" width="44" height="9" rx="2" fill="currentColor" fill-opacity="0.18"/>`;
+      }
+      if (exObj.propType === 'band') {
+        props += `<line x1="196" y1="134" x2="${p.fA[0].toFixed(1)}" y2="${p.fA[1].toFixed(1)}" stroke="var(--accent-primary)" stroke-width="2.2" stroke-dasharray="4 2" opacity="0.85"/>`;
+      }
+
+      // Ślad trajektorii aktywnego stawu
+      const trailKey = pose.activeSeg[1] === 'kA' ? 'fA' : 'ha';
+      const trail = `<line x1="${pose.a[trailKey][0]}" y1="${pose.a[trailKey][1]}" x2="${pose.b[trailKey][0]}" y2="${pose.b[trailKey][1]}" stroke="var(--accent-primary)" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.35"/>`;
+
+      // Anatomiczne warstwy awatara: kończyna tylna -> tułów/miednica -> kończyna przednia -> pulsujący mięsień -> głowa -> hantle/sztanga
+      const backLeg = taperedSeg(p.hip, p.kB, 6.2, 4.4, 'currentColor', 0.28) + taperedSeg(p.kB, p.fB, 4.2, 2.7, 'currentColor', 0.28);
+      const torso = taperedSeg(p.sh, p.hip, 8.8, 7.2, 'currentColor', 0.88) + taperedSeg(p.neck, p.sh, 3.6, 5.2, 'currentColor', 0.88);
+      const frontLeg = taperedSeg(p.hip, p.kA, 6.8, 4.8, 'currentColor', 0.94) + taperedSeg(p.kA, p.fA, 4.6, 2.9, 'currentColor', 0.94);
+      const footA = `<line x1="${p.fA[0]}" y1="${p.fA[1]}" x2="${p.fA[0] + 9}" y2="${p.fA[1] + 1}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`;
+      const arm = taperedSeg(p.sh, p.el, 4.4, 3.5, 'currentColor', 0.78) + taperedSeg(p.el, p.ha, 3.3, 2.4, 'currentColor', 0.78);
+      const head = `<circle cx="${p.head[0].toFixed(1)}" cy="${p.head[1].toFixed(1)}" r="9.2" fill="currentColor" opacity="0.94"/>`;
+
+      // Pulsujące podświetlenie pracującej grupy mięśniowej
+      const mStart = p[pose.activeSeg[0]], mEnd = p[pose.activeSeg[1]];
+      const tensionAlpha = (0.22 + t * 0.62).toFixed(2);
+      const muscleGlow = taperedSeg(mStart, mEnd, 7.8, 5.6, 'var(--accent-primary)', tensionAlpha);
+
+      // Rekwizyt w dłoni (hantle / sztanga)
+      let handProp = '';
+      if (exObj.propType === 'db' || exObj.propType === 'db_box' || exObj.propType === 'bench_db') {
+        handProp = `<g transform="translate(${p.ha[0].toFixed(1)},${p.ha[1].toFixed(1)})"><rect x="-9" y="-3" width="18" height="6" rx="2" fill="var(--accent-primary)"/><rect x="-11" y="-5" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="7" y="-5" width="4" height="10" rx="1.5" fill="currentColor"/></g>`;
+      } else if (exObj.propType === 'bar') {
+        handProp = `<circle cx="${p.ha[0].toFixed(1)}" cy="${p.ha[1].toFixed(1)}" r="8" fill="none" stroke="var(--accent-primary)" stroke-width="3"/>`;
+      }
+
+      svgEl.innerHTML = props + trail + backLeg + torso + frontLeg + footA + muscleGlow + arm + head + handProp;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { if (raf) cancelAnimationFrame(raf); };
+  }
+
+  // Nadpisanie globalnego btdOpenMotionDemo ulepszonym awatarem 2.5D
+  window.btdOpenMotionDemo = function(exName) {
+    const exObj = findCatalogExercise(exName);
+    if (!exObj) {
+      window.btdToast?.('Wzorzec ruchu jest dostępny tylko dla ćwiczeń wybranych z listy.', 'info');
+      return;
+    }
+    const pose = AVATAR_POSES[exObj.kin] || AVATAR_POSES.squat_deep;
+    let ov = document.getElementById('btd-motion-ov');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'btd-motion-ov'; document.body.appendChild(ov); }
+    ov.innerHTML = `
+      <div class="btd-live-box" style="max-width:480px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+          <h2 style="margin:0;">${exObj.name}</h2>
+          <button type="button" id="btd-kin-close" class="btd-v3-btn-ghost" style="padding:4px 10px;">Zamknij</button>
+        </div>
+        <div class="btd-kin-stage">
+          <span id="btd-kin-phase" class="btd-kin-phase-pill">Faza ruchu</span>
+          <span class="btd-kin-muscle-pill">${exObj.muscle}</span>
+          <svg id="btd-kin-svg-v9" class="btd-kin-svg" viewBox="0 0 220 150"></svg>
+        </div>
+        <div class="btd-kin-controls">
+          <button type="button" id="btd-kin-play" class="btd-v3-btn-ghost">Pauza</button>
+          <button type="button" id="btd-kin-slow" class="btd-v3-btn-ghost">0.5× Wolno (technika)</button>
+        </div>
+        <div style="font-size:13px;color:var(--text-mut);line-height:1.55;">${pose.cue}</div>
+      </div>`;
+    ov.style.display = 'flex';
+    const state = { paused: false, slow: false, phaseEl: ov.querySelector('#btd-kin-phase') };
+    const stop = renderAnatomicalAvatar(ov.querySelector('#btd-kin-svg-v9'), exObj, state);
+
+    ov.querySelector('#btd-kin-play').onclick = e => {
+      state.paused = !state.paused;
+      e.target.textContent = state.paused ? 'Wznów' : 'Pauza';
+    };
+    ov.querySelector('#btd-kin-slow').onclick = e => {
+      state.slow = !state.slow;
+      e.target.className = state.slow ? 'btd-v3-btn-forest' : 'btd-v3-btn-ghost';
+    };
+    const close = () => { stop(); ov.style.display = 'none'; };
+    ov.querySelector('#btd-kin-close').onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+  };
+
+  /* ================= 3. SIŁOWNIA: LISTA ROZWIJANA + JEDNOSTRONNE (P/L) VS OBUSTRONNE ================= */
+  function upgradeGymRow(row) {
+    if (row.dataset.btdV9Row) return;
+    row.dataset.btdV9Row = '1';
+    row.classList.add('btd-v9-ex-card');
+
+    const origName = row.querySelector('.ex-name');
+    const origPart = row.querySelector('.ex-part');
+    const origSets = row.querySelector('.ex-sets');
+    const origReps = row.querySelector('.ex-reps');
+    const origRkg = row.querySelector('.ex-rkg');
+    const origLkg = row.querySelector('.ex-lkg');
+    const origRir = row.querySelector('.ex-rir');
+    const origDel = row.querySelector('button[onclick*="remove"], button.del-btn') || Array.from(row.querySelectorAll('button')).find(b => b.textContent.trim() === '×' || b.textContent.trim() === '✕');
+    if (!origName || !origSets || !origReps || !origRkg || !origLkg) return;
+
+    // Ukryj stare surowe kolumny (zostają w DOM jako źródło danych dla oryginalnej funkcji zapisu build.py!)
+    Array.from(row.children).forEach(ch => { ch.style.display = 'none'; });
+
+    const matched = findCatalogExercise(origName.value);
+    const groups = [...new Set(EXERCISE_CATALOG.map(e => e.grp))];
+    const optsHtml = groups.map(g =>
+      `<optgroup label="${g}">${EXERCISE_CATALOG.filter(e => e.grp === g).map(e => `<option value="${e.id}">${e.name}</option>`).join('')}</optgroup>`
+    ).join('') + `<option value="__custom__">+ Własne ćwiczenie (wpisz ręcznie)...</option>`;
+
+    const ui = document.createElement('div');
+    ui.className = 'btd-v9-ex-ui';
+    ui.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;';
+    ui.innerHTML = `
+      <div class="btd-v9-ex-top">
+        <select class="btd-v3-input v9-sel">${optsHtml}</select>
+        <div class="btd-mode-seg v9-mode-wrap">
+          <button type="button" class="v9-m-bi">Obie</button>
+          <button type="button" class="v9-m-uni">P / L</button>
+        </div>
+        <button type="button" class="btd-v3-btn-ghost v9-kin-btn" style="padding:7px 11px;">Wzorzec</button>
+        <button type="button" class="btd-v3-btn-danger v9-del-btn" style="padding:7px 10px;">Usuń</button>
+      </div>
+      <input type="text" class="btd-v3-input v9-custom-inp" placeholder="Wpisz nazwę własnego ćwiczenia..." style="display:none;">
+      <div class="btd-v9-params v9-bi-box">
+        <div><span class="btd-v9-lbl">Serie</span><input type="number" class="btd-v3-input v9-sets" value="${origSets.value || 3}"></div>
+        <div><span class="btd-v9-lbl">Powtórzenia</span><input type="number" class="btd-v3-input v9-reps" value="${origReps.value || 10}"></div>
+        <div><span class="btd-v9-lbl">Ciężar (kg)</span><input type="number" step="0.5" class="btd-v3-input v9-kg" value="${origRkg.value || 0}"></div>
+        <div><span class="btd-v9-lbl">RIR</span><input type="number" class="btd-v3-input v9-rir" value="${origRir?.value || 2}"></div>
+      </div>
+      <div class="v9-uni-box" style="display:none;">
+        <div class="btd-v9-params" style="margin-bottom:8px;">
+          <div><span class="btd-v9-lbl">Serie (na stronę)</span><input type="number" class="btd-v3-input v9-u-sets" value="${origSets.value || 3}"></div>
+          <div><span class="btd-v9-lbl">Zapas (RIR)</span><input type="number" class="btd-v3-input v9-u-rir" value="${origRir?.value || 1}"></div>
+          <div style="display:flex;align-items:center;height:36px;"><span class="btd-lsi-tag v9-lsi">Symetria LSI: 100%</span></div>
+        </div>
+        <div class="btd-v9-pl-box">
+          <div class="btd-v9-side">
+            <div class="btd-v9-side-title"><span>Prawa strona (P)</span></div>
+            <div><span class="btd-v9-lbl">Ciężar (kg)</span><input type="number" step="0.5" class="btd-v3-input v9-rkg" value="${origRkg.value || 0}"></div>
+            <div><span class="btd-v9-lbl">Powtórzenia</span><input type="number" class="btd-v3-input v9-rreps" value="${origReps.value || 10}"></div>
+          </div>
+          <div class="btd-v9-side">
+            <div class="btd-v9-side-title"><span>Lewa strona (L)</span></div>
+            <div><span class="btd-v9-lbl">Ciężar (kg)</span><input type="number" step="0.5" class="btd-v3-input v9-lkg" value="${origLkg.value || origRkg.value || 0}"></div>
+            <div><span class="btd-v9-lbl">Powtórzenia</span><input type="number" class="btd-v3-input v9-lreps" value="${origReps.value || 10}"></div>
+          </div>
+        </div>
+      </div>`;
+    row.appendChild(ui);
+
+    const sel = ui.querySelector('.v9-sel');
+    const customInp = ui.querySelector('.v9-custom-inp');
+    const modeWrap = ui.querySelector('.v9-mode-wrap');
+    const btnBi = ui.querySelector('.v9-m-bi');
+    const btnUni = ui.querySelector('.v9-m-uni');
+    const kinBtn = ui.querySelector('.v9-kin-btn');
+    const biBox = ui.querySelector('.v9-bi-box');
+    const uniBox = ui.querySelector('.v9-uni-box');
+    const lsiEl = ui.querySelector('.v9-lsi');
+
+    let isUni = matched ? matched.defUni : (origRkg.value !== origLkg.value);
+    sel.value = matched ? matched.id : '__custom__';
+    if (!matched) customInp.value = origName.value || '';
+
+    const syncToNative = () => {
+      if (isUni) {
+        const s = ui.querySelector('.v9-u-sets').value;
+        const rK = parseFloat(ui.querySelector('.v9-rkg').value) || 0;
+        const lK = parseFloat(ui.querySelector('.v9-lkg').value) || 0;
+        const rR = parseInt(ui.querySelector('.v9-rreps').value) || 0;
+        const lR = parseInt(ui.querySelector('.v9-lreps').value) || 0;
+        origSets.value = s;
+        origRkg.value = rK;
+        origLkg.value = lK;
+        origReps.value = Math.max(1, Math.round((rR + lR) / 2));
+        if (origRir) origRir.value = ui.querySelector('.v9-u-rir').value;
+        const volR = Math.max(1, rK) * rR, volL = Math.max(1, lK) * lR;
+        const maxV = Math.max(volR, volL);
+        const lsi = maxV > 0 ? Math.round((Math.min(volR, volL) / maxV) * 100) : 100;
+        lsiEl.textContent = `Symetria LSI: ${lsi}% (P:${rR} / L:${lR})`;
+      } else {
+        const kg = ui.querySelector('.v9-kg').value;
+        origSets.value = ui.querySelector('.v9-sets').value;
+        origReps.value = ui.querySelector('.v9-reps').value;
+        origRkg.value = kg;
+        origLkg.value = kg;
+        if (origRir) origRir.value = ui.querySelector('.v9-rir').value;
+      }
+    };
+
+    const applyModeUI = () => {
+      btnBi.classList.toggle('on', !isUni);
+      btnUni.classList.toggle('on', isUni);
+      biBox.style.display = isUni ? 'none' : 'grid';
+      uniBox.style.display = isUni ? 'block' : 'none';
+      syncToNative();
+    };
+
+    const applySelectState = () => {
+      const val = sel.value;
+      if (val === '__custom__') {
+        customInp.style.display = 'block';
+        kinBtn.style.display = 'none'; // Ręcznie wpisane ćwiczenie = ZERO wzorca ruchowego!
+        modeWrap.style.display = 'inline-flex';
+        origName.value = customInp.value;
+      } else {
+        const item = EXERCISE_CATALOG.find(e => e.id === val);
+        customInp.style.display = 'none';
+        kinBtn.style.display = 'inline-flex'; // Z listy = aktywny wzorzec!
+        origName.value = item.name;
+        if (origPart) origPart.value = item.part;
+        modeWrap.style.display = item.canUni ? 'inline-flex' : 'none';
+        if (!item.canUni) isUni = false;
+      }
+      applyModeUI();
+    };
+
+    sel.onchange = () => {
+      const item = EXERCISE_CATALOG.find(e => e.id === sel.value);
+      if (item) isUni = item.defUni;
+      applySelectState();
+    };
+    customInp.oninput = () => { origName.value = customInp.value; };
+    btnBi.onclick = () => { isUni = false; applyModeUI(); };
+    btnUni.onclick = () => { isUni = true; applyModeUI(); };
+    kinBtn.onclick = () => window.btdOpenMotionDemo(origName.value);
+    ui.querySelector('.v9-del-btn').onclick = () => { if (origDel) origDel.click(); else row.remove(); };
+    ui.querySelectorAll('input[type="number"]').forEach(inp => inp.addEventListener('input', syncToNative));
+
+    applySelectState();
+  }
+
+  function initGymV9() {
+    const list = document.getElementById('gym-ex-list');
+    if (!list) return;
+    const scan = () => list.querySelectorAll('.ex-row').forEach(upgradeGymRow);
+    scan();
+    new MutationObserver(scan).observe(list, { childList: true });
+  }
+
+  /* ================= 4. KAFELKI "DNI OD OSTATNIEJ AKTYWNOŚCI" + MOBILNE PRZESKOKI ================= */
+  function injectDaysSinceAndMobileJumps() {
+    const todayTab = document.getElementById('tab-today');
+    if (!todayTab || document.getElementById('btd-days-since-bar')) return;
+
+    const acts = (typeof D !== 'undefined' && D && Array.isArray(D.acts)) ? D.acts : [];
+    const gymSaved = (() => { try { return JSON.parse(localStorage.getItem('bdt_gym_workouts') || '[]'); } catch (e) { return []; } })();
+    const todayMs = new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00').getTime();
+
+    const latestBy = pred => {
+      let best = null;
+      acts.forEach(a => { if (pred(a) && a.day && (!best || a.day > best)) best = a.day; });
+      return best;
+    };
+    let lastGym = latestBy(a => a.g === 'gym' || /siłow|strength|gym/i.test(a.activityName || ''));
+    gymSaved.forEach(g => { if (g.date && (!lastGym || g.date > lastGym)) lastGym = g.date; });
+
+    const items = [
+      { key: 'run', label: 'Bieganie', date: latestBy(a => a.g === 'run' || /bieg|run|marat/i.test(a.activityName || '')), target: 'perf' },
+      { key: 'gym', label: 'Siłownia', date: lastGym, target: 'gym' },
+      { key: 'foot', label: 'Piłka nożna', date: latestBy(a => a.g === 'foot' || /piłka|soccer|football/i.test(a.activityName || '')), target: 'train' },
+      { key: 'bike', label: 'Rower', date: latestBy(a => a.g === 'bike' || /rower|cycl|bike/i.test(a.activityName || '')), target: 'train' }
+    ];
+
+    const fmtDays = dStr => {
+      if (!dStr) return { main: '–', sub: 'Brak w bazie', pct: 0 };
+      const diff = Math.max(0, Math.round((todayMs - new Date(dStr + 'T12:00:00').getTime()) / 864e5));
+      const main = diff === 0 ? 'Dziś' : (diff === 1 ? '1 dzień' : `${diff} dni`);
+      const pct = Math.max(12, Math.min(100, 100 - diff * 7));
+      return { main, sub: `Ost. ${dStr.slice(8)}.${dStr.slice(5,7)}`, pct };
+    };
+
+    // 1. Mobilny pasek szybkich przeskoków
+    const jumpsHtml = `
+      <div id="btd-mob-jumps">
+        <button type="button" class="btd-jump-chip accent" data-j="gym">Siłownia &amp; Wzorce</button>
+        <button type="button" class="btd-jump-chip" data-j="last">Ostatni trening</button>
+        <button type="button" class="btd-jump-chip" data-j="perf">Performance</button>
+        <button type="button" class="btd-jump-chip" data-j="plans">Plany &amp; Strategia</button>
+        <button type="button" class="btd-jump-chip" data-j="body">Dodaj pomiar</button>
+        <button type="button" class="btd-jump-chip" data-j="carter">Coach Carter</button>
+      </div>`;
+
+    // 2. Kafelki dni od ostatniego treningu
+    const dsHtml = `
+      <div id="btd-days-since-bar">
+        ${items.map(it => {
+          const info = fmtDays(it.date);
+          return `<button type="button" class="btd-ds-tile" data-jump="${it.target}">
+            <div class="btd-ds-head"><span>${it.label}</span><span>→</span></div>
+            <div class="btd-ds-val">${info.main}</div>
+            <div class="btd-ds-sub">${info.sub}</div>
+            <div class="btd-ds-bar"><i style="width:${info.pct}%"></i></div>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+    todayTab.insertAdjacentHTML('afterbegin', jumpsHtml + dsHtml);
+
+    const jumpTo = target => {
+      if (target === 'last') {
+        if (acts[0] && typeof window.openW === 'function') window.openW(acts[0].id);
+        return;
+      }
+      if (typeof window._btdV9Jump === 'function') window._btdV9Jump(target);
+    };
+
+    todayTab.querySelectorAll('#btd-days-since-bar .btd-ds-tile').forEach(b => {
+      b.onclick = () => jumpTo(b.dataset.jump);
+    });
+    todayTab.querySelectorAll('#btd-mob-jumps .btd-jump-chip').forEach(b => {
+      b.onclick = () => jumpTo(b.dataset.j);
+    });
+  }
+
+  /* ================= 5. RESTRUKTURYZACJA: PERFORMANCE + TRENING (PLANY & STRATEGIA) ================= */
+  function restructureTabsV9() {
+    const mainEl = document.querySelector('main');
+    const nav = document.getElementById('sidebar-nav') || document.querySelector('aside nav');
+    const mobBar = document.getElementById('btd-mobile-bottom-nav');
+    const subBar = document.getElementById('btd-subnav-bar');
+    if (!mainEl || !nav || !subBar || mainEl.dataset.btdV9Restructured) return;
+    mainEl.dataset.btdV9Restructured = '1';
+
+    // A. Utwórz kontener "Analiza & Wydolność" w zakładce Performance
+    const perfView = document.createElement('div');
+    perfView.id = 'btd-v9-perf-analytics';
+    perfView.className = 'btd-v3-view';
+    perfView.style.display = 'none';
+    mainEl.appendChild(perfView);
+
+    // Przenieś wskazane moduły analityczne z tab-health i tab-summary do Performance -> Analiza & Historia
+    const perfPatterns = [
+      /wydolność biegowa|evolab/i,
+      /profil atlety|360/i,
+      /strefy tętna/i,
+      /dynamika rozwoju/i,
+      /wielowymiarowy profil biegacza|parallel/i,
+      /rekordy dyscypliny|rekordy życiowe/i,
+      /historia.*trening/i
+    ];
+    const sourceCards = [
+      ...Array.from(document.querySelectorAll('#tab-health > .card, #tab-health > section, #tab-health .grid2 > .card')),
+      ...Array.from(document.querySelectorAll('#tab-summary > .card, #tab-summary > section'))
+    ];
+    const movedSet = new Set();
+    sourceCards.forEach(card => {
+      if (movedSet.has(card)) return;
+      const headTxt = (card.querySelector('h1,h2,h3,.btd-v3-kicker')?.textContent || '').trim();
+      const hasWl = !!card.querySelector('#wl');
+      if (hasWl || perfPatterns.some(re => re.test(headTxt))) {
+        movedSet.add(card);
+        perfView.appendChild(card);
+      }
+    });
+
+    // B. Przenieś Strategię Biegową i Fueling Card z "Starty" do "Plany & Strategia" (w zakładce Trening)
+    const planyView = document.getElementById('btd-v3-plany');
+    const stratCard = document.getElementById('s-cat')?.closest('.btd-v3-card');
+    const fuelCard = document.getElementById('btd-fueling-card');
+    if (planyView && stratCard) planyView.insertBefore(stratCard, planyView.firstChild);
+    if (planyView && fuelCard) planyView.appendChild(fuelCard);
+
+    // C. Nowy układ 5 głównych grup nawigacji (Starty -> Performance, Plany & Strategia -> Trening)
+    const GROUPS_V9 = [
+      {
+        id: 'grp-train', label: 'Trening', short: 'Trening',
+        subs: [
+          { id: 'tab-summary', label: 'Load & Podsumowanie', kind: 'native' },
+          { id: 'tab-gym', label: 'Siłownia', kind: 'native' },
+          { id: 'btd-v3-plany', label: 'Plany & Strategia', kind: 'custom' },
+          { id: 'tab-maps', label: 'Mapy GPS', kind: 'native' }
+        ]
+      },
+      {
+        id: 'grp-perf', label: 'Performance', short: 'Perform.',
+        subs: [
+          { id: 'btd-v9-perf-analytics', label: 'Analiza & Historia', kind: 'custom' },
+          { id: 'btd-v3-starty', label: 'Zawody & Karty 9:16', kind: 'custom' }
+        ]
+      },
+      {
+        id: 'grp-today', label: 'Start', short: 'Start', center: true,
+        subs: [
+          { id: 'tab-today', label: 'Przegląd dnia', kind: 'native' },
+          { id: 'tab-calendar', label: 'Kalendarz', kind: 'native' },
+          { id: 'btd-v3-kluby', label: 'Run Cluby', kind: 'custom' }
+        ]
+      },
+      {
+        id: 'grp-body', label: 'Ciało', short: 'Ciało',
+        subs: [
+          { id: 'tab-body', label: 'Skład Ciała', kind: 'native' },
+          { id: 'tab-diet', label: 'Dieta & TDEE', kind: 'native' },
+          { id: 'tab-health', label: 'Fizjologia (PMC)', kind: 'native' },
+          { id: 'tab-sleep', label: 'Sen & HRV', kind: 'native' },
+          { id: 'tab-biomech', label: 'Biomechanika', kind: 'native' }
+        ]
+      },
+      {
+        id: 'grp-carter', label: 'Coach Carter', short: 'Carter',
+        subs: [
+          { id: 'tab-ai', label: 'Coach Carter', kind: 'native' }
+        ]
+      }
+    ];
+
+    const ICONS = {
+      'grp-train': '<svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      'grp-perf': '<svg viewBox="0 0 24 24"><path d="M3 17l6 -6l4 4l8 -8"/><polyline points="14 7 21 7 21 14"/></svg>',
+      'grp-today': '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      'grp-body': '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      'grp-carter': '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+    };
+
+    const customIds = ['btd-v3-starty', 'btd-v3-plany', 'btd-v3-kluby', 'btd-v9-perf-analytics'];
+    const sideBtns = {}, mobBtns = {}, lastSub = {};
+
+    function resizeVisibleCharts() {
+      setTimeout(() => {
+        if (typeof echarts === 'undefined') return;
+        document.querySelectorAll('[id^="chart-"], [id$="-chart"], #r-chart, #ghost-chart, #btd-taper-chart').forEach(el => {
+          const inst = echarts.getInstanceByDom(el);
+          if (inst) inst.resize();
+        });
+      }, 90);
+    }
+
+    function openV9(grp, sub) {
+      lastSub[grp.id] = sub.id;
+      Object.values(sideBtns).forEach(b => b.classList.remove('active'));
+      Object.values(mobBtns).forEach(b => b.classList.remove('active'));
+      if (sideBtns[grp.id]) sideBtns[grp.id].classList.add('active');
+      if (mobBtns[grp.id]) mobBtns[grp.id].classList.add('active');
+
+      // Podzakładki
+      if (grp.subs.length > 1) {
+        subBar.style.display = 'flex';
+        subBar.innerHTML = '';
+        grp.subs.forEach(s => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btd-subtab-btn' + (s.id === sub.id ? ' active' : '');
+          b.textContent = s.label;
+          b.onclick = () => openV9(grp, s);
+          subBar.appendChild(b);
+        });
+      } else {
+        subBar.style.display = 'none';
+      }
+
+      // Ukryj wszystkie custom views najpierw
+      customIds.forEach(cid => { const el = document.getElementById(cid); if (el) el.style.display = 'none'; });
+
+      if (sub.kind === 'native') {
+        if (typeof window.switchTab === 'function') window.switchTab(sub.id);
+      } else {
+        document.querySelectorAll('.tab-content').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
+        const target = document.getElementById(sub.id);
+        if (target) target.style.display = 'block';
+        const discWrap = document.getElementById('btd-disc-select-wrap');
+        if (discWrap) discWrap.style.display = 'none';
+
+        // Wymuś przeliczenie wykresów dla Performance -> Analiza & Historia
+        if (sub.id === 'btd-v9-perf-analytics') {
+          try { if (typeof renderEvoLabAndBullseye === 'function') renderEvoLabAndBullseye(); } catch (e) {}
+          try { if (typeof renderScatterAndZones === 'function') renderScatterAndZones(); } catch (e) {}
+          try { if (typeof renderHealthTab === 'function') renderHealthTab(); } catch (e) {}
+          try { if (typeof renderWorkoutTable === 'function') renderWorkoutTable(); } catch (e) {}
+        }
+        if (sub.id === 'btd-v3-starty') {
+          const origBtn = document.querySelector('aside [data-btd-v3-tab="starty"]');
+          if (origBtn) origBtn.click();
+          if (target) target.style.display = 'block';
+        }
+      }
+      // Przywróć aktywne podświetlenie w V9
+      Object.values(sideBtns).forEach(b => b.classList.remove('active'));
+      if (sideBtns[grp.id]) sideBtns[grp.id].classList.add('active');
+      resizeVisibleCharts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Przebuduj widoczne przyciski w sidebarze (stare zostaw ukryte)
+    Array.from(nav.children).forEach(ch => { ch.style.display = 'none'; });
+    GROUPS_V9.forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'nav-btn'; b.textContent = g.label;
+      if (g.id === 'grp-carter') { b.style.marginTop = '8px'; b.style.borderTop = '1px solid var(--ln)'; b.style.paddingTop = '12px'; }
+      b.onclick = () => {
+        const s = g.subs.find(x => x.id === lastSub[g.id]) || g.subs[0];
+        openV9(g, s);
+      };
+      nav.appendChild(b);
+      sideBtns[g.id] = b;
+    });
+
+    // Przebuduj dolny pasek mobilny
+    if (mobBar) {
+      mobBar.innerHTML = '';
+      GROUPS_V9.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btd-mob-btn' + (g.center ? ' btd-mob-center' : '');
+        b.innerHTML = `<span class="btd-mob-ico">${ICONS[g.id]}</span><span>${g.short}</span>`;
+        b.onclick = () => {
+          const s = g.subs.find(x => x.id === lastSub[g.id]) || g.subs[0];
+          openV9(g, s);
+        };
+        mobBar.appendChild(b);
+        mobBtns[g.id] = b;
+      });
+    }
+
+    // Globalny helper przeskoków dla kafelków mobilnych i "Dni od ostatniego treningu"
+    window._btdV9Jump = key => {
+      const map = {
+        train: [GROUPS_V9[0], GROUPS_V9[0].subs[0]],
+        gym:   [GROUPS_V9[0], GROUPS_V9[0].subs[1]],
+        plans: [GROUPS_V9[0], GROUPS_V9[0].subs[2]],
+        perf:  [GROUPS_V9[1], GROUPS_V9[1].subs[0]],
+        races: [GROUPS_V9[1], GROUPS_V9[1].subs[1]],
+        body:  [GROUPS_V9[3], GROUPS_V9[3].subs[0]],
+        carter:[GROUPS_V9[4], GROUPS_V9[4].subs[0]]
+      };
+      const pair = map[key];
+      if (pair) openV9(pair[0], pair[1]);
+    };
+
+    // Na mobile zwiń domyślnie długą tabelę historii treningów w Performance, żeby ekran był lekki i czysty
+    if (window.innerWidth <= 768) {
+      const wlCard = document.getElementById('wl')?.closest('.card');
+      if (wlCard && !wlCard.querySelector('.btd-mob-fold-btn')) {
+        wlCard.classList.add('btd-mob-folded');
+        const fb = document.createElement('button');
+        fb.type = 'button'; fb.className = 'btd-mob-fold-btn';
+        fb.innerHTML = '<span>Rozwiń pełną historię treningów</span><span>↓</span>';
+        fb.onclick = () => {
+          const folded = wlCard.classList.toggle('btd-mob-folded');
+          fb.innerHTML = folded ? '<span>Rozwiń pełną historię treningów</span><span>↓</span>' : '<span>Zwiń historię treningów</span><span>↑</span>';
+        };
+        wlCard.insertBefore(fb, wlCard.children[1] || null);
+      }
+    }
+
+    // Otwórz domyślnie "Start -> Przegląd dnia"
+    openV9(GROUPS_V9[2], GROUPS_V9[2].subs[0]);
+  }
+
+  /* ================= BOOT V9.0 ================= */
+  setTimeout(() => {
+    attachLivingWelcomeCanvas();
+    injectDaysSinceAndMobileJumps();
+    restructureTabsV9();
+    initGymV9();
+  }, 950);
+})();
+</script>
+<!-- ================= END BTD V9.0 ================= -->
