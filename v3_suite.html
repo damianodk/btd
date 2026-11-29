@@ -4935,3 +4935,746 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
   }, 550);
 </script>
 <!-- ================= END BTD V7.0 ================= -->
+<!-- ================= BTD V8.0: TYPOGRAPHY AUDIT, LIVING WELCOME, EDITABLE GOAL, WORKOUTS.FYI STRENGTH & SVG KINEMATICS ================= -->
+<style>
+  /* === 1. SYSTEM TYPOGRAFICZNY (ZERO "AI VIBES") === */
+  :root {
+    --btd-fs-xs: 12px;
+    --btd-fs-card: 13px;
+    --btd-fs-body: 14px;
+    --btd-fs-card-title: 15px;
+    --btd-fs-sec-title: 18px;
+    --btd-fs-hero: 24px;
+  }
+
+  body {
+    font-size: var(--btd-fs-body) !important;
+    font-weight: 400 !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nagłówki: waga 400/500, zero kursywy, zrównoważone łamanie linii, ciasny tracking dla dużych */
+  h1, h2, h3, h4, .btd-v3-kicker, .verdict-title, .btd-w7-title, .btd-w7-title em {
+    font-style: normal !important;
+    text-wrap: balance !important;
+  }
+  h1, .verdict-title {
+    font-size: var(--btd-fs-hero) !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+  }
+  h2, .btd-v3-kicker {
+    font-size: var(--btd-fs-card-title) !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+  }
+  .card p, .btd-v3-card p, .btd-v3-item, .btd-rail-card,
+  button, .btd-v3-btn-forest, .btd-v3-btn-sand, .btd-v3-btn-ghost, .btd-subtab-btn {
+    font-size: var(--btd-fs-card) !important;
+    font-weight: 400 !important;
+  }
+  .btd-v3-btn-forest, .btd-v3-btn-sand, .btd-subtab-btn.active {
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+  .k b, .btd-v3-kpi-val {
+    font-weight: 500 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.12 !important;
+  }
+
+  /* Więcej oddechu między sekcjami */
+  .card, .btd-v3-card, .btd-inno-card, .btd-streak-banner, .verdict-banner, .coach-insight {
+    margin-bottom: 24px !important;
+  }
+
+  /* === 2. CZYSTOŚĆ: BEZ ZDUBLOWANYCH PRZYCISKÓW I OZDOBNYCH BADGE'Y === */
+  #btd-header-logo { display: none !important; }
+  #btd-header-title {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: lowercase !important;
+  }
+  /* Na desktopie usuwamy powtórzone kontrolki z dołu lewego sidebara (są w menu ☰) */
+  @media (min-width: 769px) {
+    aside #btd-theme-select-v5,
+    aside #btd-sync-garmin-btn,
+    aside a[href="/logout"] {
+      display: none !important;
+    }
+  }
+  /* Wyciszenie ozdobnych etykiet na pasku serii */
+  .btd-streak-banner span {
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-mut) !important;
+    font-weight: 500 !important;
+    padding: 0 4px !important;
+  }
+
+  /* === 3. WYRÓWNANIE SZEROKOŚCI KAFELKÓW I SIATEK (WEB + MOBILE) === */
+  .grid2, .btd-v3-grid-equal {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+  .btd-v3-grid-2 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+  .btd-v3-grid-2 > *, .btd-v3-grid-equal > *, .grid2 > * {
+    min-width: 0 !important;
+  }
+  .kp, .btd-v3-kpi-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+  }
+  /* Równe pola formularza Strategii Startowej w jednym czytelnym układzie */
+  #btd-v3-starty .btd-strat-grid-fix {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  @media (max-width: 960px) {
+    .kp, .btd-v3-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .grid2, .btd-v3-grid-2, .btd-v3-grid-equal { grid-template-columns: minmax(0, 1fr) !important; }
+    #btd-v3-starty .btd-strat-grid-fix { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 600px) {
+    #btd-v3-starty .btd-strat-grid-fix { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+
+  /* === 4. WELCOME PAGE: ŻYWY, ORGANICZNY GRADIENT + WIĘKSZE LOGO === */
+  @keyframes btdOrbA {
+    0%   { transform: translate(-8%, -6%) scale(1); }
+    50%  { transform: translate(10%, 8%) scale(1.16); }
+    100% { transform: translate(-8%, -6%) scale(1); }
+  }
+  @keyframes btdOrbB {
+    0%   { transform: translate(8%, 10%) scale(1.12); }
+    50%  { transform: translate(-12%, -8%) scale(0.95); }
+    100% { transform: translate(8%, 10%) scale(1.12); }
+  }
+  @keyframes btdBgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  #welcome-screen {
+    background: linear-gradient(135deg, #D5E0DC 0%, #B8CCC5 32%, #47685D 70%, #0C1A1B 100%) !important;
+    background-size: 220% 220% !important;
+    animation: btdBgShift 18s ease-in-out infinite !important;
+  }
+  .btd-w8-orb {
+    position: absolute; border-radius: 50%; filter: blur(75px); pointer-events: none; z-index: 0; will-change: transform;
+  }
+  .btd-w8-orb.a {
+    width: 58vw; height: 58vw; top: -18%; left: -12%;
+    background: radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(212,178,151,0.22) 55%, transparent 72%);
+    animation: btdOrbA 16s ease-in-out infinite;
+  }
+  .btd-w8-orb.b {
+    width: 64vw; height: 64vw; bottom: -24%; right: -14%;
+    background: radial-gradient(circle, rgba(0,66,58,0.62) 0%, rgba(14,27,28,0.45) 55%, transparent 75%);
+    animation: btdOrbB 21s ease-in-out infinite;
+  }
+  .btd-w7-topbar { font-size: 13px !important; font-weight: 500 !important; }
+  .btd-w7-topbar img { height: 46px !important; width: auto !important; }
+  .btd-w7-topbar .btd-w8-brand { font-size: 17px !important; font-weight: 500 !important; letter-spacing: -0.01em !important; text-transform: lowercase !important; }
+  .btd-w7-title { font-weight: 500 !important; letter-spacing: -0.03em !important; line-height: 1.08 !important; }
+  .btd-w7-title em { font-style: normal !important; font-weight: 400 !important; opacity: 0.86; }
+  .btd-w7-sub { font-size: 16px !important; line-height: 1.55 !important; max-width: 540px !important; }
+
+  /* === 5. WORKOUTS.FYI STRENGTH HUB + LIVE MODE + SVG KINEMATIC PLAYER === */
+  .btd-fyi-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .btd-fyi-pill {
+    padding: 6px 12px; border-radius: 99px; border: 1px solid var(--ln);
+    background: var(--card); color: var(--text-mut); font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btd-fyi-pill.active { background: var(--accent-primary); color: var(--bg); border-color: var(--accent-primary); }
+  .btd-fyi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 768px) { .btd-fyi-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .btd-fyi-card {
+    background: var(--card); border: 1px solid var(--ln); border-radius: 12px; padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .btd-zone-bar {
+    display: flex; gap: 3px; height: 8px; width: 100%; border-radius: 99px; overflow: hidden;
+  }
+  .btd-zone-seg { height: 100%; border-radius: 2px; }
+  .btd-fyi-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-mut); }
+
+  /* Modal Live Workout & Wzorca Ruchu */
+  #btd-live-workout-ov, #btd-motion-ov {
+    position: fixed; inset: 0; background: rgba(7, 12, 13, 0.78); backdrop-filter: blur(6px);
+    z-index: 100003; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .btd-live-box {
+    background: var(--card); color: var(--text-main); border: 1px solid var(--ln);
+    border-radius: 16px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .btd-kin-stage {
+    width: 100%; height: 170px; border-radius: 12px; border: 1px solid var(--ln);
+    background: var(--bg); display: flex; align-items: center; justify-content: center; margin: 10px 0;
+  }
+  .btd-kin-svg { width: 220px; height: 155px; color: var(--text-main); }
+  .btd-live-step {
+    border: 1px solid var(--ln); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: var(--bg);
+  }
+  .btd-live-step.done { opacity: 0.55; }
+  .btd-timer-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--ln); background: var(--bg); margin-bottom: 14px;
+  }
+  @media (max-width: 768px) {
+    #btd-live-workout-ov, #btd-motion-ov { align-items: flex-end; padding: 0; }
+    .btd-live-box { border-radius: 22px 22px 0 0; max-width: 100%; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+
+<script>
+(function() {
+  if (window.__btdV8Booted) return;
+  window.__btdV8Booted = true;
+
+  /* === 1. WELCOME PAGE: ŻYWE ORBY + WIĘKSZE LOGO + ZERO KURSYWY === */
+  function upgradeWelcomeV8() {
+    const ws = document.getElementById('welcome-screen');
+    if (!ws || ws.dataset.btdW8) return;
+    if (!ws.querySelector('.btd-w7-topbar')) return;
+    ws.dataset.btdW8 = '1';
+
+    const orbA = document.createElement('div'); orbA.className = 'btd-w8-orb a';
+    const orbB = document.createElement('div'); orbB.className = 'btd-w8-orb b';
+    ws.insertBefore(orbB, ws.firstChild);
+    ws.insertBefore(orbA, ws.firstChild);
+
+    const brandSpan = ws.querySelector('.btd-w7-topbar span');
+    if (brandSpan) brandSpan.classList.add('btd-w8-brand');
+  }
+
+  /* === 2. WYRÓWNANIE FORMULARZA STRATEGII W STARTY === */
+  function fixStartyGrid() {
+    const sCat = document.getElementById('s-cat');
+    if (sCat && sCat.closest('div')?.parentElement) {
+      sCat.closest('div').parentElement.classList.add('btd-strat-grid-fix');
+    }
+  }
+
+  /* === 3. PRAWY PANEL: EDYTOWALNY I USUWALNY CEL STARTOWY (ZERO WIDMOWYCH 42 DNI) === */
+  const TARGET_KEY = 'btd_target_race_v8';
+  function getTargetRace() {
+    try {
+      const raw = localStorage.getItem(TARGET_KEY);
+      if (raw !== null) return JSON.parse(raw); // null = świadomie usunięty
+      // Pierwsze uruchomienie: sprawdź wyłącznie prawdziwe nadchodzące starty z biblioteki Starty
+      const races = JSON.parse(localStorage.getItem('btd_races_library') || '[]');
+      const today = new Date().toISOString().slice(0, 10);
+      const next = races.filter(r => r.event_date && r.event_date >= today).sort((a, b) => a.event_date > b.event_date ? 1 : -1)[0];
+      if (next) return { name: next.event_name, date: next.event_date, dist: next.distance_label || '', goalTime: next.official_result_str || '', notes: next.notes || '' };
+    } catch (e) {}
+    return null;
+  }
+  function saveTargetRace(obj) {
+    localStorage.setItem(TARGET_KEY, JSON.stringify(obj));
+    renderRightGoalCard();
+  }
+
+  function renderRightGoalCard() {
+    const rail = document.getElementById('btd-right-rail');
+    if (!rail) return;
+
+    // Usuń ozdobny badge "PRO" z karty profilu (reguła czystości)
+    const firstCard = rail.querySelector('.btd-rail-card');
+    if (firstCard) {
+      firstCard.querySelectorAll('span').forEach(sp => {
+        if (sp.textContent.trim() === 'PRO') sp.remove();
+      });
+    }
+
+    const cards = rail.querySelectorAll('.btd-rail-card');
+    const goalCard = cards[1];
+    if (!goalCard) return;
+
+    const goal = getTargetRace();
+    if (!goal) {
+      goalCard.innerHTML = `
+        <div style="font-size:12px;color:var(--text-mut);margin-bottom:6px;">Cel startowy</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:10px;">Brak zaplanowanego startu docelowego.</div>
+        <button type="button" id="btd-goal-add" class="btd-v3-btn-ghost" style="width:100%;">+ Ustaw cel startowy</button>`;
+      goalCard.querySelector('#btd-goal-add').onclick = () => openGoalEditor(null);
+      return;
+    }
+
+    const daysLeft = Math.max(0, Math.ceil((new Date(goal.date + 'T12:00:00') - new Date()) / 864e5));
+    const wksLeft = Math.ceil(daysLeft / 7);
+    const filledSegs = Math.max(1, Math.min(6, 6 - Math.floor(wksLeft / 2)));
+
+    goalCard.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+        <span style="font-size:12px;color:var(--text-mut);">Odliczanie do startu</span>
+        <span style="font-size:16px;font-weight:500;color:var(--accent-primary);font-variant-numeric:tabular-nums;">${daysLeft} dni</span>
+      </div>
+      <div style="font-size:14px;font-weight:500;margin-top:4px;">${goal.name}</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${goal.date}${goal.dist ? ' · ' + goal.dist : ''}${goal.goalTime ? ' · Cel ' + goal.goalTime : ''}</div>
+      <div class="btd-rail-prog-seg">
+        ${Array.from({ length: 6 }, (_, i) => `<span class="${i < filledSegs ? 'on' : ''}"></span>`).join('')}
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;">
+        <button type="button" id="btd-goal-det" class="btd-v3-btn-ghost" style="flex:1;padding:6px 8px;">Szczegóły</button>
+        <button type="button" id="btd-goal-edit" class="btd-v3-btn-ghost" style="flex:1;padding:6px 8px;">Edytuj</button>
+        <button type="button" id="btd-goal-del" class="btd-v3-btn-danger" style="padding:6px 9px;">Usuń</button>
+      </div>`;
+
+    goalCard.querySelector('#btd-goal-det').onclick = () => {
+      const msg = `${goal.name}\nData: ${goal.date} (za ${daysLeft} dni / ~${wksLeft} tyg.)\nDystans: ${goal.dist || '–'}\nCel czasowy: ${goal.goalTime || '–'}\nNotatki: ${goal.notes || 'Brak'}`;
+      const infoOv = document.getElementById('btd-info-modal-overlay');
+      const infoTxt = document.getElementById('btd-info-modal-text');
+      if (infoOv && infoTxt) { infoTxt.textContent = msg; infoOv.style.display = 'flex'; }
+      else window.btdToast?.(msg, 'info');
+    };
+    goalCard.querySelector('#btd-goal-edit').onclick = () => openGoalEditor(goal);
+    goalCard.querySelector('#btd-goal-del').onclick = () => {
+      saveTargetRace(null);
+      window.btdToast?.('Usunięto cel startowy z panelu.', 'info');
+    };
+  }
+
+  function openGoalEditor(existing) {
+    let ov = document.getElementById('btd-motion-ov');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'btd-motion-ov';
+      document.body.appendChild(ov);
+    }
+    const defDate = existing?.date || new Date(Date.now() + 42 * 864e5).toISOString().slice(0, 10);
+    ov.innerHTML = `
+      <div class="btd-live-box" style="max-width:440px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 style="margin:0;">${existing ? 'Edytuj cel startowy' : 'Ustaw cel startowy'}</h2>
+          <button type="button" id="btd-ge-close" class="btd-v3-btn-ghost" style="padding:4px 10px;">Zamknij</button>
+        </div>
+        <div style="display:grid;gap:10px;">
+          <div><label class="btd-v3-label">Nazwa zawodów</label><input id="ge-name" class="btd-v3-input" value="${existing?.name || ''}" placeholder="np. Półmaraton Poznański"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label class="btd-v3-label">Data startu</label><input id="ge-date" type="date" class="btd-v3-input" value="${defDate}"></div>
+            <div><label class="btd-v3-label">Dystans</label><input id="ge-dist" class="btd-v3-input" value="${existing?.dist || ''}" placeholder="np. 21.1 km"></div>
+          </div>
+          <div><label class="btd-v3-label">Cel czasowy (opcjonalnie)</label><input id="ge-time" class="btd-v3-input" value="${existing?.goalTime || ''}" placeholder="np. 1:35:00"></div>
+          <div><label class="btd-v3-label">Notatki / priorytet</label><input id="ge-notes" class="btd-v3-input" value="${existing?.notes || ''}" placeholder="np. Negative split, start A"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="button" id="ge-save" class="btd-v3-btn-forest" style="flex:1;">Zapisz cel</button>
+          ${existing ? '<button type="button" id="ge-remove" class="btd-v3-btn-danger">Usuń cel</button>' : ''}
+        </div>
+      </div>`;
+    ov.style.display = 'flex';
+    ov.onclick = e => { if (e.target === ov) ov.style.display = 'none'; };
+    ov.querySelector('#btd-ge-close').onclick = () => { ov.style.display = 'none'; };
+    ov.querySelector('#ge-save').onclick = () => {
+      const name = ov.querySelector('#ge-name').value.trim();
+      const date = ov.querySelector('#ge-date').value;
+      if (!name || !date) { window.btdToast?.('Podaj nazwę i datę startu.', 'error'); return; }
+      saveTargetRace({
+        name, date,
+        dist: ov.querySelector('#ge-dist').value.trim(),
+        goalTime: ov.querySelector('#ge-time').value.trim(),
+        notes: ov.querySelector('#ge-notes').value.trim()
+      });
+      ov.style.display = 'none';
+      window.btdToast?.('Zapisano cel startowy.', 'success');
+    };
+    const rem = ov.querySelector('#ge-remove');
+    if (rem) rem.onclick = () => { saveTargetRace(null); ov.style.display = 'none'; };
+  }
+
+  /* === 4. LEKKI SILNIK KINEMATYCZNY SVG (WZORCE RUCHU ~0.5 KB / ĆWICZENIE, 60 FPS) === */
+  // Każdy wzorzec to 2 pozy stawów [head, shoulder, elbow, hand, hip, kneeA, footA, kneeB, footB] + cue tempa
+  const KINEMATICS = {
+    hamstring_curl: {
+      title: 'Uginanie podudzi leżąc (ekscentryka 3s)',
+      cue: 'Tempo 1s zgięcie · 1s pauza · 3s powolne opuszczanie · miednica doklejona do maty',
+      cycleMs: 4200,
+      prop: '<line x1="15" y1="102" x2="145" y2="102" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>',
+      a: { head:[30,90], sh:[48,94], el:[42,100], ha:[28,99], hip:[84,94], kA:[116,95], fA:[144,96], kB:[114,98], fB:[140,99], focus:'kA' },
+      b: { head:[30,90], sh:[48,94], el:[42,100], ha:[28,99], hip:[84,92], kA:[116,95], fA:[100,60], kB:[114,98], fB:[140,99], focus:'kA' },
+      asym: true
+    },
+    rdl_single: {
+      title: 'RDL jednonóż z hantlami (Rumuński Martwy Ciąg)',
+      cue: 'Kolano podporowe lekko ugięte · biodra równolegle do podłogi · hantle blisko piszczela',
+      cycleMs: 3600,
+      prop: '<line x1="25" y1="108" x2="135" y2="108" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>',
+      a: { head:[78,24], sh:[78,38], el:[78,56], ha:[78,70], hip:[78,64], kA:[79,86], fA:[78,106], kB:[75,86], fB:[70,104], focus:'hip' },
+      b: { head:[118,52], sh:[104,54], el:[102,74], ha:[102,90], hip:[76,60], kA:[82,84], fA:[78,106], kB:[50,58], fB:[24,56], focus:'hip' }
+    },
+    glute_bridge: {
+      title: 'Most biodrowy jednonóż na boxie / stepperze',
+      cue: 'Nacisk piętą w box · pełny wyprost biodra bez przeprostu w lędźwiach · pauza 1s u góry',
+      cycleMs: 3200,
+      prop: '<line x1="15" y1="106" x2="145" y2="106" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/><rect x="110" y="88" width="28" height="18" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.3"/>',
+      a: { head:[32,96], sh:[48,99], el:[64,102], ha:[80,103], hip:[76,100], kA:[100,78], fA:[120,88], kB:[92,66], fB:[110,48], focus:'hip' },
+      b: { head:[32,96], sh:[48,99], el:[64,102], ha:[80,103], hip:[78,74], kA:[102,68], fA:[120,88], kB:[98,48], fB:[122,30], focus:'hip' }
+    },
+    bulgarian_split: {
+      title: 'Przysiad bułgarski z hantlami',
+      cue: 'Kontrola osi kolano–stopa · lekki pochyl tułowia dla większej pracy pośladka i dwugłowego',
+      cycleMs: 3400,
+      prop: '<line x1="18" y1="108" x2="142" y2="108" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/><rect x="26" y="82" width="24" height="26" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.3"/>',
+      a: { head:[84,22], sh:[82,36], el:[82,56], ha:[84,70], hip:[78,62], kA:[94,84], fA:[98,106], kB:[64,80], fB:[44,82], focus:'kA' },
+      b: { head:[90,40], sh:[86,54], el:[88,74], ha:[90,88], hip:[76,78], kA:[100,82], fA:[98,106], kB:[68,98], fB:[44,82], focus:'kA' }
+    },
+    squat_deadlift: {
+      title: 'Wzorzec siły nóg (Przysiad / Martwy ciąg)',
+      cue: 'Stabilny brzuch (bracing) · równy rozkład ciężaru na całej stopie · dynamiczny wyprost',
+      cycleMs: 3200,
+      prop: '<line x1="20" y1="108" x2="140" y2="108" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>',
+      a: { head:[80,22], sh:[80,36], el:[80,55], ha:[82,70], hip:[78,62], kA:[80,85], fA:[80,106], kB:[76,85], fB:[76,106], focus:'hip' },
+      b: { head:[92,46], sh:[86,56], el:[88,74], ha:[90,88], hip:[62,78], kA:[90,82], fA:[82,106], kB:[86,82], fB:[78,106], focus:'hip' }
+    },
+    core_plank: {
+      title: 'Stabilizacja Core & Antyrotacja',
+      cue: 'Podwinięta miednica · napięte pośladki i brzuch · spokojny oddech torem żebrowym',
+      cycleMs: 3600,
+      prop: '<line x1="15" y1="102" x2="145" y2="102" stroke="currentColor" stroke-opacity="0.22" stroke-width="2"/>',
+      a: { head:[34,68], sh:[50,74], el:[48,98], ha:[64,99], hip:[90,78], kA:[116,88], fA:[138,99], kB:[114,90], fB:[136,99], focus:'hip' },
+      b: { head:[34,68], sh:[50,74], el:[48,98], ha:[64,99], hip:[90,76], kA:[116,88], fA:[138,99], kB:[116,74], fB:[140,66], focus:'hip' }
+    }
+  };
+
+  function detectKinKey(name) {
+    const n = String(name || '').toLowerCase();
+    if (/ugina|curl|dwugłow|ekscentryk|nordic/.test(n)) return 'hamstring_curl';
+    if (/rdl|rumuń|jednonóż.*martw|martwy.*jednon/.test(n)) return 'rdl_single';
+    if (/most|bridge|biodr|stepper|box/.test(n)) return 'glute_bridge';
+    if (/bułgar|wykrok|split|lunge/.test(n)) return 'bulgarian_split';
+    if (/plank|deska|core|brzuch|stabiliz|dysk|dead bug/.test(n)) return 'core_plank';
+    return 'squat_deadlift';
+  }
+
+  function startKinematicSVG(svgEl, key) {
+    const k = KINEMATICS[key] || KINEMATICS.squat_deadlift;
+    let raf = null;
+    const t0 = performance.now();
+    const lerp = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
+    const renderFrame = now => {
+      if (!document.body.contains(svgEl)) return;
+      const phase = ((now - t0) % k.cycleMs) / k.cycleMs;
+      let t;
+      if (k.asym) {
+        // Szybki ruch koncentryczny (0..0.24), pauza (0.24..0.38), wolna ekscentryka 3s (0.38..1.0)
+        if (phase < 0.24) t = 0.5 - 0.5 * Math.cos((phase / 0.24) * Math.PI);
+        else if (phase < 0.38) t = 1;
+        else t = 0.5 + 0.5 * Math.cos(((phase - 0.38) / 0.62) * Math.PI);
+      } else {
+        t = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+      }
+      const p = {};
+      ['head','sh','el','ha','hip','kA','fA','kB','fB'].forEach(j => { p[j] = lerp(k.a[j], k.b[j], t); });
+      const fp = p[k.a.focus || 'hip'];
+      svgEl.innerHTML = `
+        ${k.prop || ''}
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polyline points="${p.hip[0]},${p.hip[1]} ${p.kB[0]},${p.kB[1]} ${p.fB[0]},${p.fB[1]}" stroke-width="4.5" stroke-opacity="0.32"/>
+          <line x1="${p.sh[0]}" y1="${p.sh[1]}" x2="${p.hip[0]}" y2="${p.hip[1]}" stroke-width="5.5"/>
+          <polyline points="${p.hip[0]},${p.hip[1]} ${p.kA[0]},${p.kA[1]} ${p.fA[0]},${p.fA[1]}" stroke-width="5"/>
+          <polyline points="${p.sh[0]},${p.sh[1]} ${p.el[0]},${p.el[1]} ${p.ha[0]},${p.ha[1]}" stroke-width="3.8" stroke-opacity="0.85"/>
+          <circle cx="${p.head[0]}" cy="${p.head[1]}" r="7.5" fill="currentColor" stroke="none"/>
+          <circle cx="${fp[0]}" cy="${fp[1]}" r="5.5" fill="var(--accent-primary, #00423A)" stroke="var(--bg, #FFF)" stroke-width="1.8"/>
+        </g>`;
+      raf = requestAnimationFrame(renderFrame);
+    };
+    raf = requestAnimationFrame(renderFrame);
+    return () => { if (raf) cancelAnimationFrame(raf); };
+  }
+
+  window.btdOpenMotionDemo = function(exName) {
+    const key = detectKinKey(exName);
+    const k = KINEMATICS[key];
+    let ov = document.getElementById('btd-motion-ov');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'btd-motion-ov';
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = `
+      <div class="btd-live-box" style="max-width:440px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <h2 style="margin:0;">${exName || k.title}</h2>
+          <button type="button" id="btd-kin-close" class="btd-v3-btn-ghost" style="padding:4px 10px;">Zamknij</button>
+        </div>
+        <div class="btd-kin-stage"><svg id="btd-kin-svg-modal" class="btd-kin-svg" viewBox="0 0 160 120"></svg></div>
+        <div style="font-size:13px;color:var(--text-mut);line-height:1.5;">${k.cue}</div>
+      </div>`;
+    ov.style.display = 'flex';
+    const stop = startKinematicSVG(ov.querySelector('#btd-kin-svg-modal'), key);
+    const close = () => { stop(); ov.style.display = 'none'; };
+    ov.querySelector('#btd-kin-close').onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+  };
+
+  /* === 5. ROZBUDOWA DZIAŁU SIŁOWNIA (WORKOUTS.FYI HUB + TRYB WYKONAJ TERAZ + STOPER) === */
+  const STRENGTH_LIBRARY = [
+    {
+      id: 'acl-home', title: 'Dom: Dwugłowe ACL & Stabilizacja', cat: 'acl', mins: 35,
+      tags: ['35 min', 'Hantle 2×24 kg + Gumy', 'Priorytet LSI'],
+      zones: [{ w: 18, c: 'var(--ln)' }, { w: 46, c: 'var(--accent-primary)' }, { w: 24, c: 'var(--text-mut)' }, { w: 12, c: 'var(--ln)' }],
+      exercises: [
+        { name: 'Uginanie podudzi z gumą leżąc (ekscentryka 3s)', sets: 4, reps: '12 P / 8 L', rest: 75 },
+        { name: 'RDL jednonóż z hantlami (Rumuński Martwy Ciąg)', sets: 4, reps: '10 / nogę', rest: 90 },
+        { name: 'Most biodrowy jednonóż na boxie / stepperze', sets: 3, reps: '12 / nogę', rest: 60 },
+        { name: 'Przysiad bułgarski z hantlami', sets: 3, reps: '10 / nogę', rest: 90 }
+      ]
+    },
+    {
+      id: 'lower-gym', title: 'Siłownia: Siła Nóg & Moc Biegowa', cat: 'legs', mins: 50,
+      tags: ['50 min', 'Siłownia', 'Siła maksymalna'],
+      zones: [{ w: 15, c: 'var(--ln)' }, { w: 55, c: 'var(--accent-primary)' }, { w: 20, c: 'var(--text-mut)' }, { w: 10, c: 'var(--ln)' }],
+      exercises: [
+        { name: 'Przysiad ze sztangą / Trap Bar', sets: 4, reps: '6 powt.', rest: 120 },
+        { name: 'RDL jednonóż z hantlami', sets: 3, reps: '8 / nogę', rest: 90 },
+        { name: 'Uginanie podudzi na maszynie (Leg Curl P/L)', sets: 4, reps: '10 P / 8 L', rest: 75 },
+        { name: 'Przysiad bułgarski z hantlami', sets: 3, reps: '8 / nogę', rest: 90 }
+      ]
+    },
+    {
+      id: 'core-express', title: 'Express Core & Antyrotacja Biegacza', cat: 'core', mins: 20,
+      tags: ['20 min', 'Mata / Dom', 'Regeneracja'],
+      zones: [{ w: 20, c: 'var(--ln)' }, { w: 60, c: 'var(--text-mut)' }, { w: 20, c: 'var(--accent-primary)' }],
+      exercises: [
+        { name: 'Plank z kontrolą miednicy i unoszeniem nogi', sets: 3, reps: '45 sek', rest: 45 },
+        { name: 'Most biodrowy jednonóż na macie', sets: 3, reps: '12 / nogę', rest: 45 },
+        { name: 'Dead Bug z oporem gumy', sets: 3, reps: '10 / str.', rest: 45 }
+      ]
+    },
+    {
+      id: 'pre-run', title: 'Aktywacja Przed Biegowa (Dwugłowe + Biodro)', cat: 'acl', mins: 12,
+      tags: ['12 min', 'Gumy oporowe', 'Przed akcentem'],
+      zones: [{ w: 30, c: 'var(--ln)' }, { w: 70, c: 'var(--accent-primary)' }],
+      exercises: [
+        { name: 'Most biodrowy jednonóż (aktywacja)', sets: 2, reps: '10 / nogę', rest: 30 },
+        { name: 'Uginanie podudzi z gumą (izometria + ekscentryka)', sets: 2, reps: '8 P / 6 L', rest: 40 },
+        { name: 'RDL jednonóż bez ciężaru (równowaga)', sets: 2, reps: '8 / nogę', rest: 30 }
+      ]
+    }
+  ];
+
+  function openLiveWorkout(w) {
+    let ov = document.getElementById('btd-live-workout-ov');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'btd-live-workout-ov';
+      document.body.appendChild(ov);
+    }
+    let timerInt = null, stopKin = null, curExIdx = 0;
+
+    const renderLive = () => {
+      if (stopKin) { stopKin(); stopKin = null; }
+      const cur = w.exercises[curExIdx] || w.exercises[0];
+      const kinKey = detectKinKey(cur.name);
+      const kinInfo = KINEMATICS[kinKey];
+      ov.innerHTML = `
+        <div class="btd-live-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+            <div>
+              <h2 style="margin:0;">${w.title}</h2>
+              <div style="font-size:12px;color:var(--text-mut);">${w.tags.join(' · ')}</div>
+            </div>
+            <button type="button" id="btd-lw-close" class="btd-v3-btn-ghost" style="padding:5px 10px;">Zamknij</button>
+          </div>
+
+          <div class="btd-timer-bar">
+            <div>
+              <div style="font-size:11px;color:var(--text-dim);">Stoper przerwy</div>
+              <div id="btd-rest-clock" style="font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;">00:00</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btd-v3-btn-ghost b-rest" data-s="60">60s</button>
+              <button type="button" class="btd-v3-btn-ghost b-rest" data-s="90">90s</button>
+              <button type="button" class="btd-v3-btn-ghost b-rest" data-s="120">120s</button>
+            </div>
+          </div>
+
+          <div class="btd-kin-stage"><svg id="btd-lw-svg" class="btd-kin-svg" viewBox="0 0 160 120"></svg></div>
+          <div style="font-size:12px;color:var(--text-mut);margin-bottom:14px;"><b>${cur.name}:</b> ${kinInfo.cue}</div>
+
+          <div id="btd-lw-steps">
+            ${w.exercises.map((ex, i) => `
+              <div class="btd-live-step ${i === curExIdx ? '' : ''}" data-i="${i}" style="${i === curExIdx ? 'border-color:var(--accent-primary);' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500;">
+                    <input type="checkbox" class="b-step-chk"> <span>${i + 1}. ${ex.name}</span>
+                  </label>
+                  <button type="button" class="btd-v3-btn-ghost b-show-kin" data-i="${i}" style="padding:4px 8px;font-size:11px;">Wzorzec</button>
+                </div>
+                <div style="font-size:12px;color:var(--text-mut);margin-top:4px;padding-left:24px;">${ex.sets} serie × ${ex.reps} · przerwa ${ex.rest}s</div>
+              </div>`).join('')}
+          </div>
+
+          <button type="button" id="btd-lw-finish" class="btd-v3-btn-forest" style="width:100%;margin-top:8px;padding:11px;">Zakończ sesję i przejdź do zapisu</button>
+        </div>`;
+
+      stopKin = startKinematicSVG(ov.querySelector('#btd-lw-svg'), kinKey);
+
+      const close = () => { if (timerInt) clearInterval(timerInt); if (stopKin) stopKin(); ov.style.display = 'none'; };
+      ov.querySelector('#btd-lw-close').onclick = close;
+      ov.onclick = e => { if (e.target === ov) close(); };
+
+      ov.querySelectorAll('.b-rest').forEach(b => {
+        b.onclick = () => {
+          if (timerInt) clearInterval(timerInt);
+          let rem = Number(b.dataset.s);
+          const clock = ov.querySelector('#btd-rest-clock');
+          const tick = () => {
+            const m = Math.floor(rem / 60), s = rem % 60;
+            clock.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            if (rem <= 0) { clearInterval(timerInt); window.btdToast?.('Koniec przerwy — następna seria!', 'success'); }
+            rem--;
+          };
+          tick();
+          timerInt = setInterval(tick, 1000);
+        };
+      });
+
+      ov.querySelectorAll('.b-show-kin').forEach(b => {
+        b.onclick = () => { curExIdx = Number(b.dataset.i); renderLive(); };
+      });
+      ov.querySelectorAll('.b-step-chk').forEach(chk => {
+        chk.onchange = () => chk.closest('.btd-live-step').classList.toggle('done', chk.checked);
+      });
+      ov.querySelector('#btd-lw-finish').onclick = () => {
+        close();
+        const nameInp = document.getElementById('gym-name');
+        if (nameInp) nameInp.value = w.title;
+        window.btdToast?.('Sesja zakończona — wpisz ciężary lub zapisz w dzienniku.', 'success');
+      };
+    };
+
+    ov.style.display = 'flex';
+    renderLive();
+  }
+
+  function injectStrengthHubV8() {
+    const gymTab = document.getElementById('tab-gym');
+    if (!gymTab || document.getElementById('btd-strength-hub')) return;
+
+    const hub = document.createElement('section');
+    hub.className = 'card';
+    hub.id = 'btd-strength-hub';
+    hub.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">Biblioteka Jednostek Siłowych & Wzorce Ruchu</h2>
+          <div style="font-size:13px;color:var(--text-mut);margin-top:2px;">Wybierz sesję jednym kliknięciem — pasek intensywności, stoper przerw i wektorowa animacja ruchu.</div>
+        </div>
+      </div>
+      <div class="btd-fyi-filters" id="btd-fyi-filters">
+        <button type="button" class="btd-fyi-pill active" data-f="all">Wszystkie</button>
+        <button type="button" class="btd-fyi-pill" data-f="acl">Dwugłowe / ACL</button>
+        <button type="button" class="btd-fyi-pill" data-f="legs">Siła nóg</button>
+        <button type="button" class="btd-fyi-pill" data-f="core">Stabilizacja / Core</button>
+        <button type="button" class="btd-fyi-pill" data-f="short">&lt; 35 min</button>
+      </div>
+      <div class="btd-fyi-grid" id="btd-fyi-grid"></div>`;
+
+    gymTab.insertBefore(hub, gymTab.firstChild);
+
+    let activeF = 'all';
+    const renderCards = () => {
+      const list = STRENGTH_LIBRARY.filter(w =>
+        activeF === 'all' || w.cat === activeF || (activeF === 'short' && w.mins <= 35)
+      );
+      const grid = document.getElementById('btd-fyi-grid');
+      grid.innerHTML = list.map(w => `
+        <div class="btd-fyi-card">
+          <div>
+            <div class="btd-zone-bar">${w.zones.map(z => `<div class="btd-zone-seg" style="width:${z.w}%;background:${z.c};"></div>`).join('')}</div>
+            <div style="font-size:15px;font-weight:500;margin-top:10px;">${w.title}</div>
+            <div class="btd-fyi-meta" style="margin-top:4px;">${w.tags.map(t => `<span>${t}</span>`).join('<span>·</span>')}</div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:8px;line-height:1.45;">
+              ${w.exercises.map(e => `${e.name} (${e.sets}×${e.reps})`).join(' · ')}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button type="button" class="btd-v3-btn-forest b-run-live" data-id="${w.id}" style="flex:1;">Wykonaj teraz</button>
+            <button type="button" class="btd-v3-btn-ghost b-prev-kin" data-id="${w.id}">Wzorzec ruchu</button>
+          </div>
+        </div>`).join('');
+
+      grid.querySelectorAll('.b-run-live').forEach(b => {
+        b.onclick = () => {
+          const w = STRENGTH_LIBRARY.find(x => x.id === b.dataset.id);
+          if (w) openLiveWorkout(w);
+        };
+      });
+      grid.querySelectorAll('.b-prev-kin').forEach(b => {
+        b.onclick = () => {
+          const w = STRENGTH_LIBRARY.find(x => x.id === b.dataset.id);
+          if (w && w.exercises[0]) window.btdOpenMotionDemo(w.exercises[0].name);
+        };
+      });
+    };
+
+    document.getElementById('btd-fyi-filters').onclick = e => {
+      const f = e.target.getAttribute('data-f');
+      if (!f) return;
+      activeF = f;
+      document.querySelectorAll('#btd-fyi-filters .btd-fyi-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-f') === f));
+      renderCards();
+    };
+    renderCards();
+
+    // Dodaj przycisk "Wzorzec" przy każdym wierszu w kreatorze ćwiczeń (#gym-ex-list)
+    const addKinBtnsToCreator = () => {
+      document.querySelectorAll('#gym-ex-list .ex-row').forEach(row => {
+        if (row.querySelector('.btd-ex-kin-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btd-v3-btn-ghost btd-ex-kin-btn';
+        btn.style.cssText = 'padding:5px 8px;font-size:11px;white-space:nowrap;';
+        btn.textContent = 'Wzorzec';
+        btn.onclick = () => {
+          const nm = row.querySelector('.ex-name')?.value || 'Ćwiczenie';
+          window.btdOpenMotionDemo(nm);
+        };
+        row.appendChild(btn);
+      });
+    };
+    addKinBtnsToCreator();
+    const exList = document.getElementById('gym-ex-list');
+    if (exList) new MutationObserver(addKinBtnsToCreator).observe(exList, { childList: true });
+  }
+
+  /* === BOOT V8.0 (ODPORNY NA KOLEJNOŚĆ ŁADOWANIA V7.0) === */
+  function runV8() {
+    upgradeWelcomeV8();
+    fixStartyGrid();
+    renderRightGoalCard();
+    injectStrengthHubV8();
+  }
+  setTimeout(runV8, 700);
+  setTimeout(runV8, 1500);
+  new MutationObserver(() => {
+    if (document.getElementById('btd-right-rail') && !document.getElementById('btd-goal-edit') && !document.getElementById('btd-goal-add')) {
+      renderRightGoalCard();
+    }
+    if (document.getElementById('welcome-screen') && !document.getElementById('welcome-screen').dataset.btdW8) {
+      upgradeWelcomeV8();
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- ================= END BTD V8.0 ================= -->
