@@ -4,7 +4,6 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Codziennie o 08:00 i 21:00 czasu zimowego (CET = UTC+1)
     - cron: "0 7,20 * * *"
   workflow_dispatch:
 
@@ -39,17 +38,20 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install python-dotenv garth garminconnect
 
-      - name: Pull fresh Garmin data (when token secret is set)
-        if: ${{ secrets.GARMIN_TOKEN_JSON != '' }}
+      - name: Pull fresh Garmin data
         continue-on-error: true
         env:
           GARMIN_TOKEN_JSON: ${{ secrets.GARMIN_TOKEN_JSON }}
         run: |
-          mkdir -p data
-          printf '%s' "$GARMIN_TOKEN_JSON" > data/token.json
-          python pull.py
+          if [ -n "$GARMIN_TOKEN_JSON" ]; then
+            mkdir -p data
+            printf '%s' "$GARMIN_TOKEN_JSON" > data/token.json
+            python pull.py
+          else
+            echo "Brak GARMIN_TOKEN_JSON - pomijam pull.py"
+          fi
 
-      - name: Build static dashboard (dist/index.html)
+      - name: Build static dashboard
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
