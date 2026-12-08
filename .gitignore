@@ -16,3 +16,7 @@ dashboard.html
 Thumbs.db
 
 data/token.json
+
+.env.local
+data/token.json
+dist/
