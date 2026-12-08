@@ -1,6 +1,4 @@
-cd C:\Damian\garmin-dashboard
-@'
-yml = r"""name: Build & Deploy BTD Performance OS to GitHub Pages
+name: Build & Deploy BTD Performance OS to GitHub Pages
 
 on:
   push:
@@ -19,12 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -67,20 +61,20 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: "./dist"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact indexing
+        run: sleep 10
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-"""
-
-with open(".github/workflows/deploy.yml", "w", encoding="utf-8", newline="\n") as f:
-    f.write(yml)
-print("OK: zapisano nowy deploy.yml")
-'@ | python -
-
-git add .github/workflows/deploy.yml
-git commit -m "Fix Garmin sync w deploy.yml (GARMIN_PERSONAL_API_KEY)"
-git push
