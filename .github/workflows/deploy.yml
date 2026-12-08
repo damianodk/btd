@@ -1,4 +1,6 @@
-name: Build & Deploy BTD Performance OS to GitHub Pages
+cd C:\Damian\garmin-dashboard
+@'
+yml = r"""name: Build & Deploy BTD Performance OS to GitHub Pages
 
 on:
   push:
@@ -41,14 +43,16 @@ jobs:
       - name: Pull fresh Garmin data
         continue-on-error: true
         env:
-          GARMIN_TOKEN_JSON: ${{ secrets.GARMIN_TOKEN_JSON }}
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
         run: |
-          if [ -n "$GARMIN_TOKEN_JSON" ]; then
-            mkdir -p data
-            printf '%s' "$GARMIN_TOKEN_JSON" > data/token.json
+          if [ -n "$GARMIN_PERSONAL_API_KEY" ]; then
+            printf 'GARMIN_PERSONAL_API_KEY=%s\n' "$GARMIN_PERSONAL_API_KEY" > .env.local
             python pull.py
+            EXIT_CODE=$?
+            rm -f .env.local
+            exit $EXIT_CODE
           else
-            echo "Brak GARMIN_TOKEN_JSON - pomijam pull.py"
+            echo "Brak sekretu GARMIN_PERSONAL_API_KEY - pomijam pull.py"
           fi
 
       - name: Build static dashboard
@@ -70,3 +74,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+"""
+
+with open(".github/workflows/deploy.yml", "w", encoding="utf-8", newline="\n") as f:
+    f.write(yml)
+print("OK: zapisano nowy deploy.yml")
+'@ | python -
+
+git add .github/workflows/deploy.yml
+git commit -m "Fix Garmin sync w deploy.yml (GARMIN_PERSONAL_API_KEY)"
+git push
