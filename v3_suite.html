@@ -7638,3 +7638,2857 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
 })();
 </script>
 <!-- ================= END BTD V10.0 ================= -->
+
+<!-- ================= BTD V11.0: APPLE DESIGN.MD SYSTEM + ORIGINKIT VORTEX WELCOME + MOVEKIT 697 DB + STRENGTH STUDIO APP ================= -->
+<style id="btd-v11-design-system">
+  /* -------------------------------------------------------------------------
+     1. GLOBAL APPLE DESIGN.MD SYSTEM (Gallery Vitrine — Flat, Calm, Sculpted)
+     ------------------------------------------------------------------------- */
+  :root {
+    --apple-ink: #1d1d1f;
+    --apple-fog: #f5f5f7;
+    --apple-white: #ffffff;
+    --apple-graphite: #707070;
+    --apple-slate: #86868b;
+    --apple-charcoal: #333336;
+    --apple-ash: #e8e8ed;
+    --apple-blue: #0071e3;
+    --apple-link: #0066cc;
+    --btd-coral: #E86A3E;
+    --btd-coral-soft: rgba(232, 106, 62, 0.14);
+    --btd-font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+    --btd-font-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+    --btd-r-card: 28px;
+    --btd-r-pill: 980px;
+    --btd-r-chip: 999px;
+  }
+
+  /* Global typography & flat surface geometry across entire BTD app */
+  html, body {
+    font-family: var(--btd-font-text) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "numr" 1;
+  }
+
+  h1, h2, h3, .kpi-val, .big-num {
+    font-family: var(--btd-font-display) !important;
+    font-style: normal !important;
+    text-wrap: balance;
+  }
+
+  /* Flat architecture, 28px cards, 980px pills, zero decorative shadows */
+  .card, .panel, .kpi-card, .btd-card, .stat-card, .box {
+    border-radius: 24px !important;
+    box-shadow: none !important;
+  }
+
+  button, .btn, .btd-v3-btn-forest, .btd-v3-btn-ghost, .btd-v3-btn-danger, .tab-btn {
+    border-radius: var(--btd-r-pill) !important;
+    box-shadow: none !important;
+    font-family: var(--btd-font-text);
+    transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.14s ease;
+  }
+
+  .kpi-val, td, .num, .tabular {
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Volcano / Light theme elevated to true Apple DESIGN.md Gallery Vitrine */
+  body.theme-volcano {
+    --bg: #f5f5f7 !important;
+    --card: #ffffff !important;
+    --card-hover: #e8e8ed !important;
+    --ln: rgba(29, 29, 31, 0.08) !important;
+    --text-main: #1d1d1f !important;
+    --text-mut: #707070 !important;
+    --text-dim: #86868b !important;
+    --accent-primary: #0071e3 !important;
+    background: #f5f5f7 !important;
+    color: #1d1d1f !important;
+  }
+  body.theme-volcano .card,
+  body.theme-volcano .panel,
+  body.theme-volcano .kpi-card {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: var(--btd-r-card) !important;
+    box-shadow: none !important;
+  }
+  body.theme-volcano .btd-v3-btn-forest {
+    background: #0071e3 !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  body.theme-volcano .btd-v3-btn-forest:hover {
+    background: #0077ed !important;
+  }
+  body.theme-volcano .btd-v3-btn-ghost {
+    background: #e8e8ed !important;
+    color: #1d1d1f !important;
+    border: none !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     2. WELCOME PAGE — ORIGINKIT VORTEX CONTAINER
+     ------------------------------------------------------------------------- */
+  #welcome-screen {
+    background: #0B1415 !important;
+    overflow: hidden !important;
+  }
+  #btd-vortex-host {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: auto;
+    overflow: hidden;
+  }
+  #btd-vortex-host canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  #welcome-screen > *:not(#btd-vortex-host):not(#btd-welcome-canvas) {
+    position: relative;
+    z-index: 2;
+  }
+  /* Subtle readability veil behind welcome text without killing the vortex */
+  #welcome-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 52%, rgba(11, 20, 21, 0.10) 0%, rgba(11, 20, 21, 0.62) 82%);
+  }
+
+  /* -------------------------------------------------------------------------
+     3. BTD STRENGTH STUDIO — "APP WITHIN AN APP" (INSPIRED BY SCREENSHOT + APPLE DESIGN.MD)
+     ------------------------------------------------------------------------- */
+  #btd-strength-studio {
+    --st-bg: #f5f5f7;
+    --st-card: #ffffff;
+    --st-ash: #e8e8ed;
+    --st-ink: #1d1d1f;
+    --st-mut: #707070;
+    --st-slate: #86868b;
+    --st-coral: #E86A3E;
+    --st-coral-ink: #ffffff;
+    --st-dark: #141416;
+    --st-line: rgba(29, 29, 31, 0.08);
+
+    position: relative;
+    background: var(--st-bg);
+    color: var(--st-ink);
+    border-radius: 32px;
+    padding: 24px 22px 104px;
+    font-family: var(--btd-font-text);
+    min-height: 640px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  /* Respect NASA dark mode gracefully inside Strength Studio hub */
+  body.theme-nasa #btd-strength-studio {
+    --st-bg: #0E1116;
+    --st-card: #161B22;
+    --st-ash: #21262D;
+    --st-ink: #F0F6FC;
+    --st-mut: #8B949E;
+    --st-slate: #6E7681;
+    --st-dark: #06080B;
+    --st-line: rgba(240, 246, 252, 0.08);
+  }
+
+  #btd-strength-studio.st-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    border-radius: 0;
+    margin: 0;
+    overflow-y: auto;
+    padding: max(20px, env(safe-area-inset-top)) 20px 116px;
+  }
+
+  .st-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  /* Header Bar */
+  .st-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .st-user-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .st-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--st-dark);
+    color: #F4F3EE;
+    display: grid;
+    place-items: center;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .st-greet-sub {
+    font-size: 12px;
+    color: var(--st-slate);
+    line-height: 1.25;
+  }
+  .st-greet-name {
+    font-family: var(--btd-font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--st-ink);
+  }
+  .st-icon-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .st-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px !important;
+    border: none;
+    background: var(--st-card);
+    color: var(--st-ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .st-icon-btn:hover {
+    background: var(--st-ash);
+  }
+
+  /* Hero Metric (inspired by Screen 1: giant 1,240 steps + dotted progress bar) */
+  .st-hero-card {
+    background: var(--st-card);
+    border-radius: 28px;
+    padding: 24px 24px 20px;
+    margin-bottom: 18px;
+  }
+  .st-hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .st-hero-num {
+    font-family: var(--btd-font-display);
+    font-size: clamp(46px, 7vw, 68px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--st-ink);
+  }
+  .st-hero-lbl {
+    font-size: 14px;
+    color: var(--st-mut);
+    margin-top: 4px;
+  }
+  .st-dot-meter {
+    display: grid;
+    grid-template-columns: repeat(36, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .st-dot-cell {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--st-ash);
+  }
+  .st-dot-cell.on {
+    background: var(--st-coral);
+  }
+  .st-meter-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--st-slate);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Training Split Header + 3-Tile Bento Grid (Screen 1 exact signature!) */
+  .st-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 2px 12px;
+  }
+  .st-sec-title {
+    font-family: var(--btd-font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--st-ink);
+    margin: 0;
+  }
+  .st-sec-sub {
+    font-size: 12.5px;
+    color: var(--st-slate);
+    margin-top: 2px;
+  }
+  .st-split-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px !important;
+    border: 1px solid var(--st-line);
+    background: var(--st-card);
+    color: var(--st-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .st-split-pill:hover {
+    background: var(--st-ash);
+  }
+
+  .st-bento-3 {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.9fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 600px) {
+    .st-bento-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  }
+  .st-bento-tile {
+    border-radius: 24px;
+    padding: 18px 16px;
+    min-height: 124px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.16s ease;
+  }
+  .st-bento-tile:active { transform: scale(0.98); }
+  .st-bento-dark {
+    background: #18181b;
+    color: #ffffff;
+  }
+  .st-bento-coral {
+    background: var(--st-coral);
+    color: #ffffff;
+  }
+  .st-bento-outline {
+    background: var(--st-card);
+    color: var(--st-ink);
+    border: 1px solid var(--st-line);
+  }
+  .st-tile-val {
+    font-family: var(--btd-font-display);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-tile-lbl {
+    font-size: 12px;
+    opacity: 0.78;
+    margin-top: 3px;
+  }
+
+  /* Quick Start Active Plan Card */
+  .st-plan-card {
+    background: var(--st-card);
+    border-radius: 28px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .st-plan-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .st-plan-chips::-webkit-scrollbar { display: none; }
+  .st-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 999px !important;
+    border: none;
+    background: var(--st-ash);
+    color: var(--st-ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .st-chip.active {
+    background: var(--st-ink);
+    color: var(--st-bg);
+  }
+
+  .st-ex-preview-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--st-line);
+  }
+  .st-ex-preview-row:last-child { border-bottom: none; }
+  .st-ex-thumb {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #141416;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .st-cta-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .st-btn-primary {
+    flex: 1;
+    min-width: 210px;
+    padding: 15px 24px;
+    border-radius: 980px !important;
+    border: none;
+    background: var(--st-ink);
+    color: var(--st-bg);
+    font-family: var(--btd-font-display);
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .st-btn-primary:hover { opacity: 0.92; }
+  .st-btn-coral {
+    background: var(--st-coral) !important;
+    color: #ffffff !important;
+  }
+  .st-btn-ghost {
+    padding: 13px 18px;
+    border-radius: 980px !important;
+    border: none;
+    background: var(--st-ash);
+    color: var(--st-ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Progress / Calories Bar (Screen 1 bottom strip) */
+  .st-cal-strip {
+    background: var(--st-card);
+    border-radius: 24px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .st-cal-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--st-ash);
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .st-cal-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--st-coral);
+    transition: width 0.35s ease;
+  }
+
+  /* Floating Dark Pill Dock + Coral Circular FAB (Screen 1 exact signature!) */
+  .st-floating-dock-wrap {
+    position: sticky;
+    bottom: 14px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    pointer-events: none;
+  }
+  #btd-strength-studio.st-fullscreen .st-floating-dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .st-pill-dock {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #141416;
+    padding: 6px;
+    border-radius: 980px;
+  }
+  .st-dock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 980px !important;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .st-dock-btn.active {
+    background: #ffffff;
+    color: #141416;
+  }
+  .st-fab-plus {
+    pointer-events: auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px !important;
+    border: none;
+    background: var(--st-coral);
+    color: #ffffff;
+    font-size: 24px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .st-fab-plus:hover { filter: brightness(1.06); transform: scale(1.04); }
+
+  /* Exercise Library Grid (MoveKit 697) */
+  .st-search-inp {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 980px !important;
+    border: none;
+    background: var(--st-card);
+    color: var(--st-ink);
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .st-lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .st-lib-card {
+    background: var(--st-card);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .st-lib-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #121215;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .st-lib-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .st-lib-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(20, 20, 22, 0.78);
+    color: #ffffff;
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+  }
+  .st-lib-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .st-lib-title {
+    font-family: var(--btd-font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--st-ink);
+  }
+  .st-lib-meta {
+    font-size: 12px;
+    color: var(--st-mut);
+  }
+
+  /* Plan Builder Row */
+  .st-builder-row {
+    background: var(--st-bg);
+    border-radius: 22px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .st-num-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .st-mini-field label {
+    display: block;
+    font-size: 11px;
+    color: var(--st-slate);
+    margin-bottom: 4px;
+  }
+  .st-mini-field input, .st-mini-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 12px !important;
+    border: none;
+    background: var(--st-card);
+    color: var(--st-ink);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* -------------------------------------------------------------------------
+     4. FULL-SCREEN DARK ACTIVE WORKOUT PLAYER (SCREEN 2 OF SCREENSHOT)
+     ------------------------------------------------------------------------- */
+  #btd-active-player {
+    position: fixed;
+    inset: 0;
+    z-index: 9992;
+    background: #08080A;
+    color: #FFFFFF;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--btd-font-text);
+    overflow-y: auto;
+  }
+  #btd-active-player.open { display: flex; }
+
+  .ap-inner {
+    width: 100%;
+    max-width: 540px;
+    min-height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(18px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  }
+  .ap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ap-top-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ap-ex-title-wrap {
+    text-align: center;
+    min-width: 0;
+  }
+  .ap-ex-name {
+    font-family: var(--btd-font-display);
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ap-ex-step {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cinematic spotlight media container */
+  .ap-media-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 310px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #101013;
+    margin-bottom: 14px;
+  }
+  .ap-media-stage video, .ap-media-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ap-media-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(8,8,10,0.22) 0%, rgba(8,8,10,0) 35%, rgba(8,8,10,0.88) 100%);
+  }
+  .ap-media-pills {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ap-mini-pill {
+    padding: 5px 11px;
+    border-radius: 999px !important;
+    background: rgba(20, 20, 24, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 11.5px;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  /* Giant Rep Display (exact visual match to Screen 2: "10 of 20 reps") */
+  .ap-counter-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 10px;
+  }
+  .ap-rep-tap {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ap-rep-giant {
+    font-family: var(--btd-font-display);
+    font-size: clamp(72px, 18vw, 108px);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .ap-rep-of {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.56);
+    font-variant-numeric: tabular-nums;
+  }
+  .ap-step-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .ap-round-sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .ap-round-sm:active { transform: scale(0.94); }
+
+  /* Weight & Set Strip */
+  .ap-load-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .ap-kg-inp {
+    width: 74px !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: #141418 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Waveform Visualizer (Screen 2 exact signature!) */
+  .ap-wave-box {
+    width: 100%;
+    height: 76px;
+    margin: 6px 0 14px;
+  }
+  .ap-wave-box canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Rest Timer Banner */
+  .ap-rest-banner {
+    display: none;
+    background: rgba(232, 106, 62, 0.16);
+    border: 1px solid rgba(232, 106, 62, 0.48);
+    border-radius: 22px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ap-rest-banner.show { display: flex; }
+
+  /* Bottom Controls (Screen 2 exact signature: circular Stop + big White Pause/Timer pill + Next Set pill) */
+  .ap-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .ap-stop-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #18181C;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ap-white-pill {
+    flex: 1;
+    height: 56px;
+    padding: 0 20px;
+    border-radius: 980px !important;
+    border: none;
+    background: #ffffff;
+    color: #08080A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--btd-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .ap-next-btn {
+    height: 56px;
+    padding: 0 20px;
+    border-radius: 980px !important;
+    border: none;
+    background: #E86A3E;
+    color: #ffffff;
+    font-family: var(--btd-font-display);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* -------------------------------------------------------------------------
+     5. WORKOUT COMPLETE SUMMARY SCREEN (SCREEN 3 OF SCREENSHOT)
+     ------------------------------------------------------------------------- */
+  #btd-workout-complete {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    display: none;
+    overflow-y: auto;
+    font-family: var(--btd-font-text);
+  }
+  #btd-workout-complete.open { display: block; }
+
+  .wc-shell {
+    max-width: 520px;
+    min-height: 100%;
+    margin: 0 auto;
+    background: #f5f5f7;
+    display: flex;
+    flex-direction: column;
+  }
+  .wc-coral-hero {
+    background: #E86A3E;
+    color: #141416;
+    padding: max(22px, env(safe-area-inset-top)) 22px 26px;
+    border-radius: 0 0 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wc-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .wc-hero-giant {
+    font-family: var(--btd-font-display);
+    font-size: clamp(64px, 16vw, 88px);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .wc-body {
+    padding: 24px 22px max(28px, env(safe-area-inset-bottom));
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .wc-hr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .wc-hr-val {
+    font-family: var(--btd-font-display);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .wc-stats-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(29, 29, 31, 0.08);
+    border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+  }
+  .wc-stat-v {
+    font-family: var(--btd-font-display);
+    font-size: 19px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .wc-stat-l {
+    font-size: 11.5px;
+    color: #707070;
+    margin-top: 2px;
+  }
+  .wc-done-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 980px !important;
+    border: none;
+    background: #141416;
+    color: #ffffff;
+    font-family: var(--btd-font-display);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* MoveKit Exercise Detail Modal */
+  #btd-mk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(8, 8, 10, 0.72);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #btd-mk-modal.open { display: flex; }
+  .mk-modal-card {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #1d1d1f;
+    border-radius: 28px;
+    padding: 20px;
+  }
+  body.theme-nasa .mk-modal-card {
+    background: #161B22;
+    color: #F0F6FC;
+  }
+</style>
+
+<script>
+(function() {
+  if (window.__btdV11Booted) return;
+  window.__btdV11Booted = true;
+
+  /* =========================================================================
+     MODULE A: ORIGINKIT TORNADO / VORTEX (THREE.JS) NA WELCOME PAGE
+     Kolorystyka dostosowana do BTD Performance OS (Forest Obsidian + Piasek + Koral)
+     ========================================================================= */
+  let threeModPromise = null;
+  function getThreeV11() {
+    if (!threeModPromise) {
+      threeModPromise = import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js').catch(() => null);
+    }
+    return threeModPromise;
+  }
+
+  function getVortexPalette() {
+    if (document.body.classList.contains('theme-nasa')) {
+      return { background: '#0B0F14', lineColor: '#CBD5E1', dotColor: '#F0F6FC', cometColor: '#E86A3E' };
+    }
+    if (document.body.classList.contains('theme-volcano')) {
+      return { background: '#0B1415', lineColor: '#D4B297', dotColor: '#F4F3EE', cometColor: '#0071E3' };
+    }
+    // Domyślny BTD Performance OS: Głęboki Forest Obsidian + Piaskowy Beż + Krem + Koral
+    return { background: '#0B1415', lineColor: '#D4B297', dotColor: '#F4F3EE', cometColor: '#E86A3E' };
+  }
+
+  function createOriginkitVortex(THREE, canvas, container, userCfg) {
+    const TAU = Math.PI * 2;
+    const PX_PER_WORLD = 60;
+    const CURVE_SAMPLES = 1024;
+    const isMob = window.innerWidth < 768;
+    const STRAND_SEGMENTS = isMob ? 220 : 400;
+    const WOBBLE = 0.008;
+    const FADE_ZONE = 0.15;
+    const FORM_HEIGHT = 10;
+    const BASE_ZOOM = 67;
+    const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+    const fovForZoom = z => clamp(2 * BASE_ZOOM - z, 1, 175);
+
+    const RIPPLE_RADIUS = 2, RIPPLE_STRENGTH = 0.5, RIPPLE_SPRING = 50, RIPPLE_DAMPING = 9;
+    const SCALE_SPRING = 65, SCALE_DAMPING = 11, SCALE_PEAK = 1.8;
+    const WAVE_SPEED = 5, WAVE_WIDTH = 1.2, WAVE_DECAY = 0.8, WAVE_LIFE = 2.5, WAVE_STRENGTH = 0.04, MAX_WAVES = 16;
+    const RUN_LOW = 0.03, RUN_HIGH = 0.95, RUN_FADE = 0.1;
+    const HIT_RADIUS = 0.8, HIT_BOOST = 1.6, HIT_BOOST_TIME = 0.4, HIT_FLASH = 6, HIT_FADE = 0.6, HIT_POP = 1.3, HIT_RESPAWN = 8;
+    const STRAND_HZ = 1 / 30;
+    const ENTRANCE = { strandStart: 0, strandEnd: 2, dotStart: 1.2, dotEnd: 3, cometStart: 3, cometEnd: 5 };
+    const REPEL_MAX_NDC = 0.45;
+
+    function ramp(now, from, to) {
+      if (now <= from) return 0;
+      if (now >= to) return 1;
+      const t = (now - from) / (to - from);
+      return 1 - (1 - t) * (1 - t) * (1 - t);
+    }
+
+    function monotone(points) {
+      const n = points.length, slope = [];
+      for (let i = 0; i < n - 1; i++) slope[i] = (points[i + 1][1] - points[i][1]) / (points[i + 1][0] - points[i][0]);
+      const m = [slope[0]];
+      for (let i = 1; i < n - 1; i++) m[i] = slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
+      m[n - 1] = slope[n - 2];
+      for (let i = 0; i < n - 1; i++) {
+        if (Math.abs(slope[i]) < 1e-12) { m[i] = m[i + 1] = 0; continue; }
+        const a = m[i] / slope[i], b = m[i + 1] / slope[i], s = a * a + b * b;
+        if (s > 9) { const k = 3 / Math.sqrt(s); m[i] = k * a * slope[i]; m[i + 1] = k * b * slope[i]; }
+      }
+      return x => {
+        if (x <= points[0][0]) return points[0][1];
+        if (x >= points[n - 1][0]) return points[n - 1][1];
+        let i = 0;
+        while (i < n - 2 && points[i + 1][0] < x) i++;
+        const h = points[i + 1][0] - points[i][0], t = (x - points[i][0]) / h, t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * points[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * points[i + 1][1] + (t3 - t2) * h * m[i + 1];
+      };
+    }
+
+    function bake(fn) {
+      const table = new Float32Array(CURVE_SAMPLES);
+      for (let i = 0; i < CURVE_SAMPLES; i++) table[i] = fn(i / (CURVE_SAMPLES - 1));
+      return table;
+    }
+
+    function sample(table, t) {
+      if (t <= 0) return table[0];
+      const last = table.length - 1;
+      if (t >= 1) return table[last];
+      const x = t * last, i = x | 0;
+      return table[i] + (table[i + 1] - table[i]) * (x - i);
+    }
+
+    const cfg = Object.assign({
+      floorRadius: 1305 / PX_PER_WORLD,
+      waistRadius: 52 / PX_PER_WORLD,
+      crownRadius: 180 / PX_PER_WORLD,
+      waistAt: 1 - 77 / 100,
+      twist: 2,
+      zoom: 79,
+      flowDir: 1,
+      flowSpeed: 0.06,
+      lineCount: isMob ? 130 : 240,
+      lineColor: '#D4B297',
+      lineGlow: 0.95,
+      showDots: true,
+      dotCount: isMob ? 3000 : 8000,
+      dotSize: 20 / 1000,
+      dotColor: '#F4F3EE',
+      dotGlow: 4.0,
+      dotFlicker: 1.0,
+      showComets: true,
+      cometCount: isMob ? 7 : 10,
+      cometSpeed: (6 / 10) * 0.15,
+      cometColor: '#E86A3E',
+      cometGlow: 0.72,
+      cometTail: 19,
+      cometDelay: 8,
+      collideForce: 0.6,
+      hoverRepel: true,
+      repelRadius: 60,
+      repelStrength: 10,
+      running: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    }, userCfg || {});
+
+    const w = clamp(cfg.waistAt, 0.08, 0.92), floor = cfg.floorRadius, crown = cfg.crownRadius, turn = cfg.twist * TAU;
+    const radiusLUT = bake(monotone([
+      [0, floor], [0.24 * w, floor * 0.667], [0.5 * w, floor * 0.3], [0.76 * w, floor * 0.08],
+      [w, cfg.waistRadius], [w + 0.3 * (1 - w), crown * 0.2], [w + 0.6 * (1 - w), crown * 0.44], [1, crown]
+    ]));
+    const heightLUT = bake(monotone([
+      [0, 0], [0.1, 0.2], [0.2, 0.8], [0.35, 2], [0.5, FORM_HEIGHT * 0.38], [0.75, FORM_HEIGHT * 0.7], [1, FORM_HEIGHT]
+    ]));
+    const angleLUT = bake(monotone([
+      [0, 0], [0.15, 0.15 * turn], [0.25, 0.25 * turn], [0.45, 0.55 * turn], [0.6, 0.7 * turn], [0.8, 0.88 * turn], [1, turn]
+    ]));
+
+    function writePoint(out, at, s, lane, fl, wobble, phase, time) {
+      const r = sample(radiusLUT, s), y = sample(heightLUT, s), a = sample(angleLUT, s) + lane + fl;
+      const rr = r + Math.sin(s * 25 + phase + time * 0.3) * wobble * r;
+      out[at] = Math.cos(a) * rr;
+      out[at + 1] = y;
+      out[at + 2] = Math.sin(a) * rr;
+    }
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.toneMapping = THREE.ReinhardToneMapping;
+    renderer.toneMappingExposure = 1.25;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(fovForZoom(cfg.zoom), 1, 0.1, 500);
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const repelUniforms = {
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uAspect: { value: 1 },
+      uRadius: { value: 0.2 },
+      uStrength: { value: 0 }
+    };
+    const withRepel = mat => {
+      mat.onBeforeCompile = shader => {
+        shader.uniforms.uMouse = repelUniforms.uMouse;
+        shader.uniforms.uAspect = repelUniforms.uAspect;
+        shader.uniforms.uRadius = repelUniforms.uRadius;
+        shader.uniforms.uStrength = repelUniforms.uStrength;
+        shader.vertexShader = shader.vertexShader
+          .replace('void main() {', 'uniform vec2 uMouse;\nuniform float uAspect;\nuniform float uRadius;\nuniform float uStrength;\nvoid main() {')
+          .replace('#include <fog_vertex>', `
+            #include <fog_vertex>
+            if (uStrength > 0.0 && uRadius > 0.0 && gl_Position.w > 0.0) {
+              vec2 ndc = gl_Position.xy / gl_Position.w;
+              vec2 off = ndc - uMouse;
+              float dist = length(off * vec2(uAspect, 1.0));
+              float f = uStrength * exp(-(dist * dist) / (2.0 * uRadius * uRadius));
+              float m = length(off);
+              if (m > 1e-4) {
+                ndc += (off / m) * f;
+                gl_Position.xy = ndc * gl_Position.w;
+              }
+            }
+          `);
+      };
+      return mat;
+    };
+
+    const disposables = [];
+    const track = x => { disposables.push(x); return x; };
+
+    const tint = {
+      strand: new THREE.Color(cfg.lineColor),
+      dot: new THREE.Color(cfg.dotColor),
+      comet: new THREE.Color(cfg.cometColor)
+    };
+
+    function blob(size, stops) {
+      const c = document.createElement('canvas'); c.width = c.height = size;
+      const g2 = c.getContext('2d');
+      if (g2) {
+        const g = g2.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        stops.forEach(([at, col]) => g.addColorStop(at, col));
+        g2.fillStyle = g; g2.fillRect(0, 0, size, size);
+      }
+      const tex = new THREE.Texture(c); tex.needsUpdate = true; return tex;
+    }
+
+    // Strands
+    const count = Math.max(3, Math.round(cfg.lineCount));
+    const segs = STRAND_SEGMENTS - 1;
+    const strandPos = new Float32Array(count * segs * 2 * 3);
+    const strandCol = new Float32Array(count * segs * 2 * 3);
+    const strandGeo = track(new THREE.BufferGeometry());
+    strandGeo.setAttribute('position', new THREE.BufferAttribute(strandPos, 3).setUsage(THREE.DynamicDrawUsage));
+    strandGeo.setAttribute('color', new THREE.BufferAttribute(strandCol, 3).setUsage(THREE.DynamicDrawUsage));
+    const strandMat = track(withRepel(new THREE.LineBasicMaterial({
+      vertexColors: true, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false
+    })));
+    const strandLines = new THREE.LineSegments(strandGeo, strandMat);
+    strandLines.frustumCulled = false;
+    group.add(strandLines);
+
+    const strands = [];
+    for (let i = 0; i < count; i++) {
+      strands.push({
+        lane: (i / count) * TAU,
+        speed: 0.95 + Math.random() * 0.1,
+        pulse: Math.random() * TAU,
+        wobblePhase: Math.random() * TAU,
+        from: 0, to: 1, bright: 0.5,
+        offset: i * segs * 2 * 3,
+        pts: new Float32Array(STRAND_SEGMENTS * 3),
+        cols: new Float32Array(STRAND_SEGMENTS * 3)
+      });
+    }
+
+    // Dots
+    const dotCount = cfg.showDots ? Math.max(0, Math.round(cfg.dotCount)) : 0;
+    const dotList = [];
+    for (let i = 0; i < dotCount; i++) {
+      const s = Math.random() < 0.5 ? 0.2 + Math.random() * 0.4 : 0.05 + Math.random() * 0.9;
+      const stIdx = Math.floor(Math.random() * strands.length);
+      dotList.push({
+        s, lane: strands[stIdx].lane, strand: stIdx,
+        pulse: Math.random() * TAU,
+        flickerRate: 0.15 + Math.random() * 4.5,
+        bright: 0.04 + Math.pow(Math.random(), 1.5) * 0.96
+      });
+    }
+    const dotHome = new Float32Array(dotCount * 3);
+    const dotShift = new Float32Array(dotCount * 3);
+    const dotVel = new Float32Array(dotCount * 3);
+    const dotScale = new Float32Array(dotCount).fill(1);
+    const dotScaleVel = new Float32Array(dotCount);
+    const dotHitAt = new Float32Array(dotCount);
+    const dotFlash = new Float32Array(dotCount);
+    const dotAlive = new Float32Array(dotCount).fill(1);
+    const dotColors = new Float32Array(dotCount * 3);
+    let rippleAwake = false;
+
+    let dotMesh = null;
+    if (dotCount > 0) {
+      const dotGeo = track(new THREE.PlaneGeometry(1, 1));
+      const dotMat = track(withRepel(new THREE.MeshBasicMaterial({
+        color: 0xffffff, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+      dotMesh = new THREE.InstancedMesh(dotGeo, dotMat, dotCount);
+      dotMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      dotMesh.instanceColor = new THREE.InstancedBufferAttribute(dotColors, 3);
+      dotMesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      dotMesh.frustumCulled = false;
+      group.add(dotMesh);
+    }
+
+    // Waves & Comets
+    const waves = Array.from({ length: MAX_WAVES }, () => ({ active: false, x: 0, y: 0, z: 0, at: 0, amp: 1 }));
+    let wavesAwake = false;
+    const cometTex = track(blob(32, [
+      [0, 'rgba(255,255,255,0.92)'], [0.3, 'rgba(232,106,62,0.45)'],
+      [0.7, 'rgba(212,178,151,0.10)'], [1, 'rgba(0,0,0,0)']
+    ]));
+    const cometTotal = cfg.showComets ? Math.max(0, Math.round(cfg.cometCount)) : 0;
+    const tailLen = Math.max(2, Math.round(cfg.cometTail));
+    const cometList = [];
+    for (let i = 0; i < cometTotal; i++) {
+      const trail = new Float32Array(tailLen * 3), trailCol = new Float32Array(tailLen * 3);
+      const geo = track(new THREE.BufferGeometry());
+      geo.setAttribute('position', new THREE.BufferAttribute(trail, 3).setUsage(THREE.DynamicDrawUsage));
+      geo.setAttribute('color', new THREE.BufferAttribute(trailCol, 3).setUsage(THREE.DynamicDrawUsage));
+      const lineMat = track(withRepel(new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+      const line = new THREE.Line(geo, lineMat); line.frustumCulled = false;
+      const headMat = track(new THREE.SpriteMaterial({
+        map: cometTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false,
+        color: new THREE.Color(tint.comet.r * 1.2, tint.comet.g * 1.2, tint.comet.b * 1.2)
+      }));
+      const head = new THREE.Sprite(headMat); head.scale.set(0.35, 0.35, 1);
+      group.add(line); group.add(head);
+      const home = strands[Math.floor(Math.random() * strands.length)];
+      const spd = cfg.cometSpeed * (0.7 + Math.random() * 0.6);
+      cometList.push({
+        bright: 0.7 + Math.random() * 0.3, lane: home.lane, speed: spd, pulse: home.speed,
+        wobblePhase: home.wobblePhase, base: spd, boost: 0, boostMul: 1, racing: false, s: 0,
+        idle: 0, idleFor: 0.4 + (i / Math.max(1, cometTotal)) * cfg.cometDelay,
+        trail, trailCol, geo, line, head
+      });
+    }
+
+    const distance = FORM_HEIGHT / 2 / Math.tan((BASE_ZOOM * Math.PI) / 180 / 2);
+    const viewDir = new THREE.Vector3(3.4, -0.6, 10).normalize();
+    const lookTarget = new THREE.Vector3(0, FORM_HEIGHT / 2, 0);
+    camera.position.copy(lookTarget).addScaledVector(viewDir, distance);
+    camera.lookAt(lookTarget);
+
+    let viewHeight = 1;
+    function resize() {
+      const rw = container.clientWidth || window.innerWidth || 1;
+      const rh = container.clientHeight || window.innerHeight || 1;
+      viewHeight = rh;
+      renderer.setSize(rw, rh, false);
+      camera.aspect = rw / rh;
+      camera.updateProjectionMatrix();
+      repelUniforms.uAspect.value = rw / rh;
+      repelUniforms.uRadius.value = clamp(cfg.repelRadius / (rh / 2), 0.01, 3);
+      if (!cfg.running) renderer.render(scene, camera);
+    }
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
+    resize();
+
+    let repelTarget = 0;
+    const onMove = e => {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      repelUniforms.uMouse.value.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -(((e.clientY - rect.top) / rect.height) * 2 - 1));
+      repelTarget = cfg.hoverRepel && cfg.running ? clamp(cfg.repelStrength / 100, 0, 1) * REPEL_MAX_NDC : 0;
+    };
+    const onLeave = () => { repelTarget = 0; };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    container.addEventListener('pointerleave', onLeave);
+
+    function addWave(x, y, z, at, amp) {
+      wavesAwake = true;
+      let slot = 0, oldest = Infinity;
+      for (let i = 0; i < MAX_WAVES; i++) {
+        if (!waves[i].active) { slot = i; break; }
+        if (waves[i].at < oldest) { oldest = waves[i].at; slot = i; }
+      }
+      waves[slot] = { active: true, x, y, z, at, amp };
+    }
+
+    function waveAt(x, y, z, now, out, at, radius) {
+      let ox = 0, oy = 0, oz = 0, any = false;
+      for (let i = 0; i < MAX_WAVES; i++) {
+        const wv = waves[i];
+        if (!wv.active) continue;
+        const age = now - wv.at;
+        if (age > WAVE_LIFE) { wv.active = false; continue; }
+        any = true;
+        const dx = x - wv.x, dy = y - wv.y, dz = z - wv.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d < 0.001 || d > radius * 1.5) continue;
+        const front = Math.abs(d - WAVE_SPEED * age);
+        if (front > WAVE_WIDTH) continue;
+        const shell = Math.cos(((front / WAVE_WIDTH) * Math.PI) / 2);
+        const fade = Math.exp(-age / WAVE_DECAY);
+        const push = RIPPLE_STRENGTH * wv.amp * WAVE_STRENGTH * shell * fade * (1 / Math.max(d, 0.3));
+        ox += (dx / d) * push; oy += (dy / d) * push; oz += (dz / d) * push;
+      }
+      if (!any) wavesAwake = false;
+      out[at] += ox; out[at + 1] += oy; out[at + 2] += oz;
+    }
+
+    function burstAt(i, now, force) {
+      rippleAwake = true;
+      const x = dotHome[i * 3], y = dotHome[i * 3 + 1], z = dotHome[i * 3 + 2];
+      addWave(x, y, z, now, force);
+      const maxSq = RIPPLE_RADIUS * RIPPLE_RADIUS;
+      for (let j = 0; j < dotCount; j++) {
+        const dx = dotHome[j * 3] - x, dy = dotHome[j * 3 + 1] - y, dz = dotHome[j * 3 + 2] - z;
+        const sq = dx * dx + dy * dy + dz * dz;
+        if (sq > maxSq || sq < 1e-4) continue;
+        const d = Math.sqrt(sq), f = 1 - d / RIPPLE_RADIUS;
+        const push = (RIPPLE_STRENGTH * force * f * f) / Math.max(d, 0.1);
+        dotVel[j * 3] += dx * push; dotVel[j * 3 + 1] += dy * push; dotVel[j * 3 + 2] += dz * push;
+        const swell = 1 + (SCALE_PEAK - 1) * force * f * f;
+        if (swell > dotScale[j]) { dotScale[j] = swell; dotScaleVel[j] = 0; }
+      }
+    }
+
+    function settle(dt) {
+      let moving = false;
+      for (let i = 0; i < dotCount; i++) {
+        const at = i * 3;
+        for (let k = 0; k < 3; k++) {
+          const a = -RIPPLE_SPRING * dotShift[at + k] - RIPPLE_DAMPING * dotVel[at + k];
+          dotVel[at + k] += a * dt; dotShift[at + k] += dotVel[at + k] * dt;
+        }
+        const restSq = dotShift[at] ** 2 + dotShift[at + 1] ** 2 + dotShift[at + 2] ** 2;
+        const velSq = dotVel[at] ** 2 + dotVel[at + 1] ** 2 + dotVel[at + 2] ** 2;
+        if (restSq < 1e-8 && velSq < 1e-8) {
+          dotShift[at] = dotShift[at + 1] = dotShift[at + 2] = 0;
+          dotVel[at] = dotVel[at + 1] = dotVel[at + 2] = 0;
+        } else moving = true;
+        const sa = -SCALE_SPRING * (dotScale[i] - 1) - SCALE_DAMPING * dotScaleVel[i];
+        dotScaleVel[i] += sa * dt; dotScale[i] += dotScaleVel[i] * dt;
+        if (Math.abs(dotScale[i] - 1) < 0.001 && Math.abs(dotScaleVel[i]) < 0.001) { dotScale[i] = 1; dotScaleVel[i] = 0; }
+        else moving = true;
+      }
+      if (!moving) rippleAwake = false;
+    }
+
+    const dummy = new THREE.Matrix4();
+    let frame = 0, born = 0, flow = 0, strandClock = 0, tick = 0, lastTime = performance.now(), heldFrame = false, disposed = false;
+
+    function drawStrand(strand, now, entrance) {
+      const spin = flow * strand.speed, bright = strand.bright * cfg.lineGlow, lift = 0.15 + bright * 1.5;
+      const alpha = Math.min(bright * 0.5 * (0.9 + 0.1 * Math.sin(now * 0.18 + strand.pulse)), 0.7) * Math.min(entrance * 3, 1);
+      const reach = strand.from + entrance * (strand.to - strand.from), tipFade = 0.15 * (strand.to - strand.from);
+      const { pts, cols } = strand;
+      for (let i = 0; i < STRAND_SEGMENTS; i++) {
+        const u = i / (STRAND_SEGMENTS - 1), s = strand.from + u * (strand.to - strand.from), at = i * 3;
+        writePoint(pts, at, s, strand.lane, spin, WOBBLE, strand.wobblePhase, now);
+        if (wavesAwake) waveAt(pts[at], pts[at + 1], pts[at + 2], now, pts, at, RIPPLE_RADIUS);
+        let edge = 1;
+        if (u < FADE_ZONE) { const k = u / FADE_ZONE; edge = k * k; }
+        else if (u > 1 - FADE_ZONE) { const k = (1 - u) / FADE_ZONE; edge = k * k; }
+        let tip = 1;
+        if (s > reach) tip = 0;
+        else if (s > reach - tipFade) { tip = (reach - s) / tipFade; tip *= tip; }
+        const v = edge * lift * tip * alpha;
+        cols[at] = tint.strand.r * v; cols[at + 1] = tint.strand.g * v; cols[at + 2] = tint.strand.b * v;
+      }
+      let wi = strand.offset;
+      for (let i = 0; i < STRAND_SEGMENTS - 1; i++) {
+        const a = i * 3, b = (i + 1) * 3;
+        strandPos[wi] = pts[a]; strandPos[wi + 1] = pts[a + 1]; strandPos[wi + 2] = pts[a + 2];
+        strandCol[wi] = cols[a]; strandCol[wi + 1] = cols[a + 1]; strandCol[wi + 2] = cols[a + 2];
+        wi += 3;
+        strandPos[wi] = pts[b]; strandPos[wi + 1] = pts[b + 1]; strandPos[wi + 2] = pts[b + 2];
+        strandCol[wi] = cols[b]; strandCol[wi + 1] = cols[b + 1]; strandCol[wi + 2] = cols[b + 2];
+        wi += 3;
+      }
+    }
+
+    function driveComet(comet, now, dt, entrance) {
+      const tLen = comet.trail.length / 3;
+      if (!comet.racing) {
+        comet.head.material.opacity = 0;
+        if (entrance < 0.3) return;
+        comet.idle += dt;
+        if (comet.idle > comet.idleFor) {
+          comet.racing = true;
+          comet.s = cfg.flowDir < 0 ? RUN_HIGH : RUN_LOW;
+          comet.base = cfg.cometSpeed * (0.7 + Math.random() * 0.6);
+          comet.speed = comet.base; comet.boost = 0; comet.boostMul = 1;
+          const home = strands[Math.floor(Math.random() * strands.length)];
+          comet.lane = home.lane; comet.pulse = home.speed; comet.wobblePhase = home.wobblePhase;
+        }
+        return;
+      }
+      if (comet.boost > 0) {
+        comet.boost -= dt;
+        if (comet.boost <= 0) { comet.boost = 0; comet.boostMul = 1; }
+        else comet.boostMul = 1 + (HIT_BOOST - 1) * (comet.boost / HIT_BOOST_TIME);
+        comet.speed = comet.base * comet.boostMul;
+      }
+      comet.s += dt * comet.speed * cfg.flowDir;
+      if (cfg.flowDir < 0 ? comet.s < RUN_LOW : comet.s > RUN_HIGH) {
+        comet.racing = false; comet.idle = 0; comet.idleFor = cfg.cometDelay * (0.6 + Math.random() * 0.8);
+        comet.trailCol.fill(0); comet.geo.attributes.color.needsUpdate = true; comet.head.material.opacity = 0;
+        return;
+      }
+      const spin = flow * comet.pulse;
+      const ends = clamp((comet.s - RUN_LOW) / RUN_FADE, 0, 1) * clamp((RUN_HIGH - comet.s) / RUN_FADE, 0, 1);
+      for (let i = 0; i < tLen; i++) {
+        const s = clamp(comet.s - i * 0.005 * cfg.flowDir, 0.005, 0.995), at = i * 3;
+        writePoint(comet.trail, at, s, comet.lane, spin, WOBBLE, comet.wobblePhase, now);
+        const along = Math.pow(1 - i / tLen, 2), v = comet.bright * cfg.cometGlow * along * ends;
+        const hot = entrance * (i < 3 ? 1.3 : 1);
+        comet.trailCol[at] = tint.comet.r * v * hot;
+        comet.trailCol[at + 1] = tint.comet.g * v * hot;
+        comet.trailCol[at + 2] = tint.comet.b * v * hot;
+      }
+      comet.head.position.set(comet.trail[0], comet.trail[1], comet.trail[2]);
+      const swell = comet.boost > 0 ? 1 + (comet.boostMul - 1) * 0.8 : 1;
+      comet.head.material.opacity = ends * 0.35 * entrance * swell;
+      comet.head.scale.set(0.35 * swell, 0.35 * swell, 1);
+      comet.geo.attributes.position.needsUpdate = true;
+      comet.geo.attributes.color.needsUpdate = true;
+    }
+
+    function collide(now) {
+      const force = cfg.collideForce;
+      if (force <= 0) return;
+      const hitSq = HIT_RADIUS * HIT_RADIUS;
+      for (const comet of cometList) {
+        if (!comet.racing) continue;
+        const x = comet.trail[0], y = comet.trail[1], z = comet.trail[2];
+        if (x === 0 && y === 0 && z === 0) continue;
+        for (let i = 0; i < dotCount; i += 3) {
+          const dx = dotHome[i * 3] - x, dy = dotHome[i * 3 + 1] - y, dz = dotHome[i * 3 + 2] - z;
+          if (dx * dx + dy * dy + dz * dz < hitSq && dotHitAt[i] === 0) {
+            dotHitAt[i] = 0.001; dotFlash[i] = HIT_FLASH * force; dotScale[i] = 1 + (HIT_POP - 1) * force;
+            burstAt(i, now, force);
+            comet.boost = HIT_BOOST_TIME; comet.boostMul = 1 + (HIT_BOOST - 1) * force; comet.speed = comet.base * comet.boostMul;
+          }
+        }
+      }
+    }
+
+    function step(now) {
+      if (disposed) return;
+      frame = requestAnimationFrame(step);
+      const dt = Math.min((now - lastTime) / 1000, 0.04);
+      lastTime = now;
+      if (!cfg.running) {
+        if (!heldFrame) { renderer.render(scene, camera); heldFrame = true; }
+        return;
+      }
+      heldFrame = false;
+      if (born === 0) born = now;
+      const t = (now - born) / 1000;
+      const fadeStrand = ramp(t, ENTRANCE.strandStart, ENTRANCE.strandEnd);
+      const fadeDot = ramp(t, ENTRANCE.dotStart, ENTRANCE.dotEnd);
+      const fadeComet = ramp(t, ENTRANCE.cometStart, ENTRANCE.cometEnd);
+
+      repelUniforms.uRadius.value = clamp(cfg.repelRadius / (viewHeight / 2), 0.01, 3);
+      flow += dt * cfg.flowSpeed;
+      repelUniforms.uStrength.value += (repelTarget - repelUniforms.uStrength.value) * Math.min(1, dt * 12);
+
+      strandClock += dt;
+      if (strandClock >= STRAND_HZ) {
+        strandClock -= STRAND_HZ;
+        for (const st of strands) drawStrand(st, t, fadeStrand);
+        strandGeo.attributes.position.needsUpdate = true;
+        strandGeo.attributes.color.needsUpdate = true;
+      }
+      if (rippleAwake) settle(dt);
+
+      if (dotMesh && dotCount > 0) {
+        const size = cfg.dotSize;
+        for (let i = 0; i < dotCount; i++) {
+          const dot = dotList[i], strand = strands[dot.strand] || strands[0], spin = flow * strand.speed, at = i * 3;
+          writePoint(dotHome, at, dot.s, dot.lane, spin, WOBBLE, strand.wobblePhase, t);
+          if (dotHitAt[i] > 0) {
+            dotHitAt[i] += dt;
+            const age = dotHitAt[i];
+            if (age < HIT_FADE) {
+              const k = age / HIT_FADE;
+              dotAlive[i] = (1 + (HIT_POP - 1) * (1 - k)) * (1 - k * k);
+              dotFlash[i] = HIT_FLASH * (1 - k * k) * (1 - k * k);
+            } else { dotAlive[i] = 0; dotFlash[i] = 0; }
+            if (age > HIT_RESPAWN) { dotHitAt[i] = 0; dotAlive[i] = 1; dotFlash[i] = 0; }
+          }
+          const alive = dotAlive[i], sc = size * dotScale[i] * alive;
+          dummy.makeScale(sc, sc, sc);
+          dummy.setPosition(dotHome[at] + dotShift[at], dotHome[at + 1] + dotShift[at + 1], dotHome[at + 2] + dotShift[at + 2]);
+          dotMesh.setMatrixAt(i, dummy);
+          const beat = 1 - cfg.dotFlicker + cfg.dotFlicker * (0.08 + 0.92 * Math.pow(Math.max(0, Math.sin(t * dot.flickerRate + dot.pulse)), 2.5));
+          const swollen = dotScale[i] > 1.02 ? 1 + (dotScale[i] - 1) * 0.5 : 1;
+          const v = dot.bright * beat * cfg.dotGlow * swollen * fadeDot * (1 + dotFlash[i]) * alive;
+          dotColors[at] = tint.dot.r * v; dotColors[at + 1] = tint.dot.g * v; dotColors[at + 2] = tint.dot.b * v;
+        }
+        dotMesh.instanceMatrix.needsUpdate = true;
+        if (dotMesh.instanceColor) dotMesh.instanceColor.needsUpdate = true;
+        dotMesh.material.opacity = 0.88 * fadeDot;
+      }
+
+      for (const c of cometList) driveComet(c, t, dt, fadeComet);
+      tick++;
+      if (tick % 2 === 0 && dotCount > 0) collide(t);
+      renderer.render(scene, camera);
+    }
+
+    frame = requestAnimationFrame(step);
+
+    return {
+      setPalette(pal) {
+        tint.strand.set(pal.lineColor);
+        tint.dot.set(pal.dotColor);
+        tint.comet.set(pal.cometColor);
+        cometList.forEach(c => c.head.material.color.setRGB(tint.comet.r * 1.2, tint.comet.g * 1.2, tint.comet.b * 1.2));
+      },
+      dispose() {
+        disposed = true;
+        cancelAnimationFrame(frame);
+        ro.disconnect();
+        window.removeEventListener('pointermove', onMove);
+        container.removeEventListener('pointerleave', onLeave);
+        disposables.forEach(d => d.dispose && d.dispose());
+        renderer.dispose();
+        if (renderer.forceContextLoss) renderer.forceContextLoss();
+      }
+    };
+  }
+
+  let welcomeVortexApi = null;
+  async function mountWelcomeVortex() {
+    const ws = document.getElementById('welcome-screen');
+    if (!ws) return;
+
+    const syncVisibility = async () => {
+      const hidden = ws.classList.contains('hidden') || getComputedStyle(ws).display === 'none';
+      if (hidden) {
+        if (welcomeVortexApi) { welcomeVortexApi.dispose(); welcomeVortexApi = null; }
+        return;
+      }
+      if (welcomeVortexApi) return;
+
+      const oldC = document.getElementById('btd-welcome-canvas');
+      if (oldC) oldC.style.display = 'none';
+
+      let host = document.getElementById('btd-vortex-host');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'btd-vortex-host';
+        host.innerHTML = '<canvas id="btd-vortex-canvas"></canvas>';
+        ws.prepend(host);
+      }
+      const pal = getVortexPalette();
+      host.style.background = pal.background;
+
+      const THREE = await getThreeV11();
+      if (!THREE || ws.classList.contains('hidden')) return;
+      try {
+        welcomeVortexApi = createOriginkitVortex(THREE, host.querySelector('canvas'), host, pal);
+      } catch (e) {
+        console.warn('[BTD Vortex] WebGL unavailable:', e);
+        if (oldC) oldC.style.display = 'block';
+      }
+    };
+
+    new MutationObserver(syncVisibility).observe(ws, { attributes: true, attributeFilter: ['class', 'style'] });
+    new MutationObserver(() => { if (welcomeVortexApi) welcomeVortexApi.setPalette(getVortexPalette()); })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    syncVisibility();
+  }
+
+  /* =========================================================================
+     MODULE B: MOVEKIT 697-EXERCISE POLISH DATABASE (CDN + CACHE)
+     ========================================================================= */
+  const MK_URLS = {
+    exercises: 'https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json',
+    pl: 'https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/i18n/pl.json',
+    tax: 'https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/taxonomies.json'
+  };
+
+  const MK_STATE = {
+    loaded: false,
+    loading: false,
+    exercises: [],
+    bySlug: {},
+    musclesPl: {},
+    equipmentPl: {},
+    patternsPl: {},
+    difficultiesPl: {},
+    listeners: []
+  };
+  window.BTD_MOVEKIT_DB = MK_STATE;
+
+  function loadMoveKitDB() {
+    if (MK_STATE.loaded) return Promise.resolve(MK_STATE);
+    if (MK_STATE.loading) return new Promise(res => MK_STATE.listeners.push(res));
+    MK_STATE.loading = true;
+
+    return Promise.all([
+      fetch(MK_URLS.exercises).then(r => r.json()),
+      fetch(MK_URLS.pl).then(r => r.json()),
+      fetch(MK_URLS.tax).then(r => r.json()).catch(() => ({}))
+    ]).then(([exData, plData]) => {
+      MK_STATE.musclesPl = plData.muscles || {};
+      MK_STATE.equipmentPl = plData.equipment || {};
+      MK_STATE.patternsPl = plData.movementPatterns || {};
+      MK_STATE.difficultiesPl = plData.difficulties || {};
+      const plMap = plData.exercises || {};
+
+      MK_STATE.exercises = (exData.exercises || []).map(ex => {
+        const tr = plMap[ex.slug] || {};
+        const namePl = tr.name || ex.name;
+        const primaryPl = (ex.primaryMuscles || []).map(m => MK_STATE.musclesPl[m] || m);
+        const secondaryPl = (ex.secondaryMuscles || []).map(m => MK_STATE.musclesPl[m] || m);
+        const equipPl = (ex.equipment || []).map(e => MK_STATE.equipmentPl[e] || e);
+        const rec = {
+          id: ex.id,
+          slug: ex.slug,
+          name: namePl,
+          nameEn: ex.name,
+          aliases: [].concat(tr.aliases || [], ex.aliases || []),
+          description: tr.description || '',
+          primaryMuscles: ex.primaryMuscles || [],
+          primaryMusclesPl: primaryPl,
+          secondaryMusclesPl: secondaryPl,
+          equipment: ex.equipment || [],
+          equipmentPl: equipPl,
+          movementPattern: ex.movementPattern || [],
+          movementPatternPl: (ex.movementPattern || []).map(p => MK_STATE.patternsPl[p] || p),
+          difficulty: ex.difficulty || 'intermediate',
+          difficultyPl: MK_STATE.difficultiesPl[ex.difficulty] || ex.difficulty || '',
+          isUnilateral: !!ex.isUnilateral,
+          met: Number(ex.met) || 4.5,
+          durationSeconds: Number(ex.durationSeconds) || 8,
+          poster: ex.poster || '',
+          preview: ex.preview || '',
+          searchText: (namePl + ' ' + ex.name + ' ' + (tr.aliases || []).join(' ') + ' ' + primaryPl.join(' ') + ' ' + equipPl.join(' ')).toLowerCase()
+        };
+        MK_STATE.bySlug[ex.slug] = rec;
+        return rec;
+      });
+      MK_STATE.loaded = true;
+      MK_STATE.loading = false;
+      MK_STATE.listeners.forEach(fn => fn(MK_STATE));
+      MK_STATE.listeners = [];
+      return MK_STATE;
+    }).catch(err => {
+      console.warn('[MoveKit DB] Nie udało się pobrać bazy CDN:', err);
+      MK_STATE.loading = false;
+      MK_STATE.listeners.forEach(fn => fn(MK_STATE));
+      MK_STATE.listeners = [];
+      return MK_STATE;
+    });
+  }
+
+  /* =========================================================================
+     MODULE C: BTD STRENGTH STUDIO — "APLIKACJA W APLIKACJI"
+     ========================================================================= */
+  const PLANS_KEY = 'btd_strength_plans_v11';
+  const GYM_LOG_KEY = 'bdt_gym_workouts';
+
+  const DEFAULT_PLANS = [
+    {
+      id: 'push_day',
+      name: 'Push Day — Klatka, Barki, Triceps',
+      tag: 'Push Day',
+      estMin: 45,
+      cardioMin: 15,
+      mobilityMin: 10,
+      exercises: [
+        { slug: 'barbell-bench-press', fallbackName: 'Wyciskanie sztangi na ławce płaskiej', sets: 4, reps: 8, kg: 65, uni: false, rest: 120 },
+        { slug: 'incline-dumbbell-press', fallbackName: 'Wyciskanie hantli na ławce skośnej', sets: 3, reps: 10, kg: 24, uni: false, rest: 90 },
+        { slug: 'arnold-press', fallbackName: 'Arnoldki z hantlami w siadzie', sets: 3, reps: 10, kg: 16, uni: false, rest: 90 },
+        { slug: 'dumbbell-lateral-raise', fallbackName: 'Wznosy hantli bokiem', sets: 3, reps: 15, kg: 10, uni: false, rest: 60 },
+        { slug: 'triceps-pushdown', fallbackName: 'Prostowanie ramion na wyciągu górnym', sets: 3, reps: 12, kg: 25, uni: false, rest: 60 }
+      ]
+    },
+    {
+      id: 'pull_day',
+      name: 'Pull Day — Plecy, Tylny Bark, Biceps',
+      tag: 'Pull Day',
+      estMin: 45,
+      cardioMin: 15,
+      mobilityMin: 10,
+      exercises: [
+        { slug: 'pull-up', fallbackName: 'Podciąganie na drążku nachwytem', sets: 4, reps: 8, kg: 0, uni: false, rest: 120 },
+        { slug: 'single-arm-dumbbell-row', fallbackName: 'Wiosłowanie hantlem jednorącz', sets: 3, reps: 10, kg: 26, uni: true, rest: 90 },
+        { slug: 'seated-cable-row', fallbackName: 'Przyciąganie linki wyciągu dolnego siedząc', sets: 3, reps: 12, kg: 50, uni: false, rest: 90 },
+        { slug: 'band-high-face-pull', fallbackName: 'Face Pull (tylny bark i stożek rotatorów)', sets: 3, reps: 15, kg: 15, uni: false, rest: 60 },
+        { slug: 'alternating-hammer-curl', fallbackName: 'Naprzemienne uginanie młotkowe z hantlami', sets: 3, reps: 12, kg: 14, uni: true, rest: 60 }
+      ]
+    },
+    {
+      id: 'legs_acl',
+      name: 'Nogi & Ochrona ACL — Siła Biegacza',
+      tag: 'Nogi & ACL',
+      estMin: 40,
+      cardioMin: 10,
+      mobilityMin: 15,
+      exercises: [
+        { slug: 'bulgarian-split-squat', fallbackName: 'Przysiad bułgarski z hantlami', sets: 3, reps: 10, kg: 16, uni: true, rest: 90 },
+        { slug: 'single-leg-romanian-deadlift', fallbackName: 'Rumuński martwy ciąg jednonóż (RDL)', sets: 3, reps: 10, kg: 14, uni: true, rest: 90 },
+        { slug: 'b-stance-hip-thrust', fallbackName: 'Hip thrust jednonóż / B-stance', sets: 3, reps: 12, kg: 30, uni: true, rest: 75 },
+        { slug: 'nordic-hamstring-curl', fallbackName: 'Nordic Hamstring Curl (ekscentryka)', sets: 3, reps: 6, kg: 0, uni: false, rest: 90 },
+        { slug: 'standing-calf-raise', fallbackName: 'Wspięcia na palce stojąc (łydki)', sets: 3, reps: 15, kg: 20, uni: true, rest: 60 }
+      ]
+    },
+    {
+      id: 'home_upper_core',
+      name: 'Domowy Express — Góra + Core (30m)',
+      tag: 'Dom 30m',
+      estMin: 30,
+      cardioMin: 10,
+      mobilityMin: 10,
+      exercises: [
+        { slug: 'push-up', fallbackName: 'Pompki klasyczne', sets: 4, reps: 15, kg: 0, uni: false, rest: 60 },
+        { slug: 'archer-push-up', fallbackName: 'Pompki łucznicze', sets: 3, reps: 8, kg: 0, uni: true, rest: 75 },
+        { slug: 'band-external-rotation', fallbackName: 'Rotacja zewnętrzna z gumą', sets: 3, reps: 15, kg: 0, uni: false, rest: 45 },
+        { slug: 'plank', fallbackName: 'Deska (Plank)', sets: 3, reps: 45, kg: 0, uni: false, rest: 45 }
+      ]
+    }
+  ];
+
+  function loadPlans() {
+    try {
+      const raw = localStorage.getItem(PLANS_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length) return arr;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_PLANS));
+  }
+
+  function savePlans(plans) {
+    localStorage.setItem(PLANS_KEY, JSON.stringify(plans));
+  }
+
+  function loadGymHistory() {
+    try { return JSON.parse(localStorage.getItem(GYM_LOG_KEY) || '[]'); } catch (e) { return []; }
+  }
+
+  function saveGymWorkout(entry) {
+    const hist = loadGymHistory();
+    hist.unshift(entry);
+    localStorage.setItem(GYM_LOG_KEY, JSON.stringify(hist));
+  }
+
+  // Pomocnik dopasowania ćwiczenia z planu do rekordu MoveKit (po slugu lub przybliżonej nazwie)
+  function resolveMoveKitEx(planEx) {
+    if (!MK_STATE.loaded) return null;
+    if (planEx.slug && MK_STATE.bySlug[planEx.slug]) return MK_STATE.bySlug[planEx.slug];
+    const q = String(planEx.slug || planEx.fallbackName || '').toLowerCase().split('-').join(' ');
+    return MK_STATE.exercises.find(e => e.slug.includes(planEx.slug || '___') || e.nameEn.toLowerCase().includes(q) || e.name.toLowerCase().includes(q)) || null;
+  }
+
+  // Odczyt dzisiejszych kroków i kalorii z danych Garmina (window.D)
+  function getGarminTodayTelemetry() {
+    try {
+      const dObj = window.D || {};
+      const daily = Array.isArray(dObj.daily) ? dObj.daily : [];
+      const last = daily[daily.length - 1] || {};
+      const steps = Number(last.steps || last.totalSteps || last.s || 0);
+      const cals = Number(last.activeCalories || last.activeKilocalories || last.cal || last.calories || 0);
+      return { steps, cals, date: last.date || last.d || '' };
+    } catch (e) {
+      return { steps: 0, cals: 0, date: '' };
+    }
+  }
+
+  const ICONS = {
+    home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
+    plan: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/></svg>',
+    lib: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+    hist: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l3 2"/></svg>',
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8V4z"/></svg>',
+    expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7h.01"/></svg>',
+    stop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>',
+    heart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg>'
+  };
+
+  function escAttr(s) { return String(s || "").split('"').join("&quot;").split("<").join("&lt;"); }
+  function fmtTimer(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `00:${pad(m)}:${pad(r)}`;
+  }
+
+  /* ================= STATE STUDIO ================= */
+  const STUDIO = {
+    view: 'home', // 'home' | 'plan' | 'library' | 'history'
+    fullscreen: false,
+    plans: loadPlans(),
+    activePlanId: loadPlans()[0]?.id || 'push_day',
+    libSearch: '',
+    libMuscle: 'ALL',
+    libEquip: 'ALL',
+    libLimit: 24,
+    rootEl: null
+  };
+
+  function getActivePlan() {
+    return STUDIO.plans.find(p => p.id === STUDIO.activePlanId) || STUDIO.plans[0];
+  }
+
+  /* ================= MODAL PODGLĄDU ĆWICZENIA MOVEKIT (WIDEO 3D + OPIS PL) ================= */
+  function openMoveKitDetail(ex, opts = {}) {
+    let modal = document.getElementById('btd-mk-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'btd-mk-modal';
+      document.body.appendChild(modal);
+    }
+    const muscles = [].concat(ex.primaryMusclesPl || [], (ex.secondaryMusclesPl || []).map(m => m + ' (pom.)')).join(' · ');
+    const equip = (ex.equipmentPl || []).join(', ') || 'Masa własnego ciała';
+
+    modal.innerHTML = `
+      <div class="mk-modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11.5px;color:#86868b;margin-bottom:2px;">MoveKit 3D · ${ex.difficultyPl || 'Trening'} · MET ${ex.met}</div>
+            <h2 style="margin:0;font-size:20px;font-weight:600;line-height:1.2;">${ex.name}</h2>
+            <div style="font-size:12px;color:#707070;margin-top:2px;">${ex.nameEn}</div>
+          </div>
+          <button type="button" id="mk-m-close" class="st-btn-ghost" style="padding:7px 13px;">Zamknij</button>
+        </div>
+
+        <div style="position:relative;border-radius:22px;overflow:hidden;background:#0D0D10;aspect-ratio:16/10;margin-bottom:14px;">
+          ${ex.preview
+            ? `<video src="${ex.preview}" poster="${ex.poster}" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
+            : `<img src="${ex.poster}" alt="${ex.name}" style="width:100%;height:100%;object-fit:cover;display:block;">`}
+        </div>
+
+        <div style="font-size:14px;line-height:1.55;margin-bottom:14px;">${ex.description || 'Wykonuj ruch w pełnej kontroli fazy ekscentrycznej i koncentrycznej.'}</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(134,134,139,0.10);border-radius:18px;padding:12px 14px;font-size:12.5px;margin-bottom:16px;">
+          <div><div style="color:#86868b;font-size:11px;">Mięśnie</div><div style="font-weight:500;">${muscles || '—'}</div></div>
+          <div><div style="color:#86868b;font-size:11px;">Sprzęt · Typ</div><div style="font-weight:500;">${equip}${ex.isUnilateral ? ' · Jednostronne (P/L)' : ''}</div></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${opts.hideAdd ? '' : `<button type="button" id="mk-m-add" class="st-btn-primary st-btn-coral" style="flex:1;padding:13px 18px;">+ Dodaj do aktywnego planu</button>`}
+          ${typeof window.btdOpenMotionDemo === 'function' ? `<button type="button" id="mk-m-mannequin" class="st-btn-ghost" style="padding:13px 16px;">Manekin 3D</button>` : ''}
+        </div>
+      </div>`;
+    modal.classList.add('open');
+
+    const close = () => {
+      const v = modal.querySelector('video'); if (v) { v.pause(); v.src = ''; }
+      modal.classList.remove('open');
+    };
+    modal.querySelector('#mk-m-close').onclick = close;
+    modal.onclick = e => { if (e.target === modal) close(); };
+    modal.querySelector('#mk-m-add')?.addEventListener('click', () => {
+      const plan = getActivePlan();
+      plan.exercises.push({
+        slug: ex.slug,
+        fallbackName: ex.name,
+        sets: 3,
+        reps: 10,
+        kg: ex.equipment.includes('Bodyweight') ? 0 : 16,
+        uni: !!ex.isUnilateral,
+        rest: 90
+      });
+      savePlans(STUDIO.plans);
+      window.btdToast?.(`Dodano „${ex.name}” do planu ${plan.tag}`, 'success');
+      close();
+      renderStudio();
+    });
+    modal.querySelector('#mk-m-mannequin')?.addEventListener('click', () => {
+      close();
+      // Mapuj do najbliższego modelu manekina V10 jako tryb offline 360°
+      const cat = window.BTD_EXERCISE_CATALOG_V10 || [];
+      const hit = cat.find(c => ex.primaryMuscles.includes('Chest') && c.grp === 'Klatka piersiowa')
+        || cat.find(c => ex.primaryMuscles.includes('Back') && c.grp === 'Plecy')
+        || cat.find(c => ex.primaryMuscles.includes('Shoulders') && c.grp === 'Barki')
+        || cat.find(c => ex.primaryMuscles.includes('Hamstrings') && c.grp === 'Dwugłowe & ACL')
+        || cat[0];
+      if (hit) window.btdOpenMotionDemo(hit.name);
+    });
+  }
+
+  /* ================= ACTIVE GUIDED WORKOUT PLAYER (SCREEN 2 -> SCREEN 3) ================= */
+  const PLAYER = {
+    active: false,
+    plan: null,
+    exIdx: 0,
+    setIdx: 0,
+    curReps: 0,
+    curKg: 0,
+    curKgL: 0,
+    paused: false,
+    elapsedSec: 0,
+    restSec: 0,
+    restActive: false,
+    timerId: null,
+    waveRaf: null,
+    completedSets: [], // { exName, slug, setNum, reps, kg, kgL, uni, met, ts }
+    hrSamples: []
+  };
+
+  function ensurePlayerDOM() {
+    if (!document.getElementById('btd-active-player')) {
+      const el = document.createElement('div');
+      el.id = 'btd-active-player';
+      document.body.appendChild(el);
+    }
+    if (!document.getElementById('btd-workout-complete')) {
+      const wc = document.createElement('div');
+      wc.id = 'btd-workout-complete';
+      document.body.appendChild(wc);
+    }
+  }
+
+  function startGuidedWorkout(plan) {
+    if (!plan || !plan.exercises || !plan.exercises.length) {
+      window.btdToast?.('Dodaj najpierw przynajmniej jedno ćwiczenie do planu.', 'info');
+      return;
+    }
+    ensurePlayerDOM();
+    PLAYER.active = true;
+    PLAYER.plan = JSON.parse(JSON.stringify(plan));
+    PLAYER.exIdx = 0;
+    PLAYER.setIdx = 0;
+    PLAYER.paused = false;
+    PLAYER.elapsedSec = 0;
+    PLAYER.restSec = 0;
+    PLAYER.restActive = false;
+    PLAYER.completedSets = [];
+    PLAYER.hrSamples = [92];
+
+    loadStepIntoPlayer();
+    document.getElementById('btd-active-player').classList.add('open');
+
+    if (PLAYER.timerId) clearInterval(PLAYER.timerId);
+    PLAYER.timerId = setInterval(() => {
+      if (!PLAYER.active || PLAYER.paused) return;
+      PLAYER.elapsedSec++;
+      const tEl = document.getElementById('ap-timer-val');
+      if (tEl) tEl.textContent = fmtTimer(PLAYER.elapsedSec);
+
+      // Zapisuj krzywą intensywności / szacowanego HR co 5s (wyżej podczas serii, niżej podczas przerwy)
+      if (PLAYER.elapsedSec % 5 === 0) {
+        const curEx = PLAYER.plan.exercises[PLAYER.exIdx];
+        const mk = resolveMoveKitEx(curEx);
+        const met = mk ? mk.met : 5;
+        const base = PLAYER.restActive ? 104 : Math.min(156, 108 + met * 5.2 + (PLAYER.setIdx * 3));
+        const jitter = Math.round((Math.random() - 0.5) * 6);
+        PLAYER.hrSamples.push(Math.max(88, Math.min(172, Math.round(base + jitter))));
+      }
+
+      if (PLAYER.restActive && PLAYER.restSec > 0) {
+        PLAYER.restSec--;
+        const rEl = document.getElementById('ap-rest-cnt');
+        if (rEl) rEl.textContent = fmtTimer(PLAYER.restSec).slice(3);
+        if (PLAYER.restSec === 0) {
+          PLAYER.restActive = false;
+          document.getElementById('ap-rest-banner')?.classList.remove('show');
+          window.btdToast?.('Koniec przerwy — czas na kolejną serię!', 'info');
+        }
+      }
+    }, 1000);
+  }
+
+  function loadStepIntoPlayer() {
+    const ex = PLAYER.plan.exercises[PLAYER.exIdx];
+    PLAYER.curReps = Number(ex.reps) || 10;
+    PLAYER.curKg = Number(ex.kg) || 0;
+    PLAYER.curKgL = Number(ex.kg) || 0;
+    renderPlayerScreen();
+  }
+
+  function renderPlayerScreen() {
+    const root = document.getElementById('btd-active-player');
+    if (!root || !PLAYER.plan) return;
+    const ex = PLAYER.plan.exercises[PLAYER.exIdx];
+    const mk = resolveMoveKitEx(ex);
+    const title = mk ? mk.name : (ex.fallbackName || ex.slug);
+    const totalEx = PLAYER.plan.exercises.length;
+    const totalSets = Math.max(1, Number(ex.sets) || 3);
+    const targetReps = Math.max(1, Number(ex.reps) || 10);
+    const isLastSetOfAll = (PLAYER.exIdx === totalEx - 1) && (PLAYER.setIdx === totalSets - 1);
+    const nextEx = PLAYER.plan.exercises[PLAYER.exIdx + 1];
+    const nextMk = nextEx ? resolveMoveKitEx(nextEx) : null;
+    const nextLabel = (PLAYER.setIdx < totalSets - 1)
+      ? `Kolejna: Seria ${PLAYER.setIdx + 2}/${totalSets}`
+      : (nextEx ? `Następnie: ${nextMk ? nextMk.name : nextEx.fallbackName}` : 'Ostatnia seria treningu!');
+
+    root.innerHTML = `
+      <div class="ap-inner">
+        <div>
+          <div class="ap-top">
+            <button type="button" id="ap-exit" class="ap-top-btn" aria-label="Wróć">${ICONS.back}</button>
+            <div class="ap-ex-title-wrap">
+              <div class="ap-ex-name">${title}</div>
+              <div class="ap-ex-step">Ćwiczenie ${PLAYER.exIdx + 1}/${totalEx} · Seria ${PLAYER.setIdx + 1}/${totalSets}</div>
+            </div>
+            <button type="button" id="ap-info" class="ap-top-btn" aria-label="Technika">${ICONS.info}</button>
+          </div>
+
+          <div class="ap-media-stage">
+            ${mk && mk.preview
+              ? `<video src="${mk.preview}" poster="${mk.poster}" autoplay loop muted playsinline></video>`
+              : `<div style="width:100%;height:100%;display:grid;place-items:center;color:rgba(255,255,255,0.45);font-size:13px;">Podgląd 3D MoveKit (${title})</div>`}
+            <div class="ap-media-pills">
+              <span class="ap-mini-pill">${mk ? (mk.primaryMusclesPl[0] || 'Siła') : 'Siła'} · MET ${mk ? mk.met : '5.0'}</span>
+              <div style="display:flex;gap:6px;">
+                ${PLAYER.exIdx > 0 ? `<button type="button" id="ap-prev-ex" class="ap-mini-pill">← Poprz.</button>` : ''}
+                ${PLAYER.exIdx < totalEx - 1 ? `<button type="button" id="ap-next-ex" class="ap-mini-pill">Pomiń →</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div id="ap-rest-banner" class="ap-rest-banner ${PLAYER.restActive ? 'show' : ''}">
+            <div>
+              <div style="font-size:11.5px;color:#FDBA74;">Przerwa regeneracyjna · ${nextLabel}</div>
+              <div id="ap-rest-cnt" style="font-family:var(--btd-font-display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;">${fmtTimer(PLAYER.restSec).slice(3)}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="ap-rest-add" class="ap-mini-pill">+15s</button>
+              <button type="button" id="ap-rest-skip" class="ap-mini-pill" style="background:#E86A3E;border:none;">Pomiń</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ap-counter-row">
+            <div class="ap-rep-tap" id="ap-rep-tap" title="Kliknij, aby dodać +1 powtórzenie">
+              <span class="ap-rep-giant" id="ap-rep-num">${PLAYER.curReps}</span>
+              <span class="ap-rep-of">z ${targetReps} powt.</span>
+            </div>
+            <div class="ap-step-btns">
+              <button type="button" id="ap-rep-minus" class="ap-round-sm">−</button>
+              <button type="button" id="ap-rep-plus" class="ap-round-sm">+</button>
+            </div>
+          </div>
+
+          <div class="ap-load-strip">
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.68);">
+              ${ex.uni ? 'Obciążenie P / L (kg)' : 'Obciążenie serii (kg)'}
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${ex.uni
+                ? `<span style="font-size:11px;color:#86868b;">P</span><input type="number" step="0.5" id="ap-kg" class="ap-kg-inp" value="${PLAYER.curKg}"><span style="font-size:11px;color:#86868b;">L</span><input type="number" step="0.5" id="ap-kgl" class="ap-kg-inp" value="${PLAYER.curKgL}">`
+                : `<input type="number" step="0.5" id="ap-kg" class="ap-kg-inp" value="${PLAYER.curKg}"><span style="font-size:12px;color:#86868b;">kg</span>`}
+            </div>
+          </div>
+
+          <div class="ap-wave-box"><canvas id="ap-wave-canvas"></canvas></div>
+
+          <div class="ap-controls">
+            <button type="button" id="ap-stop" class="ap-stop-btn" title="Zakończ trening i podsumuj">${ICONS.stop}</button>
+            <button type="button" id="ap-pause" class="ap-white-pill">
+              <span id="ap-pause-lbl">${PLAYER.paused ? '▶ Wznów' : '❚❚ Pauza'}</span>
+              <span id="ap-timer-val">${fmtTimer(PLAYER.elapsedSec)}</span>
+            </button>
+            <button type="button" id="ap-complete-set" class="ap-next-btn">
+              ${isLastSetOfAll ? 'Zakończ ✓' : 'Seria ✓'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+
+    const syncRepUI = () => {
+      const n = document.getElementById('ap-rep-num');
+      if (n) n.textContent = PLAYER.curReps;
+    };
+    root.querySelector('#ap-rep-tap').onclick = () => { PLAYER.curReps++; syncRepUI(); };
+    root.querySelector('#ap-rep-plus').onclick = () => { PLAYER.curReps++; syncRepUI(); };
+    root.querySelector('#ap-rep-minus').onclick = () => { PLAYER.curReps = Math.max(0, PLAYER.curReps - 1); syncRepUI(); };
+    root.querySelector('#ap-kg').oninput = e => { PLAYER.curKg = Number(e.target.value) || 0; };
+    root.querySelector('#ap-kgl')?.addEventListener('input', e => { PLAYER.curKgL = Number(e.target.value) || 0; });
+
+    root.querySelector('#ap-pause').onclick = () => {
+      PLAYER.paused = !PLAYER.paused;
+      root.querySelector('#ap-pause-lbl').textContent = PLAYER.paused ? '▶ Wznów' : '❚❚ Pauza';
+    };
+    root.querySelector('#ap-rest-add').onclick = () => { PLAYER.restSec += 15; document.getElementById('ap-rest-cnt').textContent = fmtTimer(PLAYER.restSec).slice(3); };
+    root.querySelector('#ap-rest-skip').onclick = () => { PLAYER.restActive = false; PLAYER.restSec = 0; document.getElementById('ap-rest-banner').classList.remove('show'); };
+
+    root.querySelector('#ap-prev-ex')?.addEventListener('click', () => { PLAYER.exIdx--; PLAYER.setIdx = 0; PLAYER.restActive = false; loadStepIntoPlayer(); });
+    root.querySelector('#ap-next-ex')?.addEventListener('click', () => { PLAYER.exIdx++; PLAYER.setIdx = 0; PLAYER.restActive = false; loadStepIntoPlayer(); });
+    root.querySelector('#ap-info').onclick = () => { if (mk) openMoveKitDetail(mk, { hideAdd: true }); else window.btdToast?.(title, 'info'); };
+    root.querySelector('#ap-exit').onclick = () => {
+      if (PLAYER.completedSets.length && !confirm('Przerwać aktywny trening bez zapisu? (Kliknij przycisk ■ na dole, aby zapisać to co już zrobiłeś)')) return;
+      closePlayerWithoutSave();
+    };
+    root.querySelector('#ap-stop').onclick = () => finishGuidedWorkout();
+
+    root.querySelector('#ap-complete-set').onclick = () => {
+      PLAYER.completedSets.push({
+        exName: title,
+        slug: ex.slug || '',
+        setNum: PLAYER.setIdx + 1,
+        reps: PLAYER.curReps,
+        kg: PLAYER.curKg,
+        kgL: ex.uni ? PLAYER.curKgL : PLAYER.curKg,
+        uni: !!ex.uni,
+        met: mk ? mk.met : 5,
+        ts: PLAYER.elapsedSec
+      });
+
+      if (PLAYER.setIdx < totalSets - 1) {
+        PLAYER.setIdx++;
+        PLAYER.restSec = Number(ex.rest) || 90;
+        PLAYER.restActive = PLAYER.restSec > 0;
+        renderPlayerScreen();
+      } else if (PLAYER.exIdx < totalEx - 1) {
+        PLAYER.exIdx++;
+        PLAYER.setIdx = 0;
+        PLAYER.restSec = Number(ex.rest) || 90;
+        PLAYER.restActive = PLAYER.restSec > 0;
+        loadStepIntoPlayer();
+      } else {
+        finishGuidedWorkout();
+      }
+    };
+
+    startWaveVisualizer(targetReps);
+  }
+
+  function startWaveVisualizer(targetReps) {
+    if (PLAYER.waveRaf) cancelAnimationFrame(PLAYER.waveRaf);
+    const canvas = document.getElementById('ap-wave-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const draw = ts => {
+      if (!PLAYER.active) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = canvas.clientWidth || 340, H = canvas.clientHeight || 76;
+      if (canvas.width !== W * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const ratio = Math.min(1, PLAYER.curReps / Math.max(1, targetReps));
+      const splitX = W * ratio;
+      const phase = PLAYER.paused ? 0 : ts * 0.004;
+      const cycles = Math.max(8, Math.min(24, targetReps));
+
+      // Cała fala w tle (ciemnoszara)
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 2) {
+        const u = x / W;
+        const env = 0.55 + 0.45 * Math.sin(u * Math.PI);
+        const y = H / 2 + Math.sin(u * cycles * Math.PI * 2 - phase) * (H * 0.34) * env;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Aktywna część (biała, proporcjonalna do liczby powtórzeń — jak na ekranie 2!)
+      if (splitX > 2) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, H);
+        ctx.clip();
+        ctx.beginPath();
+        for (let x = 0; x <= splitX + 2; x += 2) {
+          const u = x / W;
+          const env = 0.55 + 0.45 * Math.sin(u * Math.PI);
+          const y = H / 2 + Math.sin(u * cycles * Math.PI * 2 - phase) * (H * 0.34) * env;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = PLAYER.restActive ? '#E86A3E' : '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Etykiety 1 .. cur .. target na dole
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.fillText('1', 2, H - 2);
+      ctx.fillText(String(PLAYER.curReps), Math.max(18, Math.min(W - 36, splitX - 6)), H - 2);
+      ctx.fillText(String(targetReps), W - 18, H - 2);
+
+      PLAYER.waveRaf = requestAnimationFrame(draw);
+    };
+    PLAYER.waveRaf = requestAnimationFrame(draw);
+  }
+
+  function closePlayerWithoutSave() {
+    PLAYER.active = false;
+    if (PLAYER.timerId) clearInterval(PLAYER.timerId);
+    if (PLAYER.waveRaf) cancelAnimationFrame(PLAYER.waveRaf);
+    const root = document.getElementById('btd-active-player');
+    if (root) {
+      root.querySelectorAll('video').forEach(v => { v.pause(); v.src = ''; });
+      root.classList.remove('open');
+    }
+  }
+
+  /* ================= WORKOUT COMPLETE SUMMARY (SCREEN 3 OF SCREENSHOT) ================= */
+  function finishGuidedWorkout() {
+    closePlayerWithoutSave();
+    const wc = document.getElementById('btd-workout-complete');
+    if (!wc || !PLAYER.plan) return;
+
+    const sets = PLAYER.completedSets;
+    const plannedTotalSets = PLAYER.plan.exercises.reduce((s, e) => s + (Number(e.sets) || 3), 0);
+    const totalReps = sets.reduce((s, x) => s + (Number(x.reps) || 0) * (x.uni ? 2 : 1), 0);
+    const totalTonnage = Math.round(sets.reduce((s, x) => s + (x.uni ? (x.reps * (x.kg + x.kgL)) : (x.reps * x.kg)), 0));
+    const bestSet = sets.reduce((m, x) => Math.max(m, x.reps), 0);
+    const avgMet = sets.length ? sets.reduce((s, x) => s + (x.met || 5), 0) / sets.length : 5;
+    const durationMin = Math.max(1, PLAYER.elapsedSec / 60);
+    // Szacunek kcal (MET * masa 88kg * godz)
+    const calories = Math.max(12, Math.round(avgMet * 88 * (durationMin / 60)));
+    const hrs = PLAYER.hrSamples.length >= 6 ? PLAYER.hrSamples : [96, 118, 134, 112, 128, 142, 116, 136, 124];
+    const avgHr = Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length);
+
+    let selectedRpe = 8;
+
+    wc.innerHTML = `
+      <div class="wc-shell">
+        <div class="wc-coral-hero">
+          <div class="wc-hero-top">
+            <button type="button" id="wc-back" style="background:none;border:none;color:#141416;cursor:pointer;padding:4px;">${ICONS.back}</button>
+            <span>Trening ukończony</span>
+            <span style="font-size:12px;opacity:0.75;">${PLAYER.plan.tag || 'Siła'}</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:10px;">
+            <span class="wc-hero-giant">${totalReps}</span>
+            <span style="font-size:18px;font-weight:500;">powt.</span>
+          </div>
+          <div style="font-size:13.5px;margin-top:8px;font-weight:500;opacity:0.85;">${PLAYER.plan.name}</div>
+        </div>
+
+        <div class="wc-body">
+          <div>
+            <div class="wc-hr-head">
+              <div style="display:flex;align-items:center;gap:6px;font-size:14px;color:#52525b;">${ICONS.heart} <span>Intensywność / HR szac.</span></div>
+              <div><span class="wc-hr-val">${avgHr}</span> <span style="font-size:12.5px;color:#707070;">bpm avg</span></div>
+            </div>
+            <div style="width:100%;height:118px;margin-bottom:14px;">
+              <canvas id="wc-hr-canvas" style="width:100%;height:100%;display:block;"></canvas>
+            </div>
+
+            <div class="wc-stats-4">
+              <div><div class="wc-stat-v">${sets.length}/${plannedTotalSets}</div><div class="wc-stat-l">Serie</div></div>
+              <div><div class="wc-stat-v">${fmtTimer(PLAYER.elapsedSec).slice(3)}</div><div class="wc-stat-l">Czas</div></div>
+              <div><div class="wc-stat-v">${totalTonnage ? totalTonnage.toLocaleString('pl-PL') + ' kg' : bestSet}</div><div class="wc-stat-l">${totalTonnage ? 'Tonaż' : 'Best set'}</div></div>
+              <div><div class="wc-stat-v">${calories}</div><div class="wc-stat-l">Kalorie</div></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div style="font-size:12px;color:#707070;margin-bottom:8px;">Odczuwalny wysiłek (RPE)</div>
+              <div id="wc-rpe-pills" style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[6,7,8,9,10].map(v => `<button type="button" class="st-chip ${v === 8 ? 'active' : ''}" data-rpe="${v}">${v}/10</button>`).join('')}
+              </div>
+              <input id="wc-note" class="st-search-inp" style="margin-top:10px;background:#ffffff;" placeholder="Krótka notatka z treningu (opcjonalnie)...">
+            </div>
+          </div>
+
+          <button type="button" id="wc-save-done" class="wc-done-btn">Zapisz trening i zamknij</button>
+        </div>
+      </div>`;
+    wc.classList.add('open');
+
+    // Wykres tętna/intensywności dokładnie jak na ekranie 3 (szara baza + koralowe szczyty!)
+    requestAnimationFrame(() => {
+      const c = document.getElementById('wc-hr-canvas');
+      if (!c) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = c.clientWidth || 360, H = c.clientHeight || 118;
+      c.width = W * dpr; c.height = H * dpr;
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const minV = Math.min(...hrs) - 10, maxV = Math.max(...hrs) + 8, span = Math.max(1, maxV - minV);
+      const pts = hrs.map((v, i) => [ (i / Math.max(1, hrs.length - 1)) * W, H - 18 - ((v - minV) / span) * (H - 28) ]);
+      const threshY = H - 18 - ((avgHr - minV) / span) * (H - 28);
+
+      // Szare wypełnienie pod krzywą
+      ctx.beginPath();
+      ctx.moveTo(0, H - 16);
+      pts.forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.lineTo(W, H - 16);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(29, 29, 31, 0.14)';
+      ctx.fill();
+
+      // Koralowe szczyty powyżej średniej (exact Screen 3 signature!)
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W, threshY); ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(0, H - 16);
+      pts.forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.lineTo(W, H - 16);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(232, 106, 62, 0.78)';
+      ctx.fill();
+      ctx.restore();
+
+      // Ciemna linia obrysu
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.strokeStyle = '#1d1d1f'; ctx.lineWidth = 1.6; ctx.stroke();
+
+      // Oś czasu
+      ctx.fillStyle = '#86868b'; ctx.font = '11px -apple-system, sans-serif';
+      ctx.fillText('0:00', 2, H - 2);
+      ctx.fillText(fmtTimer(PLAYER.elapsedSec / 2).slice(3), W / 2 - 14, H - 2);
+      ctx.fillText(fmtTimer(PLAYER.elapsedSec).slice(3), W - 34, H - 2);
+    });
+
+    wc.querySelectorAll('[data-rpe]').forEach(btn => {
+      btn.onclick = () => {
+        selectedRpe = Number(btn.dataset.rpe);
+        wc.querySelectorAll('[data-rpe]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+      };
+    });
+    wc.querySelector('#wc-back').onclick = () => wc.classList.remove('open');
+    wc.querySelector('#wc-save-done').onclick = () => {
+      // Zgrupuj ukończone serie per ćwiczenie (zgodność ze strukturą bdt_gym_workouts + Supabase)
+      const byEx = {};
+      sets.forEach(s => {
+        if (!byEx[s.exName]) byEx[s.exName] = { name: s.exName, slug: s.slug, sets: 0, reps: s.reps, kg: s.kg, rKg: s.kg, lKg: s.kgL, uni: s.uni };
+        byEx[s.exName].sets++;
+        byEx[s.exName].kg = Math.max(byEx[s.exName].kg, s.kg);
+      });
+      const entry = {
+        id: 'gym_' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        title: PLAYER.plan.name,
+        tag: PLAYER.plan.tag || 'Siła',
+        durationSec: PLAYER.elapsedSec,
+        durationMin: Math.max(1, Math.round(PLAYER.elapsedSec / 60)),
+        totalSets: sets.length,
+        totalReps,
+        tonnage: totalTonnage,
+        calories,
+        avgHr,
+        rpe: selectedRpe,
+        note: wc.querySelector('#wc-note').value.trim(),
+        exercises: Object.values(byEx)
+      };
+      saveGymWorkout(entry);
+      wc.classList.remove('open');
+      STUDIO.view = 'history';
+      renderStudio();
+      window.btdToast?.('Trening zapisany i zsynchronizowany z chmurą Supabase.', 'success');
+    };
+  }
+
+  /* ================= RENDERING 4 WIDOKÓW STRENGTH STUDIO ================= */
+  function renderStudio() {
+    const root = STUDIO.rootEl;
+    if (!root) return;
+    root.classList.toggle('st-fullscreen', STUDIO.fullscreen);
+
+    const plan = getActivePlan();
+    const hist = loadGymHistory();
+    const today = getGarminTodayTelemetry();
+    const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const weekSess = hist.filter(h => (h.date || '') >= weekAgo);
+    const weekVol = weekSess.reduce((s, h) => s + (Number(h.tonnage) || 0), 0);
+    const heroNum = today.steps > 0 ? today.steps : weekVol;
+    const heroLbl = today.steps > 0 ? 'kroków dzisiaj (Garmin)' : 'kg tonażu w tym tygodniu';
+    const goal = today.steps > 0 ? 9000 : 10000;
+    const filledDots = Math.min(36, Math.round((heroNum / goal) * 36));
+    const plannedSets = (plan?.exercises || []).reduce((s, e) => s + (Number(e.sets) || 3), 0);
+
+    let bodyHtml = '';
+
+    if (STUDIO.view === 'home') {
+      const calsVal = today.cals || (weekSess[0]?.calories || 420);
+      const calsPct = Math.min(100, Math.round((calsVal / 600) * 100));
+      bodyHtml = `
+        <div class="st-hero-card">
+          <div class="st-hero-top">
+            <div>
+              <div class="st-hero-num">${heroNum.toLocaleString('pl-PL')}</div>
+              <div class="st-hero-lbl">${heroLbl}</div>
+            </div>
+            <button type="button" id="st-quick-start" class="st-btn-primary st-btn-coral" style="flex:0 0 auto;min-width:0;padding:12px 20px;">
+              ${ICONS.play} Rozpocznij trening
+            </button>
+          </div>
+          <div class="st-dot-meter">
+            ${Array.from({ length: 36 }, (_, i) => `<span class="st-dot-cell ${i < filledDots ? 'on' : ''}"></span>`).join('')}
+          </div>
+          <div class="st-meter-foot"><span>0</span><span>Cel: ${goal.toLocaleString('pl-PL')}</span></div>
+        </div>
+
+        <div class="st-sec-head">
+          <div>
+            <h2 class="st-sec-title">Plan dnia (Split)</h2>
+            <div class="st-sec-sub">Dziś · ${(plan.estMin || 45) + (plan.cardioMin || 15) + (plan.mobilityMin || 10)} min łącznie · ${plan.exercises.length} ćwiczeń</div>
+          </div>
+          <button type="button" id="st-cycle-split" class="st-split-pill">${plan.tag} ▾</button>
+        </div>
+
+        <div class="st-bento-3">
+          <div class="st-bento-tile st-bento-dark" id="st-bento-go">
+            <div style="opacity:0.8;">${ICONS.plan}</div>
+            <div><div class="st-tile-val">${plan.estMin || 45}m</div><div class="st-tile-lbl">Siła</div></div>
+          </div>
+          <div class="st-bento-tile st-bento-coral" id="st-bento-plan">
+            <div style="opacity:0.9;">${ICONS.heart}</div>
+            <div><div class="st-tile-val">${plannedSets}</div><div class="st-tile-lbl">Serie w planie</div></div>
+          </div>
+          <div class="st-bento-tile st-bento-outline" id="st-bento-lib">
+            <div style="opacity:0.7;">${ICONS.lib}</div>
+            <div><div class="st-tile-val">${MK_STATE.loaded ? MK_STATE.exercises.length : '697'}</div><div class="st-tile-lbl">Baza 3D</div></div>
+          </div>
+        </div>
+
+        <div class="st-plan-card">
+          <div class="st-plan-chips">
+            ${STUDIO.plans.map(p => `<button type="button" class="st-chip ${p.id === plan.id ? 'active' : ''}" data-pick-plan="${p.id}">${p.tag}</button>`).join('')}
+          </div>
+          <div style="font-family:var(--btd-font-display);font-size:17px;font-weight:600;margin-bottom:8px;">${plan.name}</div>
+          <div>
+            ${plan.exercises.map((ex, i) => {
+              const mk = resolveMoveKitEx(ex);
+              const name = mk ? mk.name : (ex.fallbackName || ex.slug);
+              return `<div class="st-ex-preview-row">
+                ${mk && mk.poster
+                  ? `<img class="st-ex-thumb" src="${mk.poster}" alt="" loading="lazy">`
+                  : `<div class="st-ex-thumb" style="display:grid;place-items:center;color:#86868b;font-weight:600;">${i + 1}</div>`}
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
+                  <div style="font-size:12px;color:var(--st-mut);font-variant-numeric:tabular-nums;">
+                    ${ex.sets} serie × ${ex.reps} powt.${ex.kg ? ' · ' + ex.kg + ' kg' : ''}${ex.uni ? ' · P/L' : ''} · przerwa ${ex.rest || 90}s
+                  </div>
+                </div>
+                ${mk ? `<button type="button" class="st-btn-ghost" data-preview-slug="${mk.slug}" style="padding:7px 12px;font-size:12px;">3D</button>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="st-cta-row">
+            <button type="button" id="st-start-main" class="st-btn-primary">${ICONS.play} Rozpocznij trening teraz</button>
+            <button type="button" id="st-edit-plan" class="st-btn-ghost">Edytuj plan</button>
+          </div>
+        </div>
+
+        <div class="st-cal-strip">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <div>
+              <div style="font-size:14px;font-weight:500;">Aktywność i energia</div>
+              <div style="font-size:12px;color:var(--st-slate);">${calsPct}% dziennego celu · ${weekSess.length} treningów siłowych w tyg.</div>
+            </div>
+            <div style="font-family:var(--btd-font-display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;">${calsVal} <span style="font-size:12px;font-weight:400;color:var(--st-slate);">kcal</span></div>
+          </div>
+          <div class="st-cal-bar"><div class="st-cal-fill" style="width:${calsPct}%;"></div></div>
+        </div>`;
+    } else if (STUDIO.view === 'plan') {
+      bodyHtml = `
+        <div class="st-plan-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 class="st-sec-title" style="font-size:20px;">Kreator Planu Treningowego</h2>
+            <button type="button" id="st-new-plan" class="st-btn-ghost" style="padding:8px 14px;font-size:12.5px;">+ Nowy split</button>
+          </div>
+          <div class="st-plan-chips">
+            ${STUDIO.plans.map(p => `<button type="button" class="st-chip ${p.id === plan.id ? 'active' : ''}" data-pick-plan="${p.id}">${p.tag}</button>`).join('')}
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px;">
+            <div class="st-mini-field"><label>Nazwa planu</label><input id="pl-name" value="${escAttr(plan.name)}"></div>
+            <div class="st-mini-field"><label>Skrót / Tag</label><input id="pl-tag" value="${escAttr(plan.tag)}"></div>
+          </div>
+
+          <div id="st-builder-list">
+            ${plan.exercises.map((ex, idx) => {
+              const mk = resolveMoveKitEx(ex);
+              const title = mk ? mk.name : (ex.fallbackName || ex.slug);
+              return `<div class="st-builder-row" data-bidx="${idx}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    ${mk && mk.poster ? `<img src="${mk.poster}" style="width:42px;height:42px;border-radius:12px;object-fit:cover;background:#141416;">` : ''}
+                    <div style="min-width:0;">
+                      <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx + 1}. ${title}</div>
+                      <div style="font-size:11.5px;color:var(--st-slate);">${mk ? mk.primaryMusclesPl.join(', ') : 'Ćwiczenie'}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:4px;flex-shrink:0;">
+                    ${idx > 0 ? `<button type="button" class="st-btn-ghost b-up" style="padding:5px 9px;font-size:12px;">↑</button>` : ''}
+                    ${idx < plan.exercises.length - 1 ? `<button type="button" class="st-btn-ghost b-dn" style="padding:5px 9px;font-size:12px;">↓</button>` : ''}
+                    <button type="button" class="st-btn-ghost b-del" style="padding:5px 10px;font-size:12px;color:#E11D48;">Usuń</button>
+                  </div>
+                </div>
+                <div class="st-num-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));">
+                  <div class="st-mini-field"><label>Serie</label><input type="number" class="b-sets" value="${ex.sets || 3}"></div>
+                  <div class="st-mini-field"><label>Powt.</label><input type="number" class="b-reps" value="${ex.reps || 10}"></div>
+                  <div class="st-mini-field"><label>Ciężar kg</label><input type="number" step="0.5" class="b-kg" value="${ex.kg || 0}"></div>
+                  <div class="st-mini-field"><label>Przerwa (s)</label><input type="number" step="15" class="b-rest" value="${ex.rest || 90}"></div>
+                  <div class="st-mini-field"><label>Tryb</label><button type="button" class="st-btn-ghost b-uni" style="width:100%;padding:8px 6px;font-size:12px;">${ex.uni ? 'P / L' : 'Obie'}</button></div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+
+          <div class="st-cta-row">
+            <button type="button" id="st-add-from-lib" class="st-btn-ghost" style="flex:1;">+ Dodaj ćwiczenie z bazy 697 MoveKit</button>
+            <button type="button" id="st-start-from-plan" class="st-btn-primary st-btn-coral" style="flex:1;">${ICONS.play} Rozpocznij ten plan</button>
+          </div>
+        </div>`;
+    } else if (STUDIO.view === 'library') {
+      const muscles = ['ALL'].concat(Object.keys(MK_STATE.musclesPl));
+      const equips = ['ALL', 'Barbell', 'Dumbbell', 'Bodyweight', 'Cable Machine', 'Machine', 'Band', 'Kettlebell', 'Pull-up Bar', 'Bench'];
+      const q = STUDIO.libSearch.trim().toLowerCase();
+      const filtered = MK_STATE.exercises.filter(ex => {
+        if (STUDIO.libMuscle !== 'ALL' && !ex.primaryMuscles.includes(STUDIO.libMuscle)) return false;
+        if (STUDIO.libEquip !== 'ALL' && !ex.equipment.includes(STUDIO.libEquip)) return false;
+        if (q && !ex.searchText.includes(q)) return false;
+        return true;
+      });
+      const shown = filtered.slice(0, STUDIO.libLimit);
+
+      bodyHtml = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <h2 class="st-sec-title">Baza ćwiczeń 3D (MoveKit PL)</h2>
+            <span style="font-size:12.5px;color:var(--st-slate);font-variant-numeric:tabular-nums;">
+              ${MK_STATE.loaded ? `Znaleziono ${filtered.length} z ${MK_STATE.exercises.length}` : 'Ładowanie 697 ćwiczeń z MoveKit CDN...'}
+            </span>
+          </div>
+
+          <input id="st-lib-search" class="st-search-inp" value="${escAttr(STUDIO.libSearch)}" placeholder="Szukaj po polsku lub angielsku (np. wyciskanie, łydki, pull up, hantle)...">
+
+          <div class="st-plan-chips">
+            ${muscles.map(m => `<button type="button" class="st-chip ${STUDIO.libMuscle === m ? 'active' : ''}" data-mus="${m}">${m === 'ALL' ? 'Wszystkie partie' : (MK_STATE.musclesPl[m] || m)}</button>`).join('')}
+          </div>
+          <div class="st-plan-chips" style="margin-top:-4px;">
+            ${equips.map(eq => `<button type="button" class="st-chip ${STUDIO.libEquip === eq ? 'active' : ''}" data-eq="${eq}">${eq === 'ALL' ? 'Dowolny sprzęt' : (MK_STATE.equipmentPl[eq] || eq)}</button>`).join('')}
+          </div>
+
+          <div class="st-lib-grid">
+            ${shown.map(ex => `
+              <div class="st-lib-card">
+                <div class="st-lib-media" data-preview-slug="${ex.slug}">
+                  <img src="${ex.poster}" alt="${ex.name}" loading="lazy">
+                  <span class="st-lib-badge">${ex.primaryMusclesPl[0] || 'Siła'}</span>
+                </div>
+                <div class="st-lib-body">
+                  <div class="st-lib-title">${ex.name}</div>
+                  <div class="st-lib-meta">${ex.equipmentPl.join(', ') || 'Bodyweight'} · ${ex.difficultyPl}</div>
+                  <div style="display:flex;gap:6px;margin-top:auto;padding-top:6px;">
+                    <button type="button" class="st-btn-ghost" data-preview-slug="${ex.slug}" style="flex:1;padding:8px 10px;font-size:12px;">Podgląd 3D</button>
+                    <button type="button" class="st-btn-primary st-btn-coral" data-add-slug="${ex.slug}" style="min-width:0;flex:0 0 auto;padding:8px 13px;font-size:12px;">+ Plan</button>
+                  </div>
+                </div>
+              </div>`).join('')}
+          </div>
+
+          ${filtered.length > shown.length ? `<div style="text-align:center;margin-top:18px;"><button type="button" id="st-lib-more" class="st-btn-ghost">Pokaż więcej (${filtered.length - shown.length} pozostało)</button></div>` : ''}
+        </div>`;
+    } else if (STUDIO.view === 'history') {
+      bodyHtml = `
+        <div class="st-plan-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+            <h2 class="st-sec-title" style="font-size:20px;">Historia treningów siłowych</h2>
+            <span style="font-size:12.5px;color:var(--st-slate);">${hist.length} zapisanych sesji</span>
+          </div>
+          ${hist.length === 0
+            ? `<div style="padding:28px 0;text-align:center;color:var(--st-mut);font-size:14px;">Brak zapisanych sesji ze Strength Studio. Kliknij „Rozpocznij trening”, aby zapisać pierwszą.</div>`
+            : hist.slice(0, 20).map((h, i) => `
+              <div class="st-builder-row">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                  <div>
+                    <div style="font-size:12px;color:var(--st-slate);font-variant-numeric:tabular-nums;">${h.date || '—'}${h.tag ? ' · ' + h.tag : ''}${h.rpe ? ' · RPE ' + h.rpe + '/10' : ''}</div>
+                    <div style="font-family:var(--btd-font-display);font-size:16px;font-weight:600;margin-top:2px;">${h.title || h.name || 'Trening siłowy'}</div>
+                  </div>
+                  <div style="text-align:right;font-variant-numeric:tabular-nums;">
+                    <div style="font-weight:600;font-size:15px;">${h.tonnage ? Number(h.tonnage).toLocaleString('pl-PL') + ' kg' : (h.totalReps ? h.totalReps + ' powt.' : '—')}</div>
+                    <div style="font-size:12px;color:var(--st-slate);">${h.durationMin ? h.durationMin + ' min' : ''}${h.calories ? ' · ' + h.calories + ' kcal' : ''}</div>
+                  </div>
+                </div>
+                ${Array.isArray(h.exercises) && h.exercises.length ? `
+                  <div style="font-size:12.5px;color:var(--st-mut);line-height:1.5;">
+                    ${h.exercises.map(e => `${e.name} (${e.sets || 3}×${e.reps || 10}${e.kg ? ' · ' + e.kg + 'kg' : ''})`).join(' · ')}
+                  </div>` : ''}
+                ${h.note ? `<div style="font-size:12px;color:var(--st-slate);">${h.note}</div>` : ''}
+              </div>`).join('')}
+        </div>`;
+    }
+
+    root.innerHTML = `
+      <div class="st-wrap">
+        <div class="st-topbar">
+          <div class="st-user-lockup">
+            <div class="st-avatar">btd</div>
+            <div>
+              <div class="st-greet-sub">Strength Studio · BTD OS</div>
+              <div class="st-greet-name">Cześć, Damian</div>
+            </div>
+          </div>
+          <div class="st-icon-group">
+            <button type="button" id="st-toggle-fs" class="st-icon-btn" title="${STUDIO.fullscreen ? 'Zamknij pełny ekran' : 'Otwórz jako pełnoekranową aplikację'}">${ICONS.expand}</button>
+          </div>
+        </div>
+
+        ${bodyHtml}
+      </div>
+
+      <div class="st-floating-dock-wrap">
+        <div class="st-pill-dock">
+          <button type="button" class="st-dock-btn ${STUDIO.view === 'home' ? 'active' : ''}" data-st-nav="home">${ICONS.home}<span>Start</span></button>
+          <button type="button" class="st-dock-btn ${STUDIO.view === 'plan' ? 'active' : ''}" data-st-nav="plan">${ICONS.plan}<span>Plan</span></button>
+          <button type="button" class="st-dock-btn ${STUDIO.view === 'library' ? 'active' : ''}" data-st-nav="library">${ICONS.lib}<span>Baza</span></button>
+          <button type="button" class="st-dock-btn ${STUDIO.view === 'history' ? 'active' : ''}" data-st-nav="history">${ICONS.hist}<span>Historia</span></button>
+        </div>
+        <button type="button" id="st-fab-go" class="st-fab-plus" title="Rozpocznij trening teraz">+</button>
+      </div>`;
+
+    /* --- Event Bindings --- */
+    root.querySelector('#st-toggle-fs').onclick = () => { STUDIO.fullscreen = !STUDIO.fullscreen; renderStudio(); };
+    root.querySelector('#st-fab-go').onclick = () => startGuidedWorkout(getActivePlan());
+    root.querySelectorAll('[data-st-nav]').forEach(b => {
+      b.onclick = () => { STUDIO.view = b.dataset.stNav; renderStudio(); };
+    });
+    root.querySelectorAll('[data-pick-plan]').forEach(b => {
+      b.onclick = () => { STUDIO.activePlanId = b.dataset.pickPlan; renderStudio(); };
+    });
+    root.querySelectorAll('[data-preview-slug]').forEach(b => {
+      b.onclick = () => {
+        const ex = MK_STATE.bySlug[b.dataset.previewSlug];
+        if (ex) openMoveKitDetail(ex);
+      };
+    });
+
+    // Home actions
+    root.querySelector('#st-quick-start')?.addEventListener('click', () => startGuidedWorkout(plan));
+    root.querySelector('#st-start-main')?.addEventListener('click', () => startGuidedWorkout(plan));
+    root.querySelector('#st-bento-go')?.addEventListener('click', () => startGuidedWorkout(plan));
+    root.querySelector('#st-bento-plan')?.addEventListener('click', () => { STUDIO.view = 'plan'; renderStudio(); });
+    root.querySelector('#st-bento-lib')?.addEventListener('click', () => { STUDIO.view = 'library'; renderStudio(); });
+    root.querySelector('#st-edit-plan')?.addEventListener('click', () => { STUDIO.view = 'plan'; renderStudio(); });
+    root.querySelector('#st-cycle-split')?.addEventListener('click', () => {
+      const idx = STUDIO.plans.findIndex(p => p.id === plan.id);
+      STUDIO.activePlanId = STUDIO.plans[(idx + 1) % STUDIO.plans.length].id;
+      renderStudio();
+    });
+
+    // Plan builder actions
+    root.querySelector('#pl-name')?.addEventListener('input', e => { plan.name = e.target.value; savePlans(STUDIO.plans); });
+    root.querySelector('#pl-tag')?.addEventListener('input', e => { plan.tag = e.target.value; savePlans(STUDIO.plans); });
+    root.querySelector('#st-new-plan')?.addEventListener('click', () => {
+      const id = 'custom_' + Date.now();
+      STUDIO.plans.push({ id, name: 'Własny trening siłowy', tag: 'Własny', estMin: 40, cardioMin: 10, mobilityMin: 10, exercises: [] });
+      STUDIO.activePlanId = id;
+      savePlans(STUDIO.plans);
+      renderStudio();
+    });
+    root.querySelector('#st-add-from-lib')?.addEventListener('click', () => { STUDIO.view = 'library'; renderStudio(); });
+    root.querySelector('#st-start-from-plan')?.addEventListener('click', () => startGuidedWorkout(plan));
+
+    root.querySelectorAll('.st-builder-row[data-bidx]').forEach(row => {
+      const idx = Number(row.dataset.bidx);
+      const ex = plan.exercises[idx];
+      if (!ex) return;
+      row.querySelector('.b-sets').oninput = e => { ex.sets = Number(e.target.value) || 1; savePlans(STUDIO.plans); };
+      row.querySelector('.b-reps').oninput = e => { ex.reps = Number(e.target.value) || 1; savePlans(STUDIO.plans); };
+      row.querySelector('.b-kg').oninput = e => { ex.kg = Number(e.target.value) || 0; savePlans(STUDIO.plans); };
+      row.querySelector('.b-rest').oninput = e => { ex.rest = Number(e.target.value) || 60; savePlans(STUDIO.plans); };
+      row.querySelector('.b-uni').onclick = () => { ex.uni = !ex.uni; savePlans(STUDIO.plans); renderStudio(); };
+      row.querySelector('.b-del').onclick = () => { plan.exercises.splice(idx, 1); savePlans(STUDIO.plans); renderStudio(); };
+      row.querySelector('.b-up')?.addEventListener('click', () => {
+        [plan.exercises[idx - 1], plan.exercises[idx]] = [plan.exercises[idx], plan.exercises[idx - 1]];
+        savePlans(STUDIO.plans); renderStudio();
+      });
+      row.querySelector('.b-dn')?.addEventListener('click', () => {
+        [plan.exercises[idx + 1], plan.exercises[idx]] = [plan.exercises[idx], plan.exercises[idx + 1]];
+        savePlans(STUDIO.plans); renderStudio();
+      });
+    });
+
+    // Library actions
+    const sInp = root.querySelector('#st-lib-search');
+    if (sInp) {
+      sInp.oninput = e => {
+        STUDIO.libSearch = e.target.value;
+        STUDIO.libLimit = 24;
+        const pos = e.target.selectionStart;
+        renderStudio();
+        const ni = root.querySelector('#st-lib-search');
+        if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+      };
+    }
+    root.querySelectorAll('[data-mus]').forEach(b => { b.onclick = () => { STUDIO.libMuscle = b.dataset.mus; STUDIO.libLimit = 24; renderStudio(); }; });
+    root.querySelectorAll('[data-eq]').forEach(b => { b.onclick = () => { STUDIO.libEquip = b.dataset.eq; STUDIO.libLimit = 24; renderStudio(); }; });
+    root.querySelector('#st-lib-more')?.addEventListener('click', () => { STUDIO.libLimit += 24; renderStudio(); });
+    root.querySelectorAll('[data-add-slug]').forEach(b => {
+      b.onclick = () => {
+        const ex = MK_STATE.bySlug[b.dataset.addSlug];
+        if (!ex) return;
+        plan.exercises.push({
+          slug: ex.slug,
+          fallbackName: ex.name,
+          sets: 3,
+          reps: 10,
+          kg: ex.equipment.includes('Bodyweight') ? 0 : 16,
+          uni: !!ex.isUnilateral,
+          rest: 90
+        });
+        savePlans(STUDIO.plans);
+        window.btdToast?.(`Dodano „${ex.name}” do planu ${plan.tag}`, 'success');
+      };
+    });
+  }
+
+  function mountStrengthStudio() {
+    if (document.getElementById('btd-strength-studio')) return;
+    // Znajdź sekcję Siłowni w istniejącym DOM BTD
+    const gymList = document.getElementById('gym-ex-list');
+    let targetHost = gymList ? (gymList.closest('.sub-pane, .tab-pane, .section, [id*="gym"], [id*="sil"], .card')?.parentElement || gymList.parentElement) : null;
+    if (!targetHost) targetHost = document.querySelector('#tab-gym, #sub-gym, [data-sub="gym"], main');
+    if (!targetHost) return;
+
+    const studio = document.createElement('section');
+    studio.id = 'btd-strength-studio';
+    targetHost.prepend(studio);
+    STUDIO.rootEl = studio;
+
+    // Ukryj domyślnie stary formularz siłowni z możliwością jego przełączenia jednym przyciskiem
+    const legacyCard = gymList ? gymList.closest('.card, form, .panel') : null;
+    if (legacyCard && legacyCard !== studio) {
+      legacyCard.style.display = 'none';
+      const toggleRow = document.createElement('div');
+      toggleRow.style.cssText = 'text-align:center;margin:-10px 0 22px;';
+      toggleRow.innerHTML = '<button type="button" id="btd-toggle-legacy-gym" class="st-btn-ghost" style="font-size:12px;padding:8px 14px;">Pokaż klasyczny formularz siłowni</button>';
+      studio.insertAdjacentElement('afterend', toggleRow);
+      toggleRow.querySelector('#btd-toggle-legacy-gym').onclick = e => {
+        const show = legacyCard.style.display === 'none';
+        legacyCard.style.display = show ? '' : 'none';
+        e.target.textContent = show ? 'Ukryj klasyczny formularz siłowni' : 'Pokaż klasyczny formularz siłowni';
+      };
+    }
+
+    renderStudio();
+    loadMoveKitDB().then(() => renderStudio());
+  }
+
+  /* =========================================================================
+     BOOT V11.0
+     ========================================================================= */
+  function bootV11() {
+    mountWelcomeVortex();
+    mountStrengthStudio();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bootV11, 1150));
+  } else {
+    setTimeout(bootV11, 1150);
+  }
+})();
+</script>
+<!-- ================= END BTD V11.0 ================= -->
