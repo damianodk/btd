@@ -7663,35 +7663,20 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
     --btd-r-chip: 999px;
   }
 
-  /* Global typography & flat surface geometry across entire BTD app */
+  /* Czyste cyfry bez indeksu gornego + nieniszczacy szlif DESIGN.md */
   html, body {
-    font-family: var(--btd-font-text) !important;
+    font-feature-settings: normal !important;
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "numr" 1;
   }
-
-  h1, h2, h3, .kpi-val, .big-num {
-    font-family: var(--btd-font-display) !important;
-    font-style: normal !important;
-    text-wrap: balance;
-  }
-
-  /* Flat architecture, 28px cards, 980px pills, zero decorative shadows */
-  .card, .panel, .kpi-card, .btd-card, .stat-card, .box {
-    border-radius: 24px !important;
+  .card, .panel, .kpi-card {
     box-shadow: none !important;
+    overflow-wrap: break-word;
   }
-
-  button, .btn, .btd-v3-btn-forest, .btd-v3-btn-ghost, .btd-v3-btn-danger, .tab-btn {
-    border-radius: var(--btd-r-pill) !important;
-    box-shadow: none !important;
-    font-family: var(--btd-font-text);
-    transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.14s ease;
-  }
-
-  .kpi-val, td, .num, .tabular {
-    font-variant-numeric: tabular-nums !important;
+  #btd-strength-studio *, #btd-active-player *, #btd-workout-complete *, #btd-mk-modal * {
+    box-sizing: border-box;
+    font-feature-settings: normal;
   }
 
   /* Volcano / Light theme elevated to true Apple DESIGN.md Gallery Vitrine */
@@ -10445,49 +10430,125 @@ Zwróć odpowiedź WYŁĄCZNIE w czystym formacie JSON (bez znaczników markdown
     });
   }
 
-  function mountStrengthStudio() {
-    if (document.getElementById('btd-strength-studio')) return;
-    // Znajdź sekcję Siłowni w istniejącym DOM BTD
+  function findGymPane() {
+    const direct = document.querySelector('#sub-gym, #tab-gym, #pane-gym, #sec-gym, #view-gym, #sub-silownia, #tab-silownia, [data-sub="gym"], [data-pane="gym"], [data-view="gym"]');
+    if (direct && direct.id !== 'gym-ex-list') return direct;
+
+    const gymBtn = Array.from(document.querySelectorAll('button, a, [role="tab"]'))
+      .find(b => /^Si?ownia$/i.test((b.textContent || '').trim()));
+    if (gymBtn) {
+      const targetAttr = gymBtn.getAttribute('data-target') || gymBtn.getAttribute('data-pane') || gymBtn.getAttribute('data-sub') || gymBtn.getAttribute('data-tab') || '';
+      if (targetAttr) {
+        const clean = targetAttr.replace(/^#/, '');
+        const byAttr = document.getElementById(clean) || document.getElementById('sub-' + clean) || document.getElementById('tab-' + clean) || document.getElementById('pane-' + clean);
+        if (byAttr && byAttr.id !== 'gym-ex-list') return byAttr;
+      }
+      const oc = gymBtn.getAttribute('onclick') || '';
+      const m = oc.match(/['"]([a-zA-Z0-9_-]+)['"]/);
+      if (m && m[1]) {
+        const byOc = document.getElementById(m[1]) || document.getElementById('sub-' + m[1]) || document.getElementById('tab-' + m[1]) || document.getElementById('pane-' + m[1]);
+        if (byOc && byOc.id !== 'gym-ex-list') return byOc;
+      }
+    }
+
     const gymList = document.getElementById('gym-ex-list');
-    let targetHost = gymList ? (gymList.closest('.sub-pane, .tab-pane, .section, [id*="gym"], [id*="sil"], .card')?.parentElement || gymList.parentElement) : null;
-    if (!targetHost) targetHost = document.querySelector('#tab-gym, #sub-gym, [data-sub="gym"], main');
-    if (!targetHost) return;
+    const allEls = Array.from(document.querySelectorAll('h1,h2,h3,h4,div,p'));
+    const libHeading = allEls.find(el => el.children.length === 0 && /Biblioteka Jednostek Si?owych|KREATOR SI?OWY/i.test(el.textContent || ''));
+
+    if (gymList && libHeading) {
+      let a = gymList.parentElement;
+      while (a && a !== document.body) {
+        if (a.contains(libHeading)) {
+          if (!/Load & Podsumowanie/.test(a.textContent || '')) return a;
+          break;
+        }
+        a = a.parentElement;
+      }
+    }
+
+    const seed = libHeading || gymList;
+    if (seed) {
+      let cur = seed.parentElement, best = cur;
+      while (cur && cur !== document.body && cur.tagName !== 'MAIN') {
+        if (/Load & Podsumowanie/.test(cur.textContent || '')) break;
+        best = cur;
+        cur = cur.parentElement;
+      }
+      if (best && best !== document.body) return best;
+    }
+    return null;
+  }
+
+  let studioMounted = false;
+  function mountStrengthStudio() {
+    if (studioMounted && document.getElementById('btd-strength-studio')) return true;
+    const gymPane = findGymPane();
+    if (!gymPane) return false;
+
+    studioMounted = true;
+
+    const legacyWrap = document.createElement('div');
+    legacyWrap.id = 'btd-legacy-gym-wrap';
+    legacyWrap.style.display = 'none';
+    while (gymPane.firstChild) {
+      legacyWrap.appendChild(gymPane.firstChild);
+    }
 
     const studio = document.createElement('section');
     studio.id = 'btd-strength-studio';
-    targetHost.prepend(studio);
+
+    const toggleBar = document.createElement('div');
+    toggleBar.id = 'btd-legacy-gym-bar';
+    toggleBar.style.cssText = 'display:flex;justify-content:center;margin:4px 0 22px;';
+    toggleBar.innerHTML = '<button type="button" id="btd-toggle-legacy-gym" class="st-btn-ghost" style="font-size:12.5px;padding:9px 16px;">Poka? klasyczny panel si?owni & statystyki ACL</button>';
+
+    gymPane.appendChild(studio);
+    gymPane.appendChild(toggleBar);
+    gymPane.appendChild(legacyWrap);
+
+    new MutationObserver(() => {
+      Array.from(gymPane.children).forEach(ch => {
+        if (ch !== studio && ch !== toggleBar && ch !== legacyWrap) {
+          legacyWrap.appendChild(ch);
+        }
+      });
+      if (gymPane.firstElementChild !== studio) {
+        gymPane.prepend(studio);
+      }
+    }).observe(gymPane, { childList: true });
+
+    toggleBar.querySelector('#btd-toggle-legacy-gym').onclick = e => {
+      const show = legacyWrap.style.display === 'none';
+      legacyWrap.style.display = show ? 'block' : 'none';
+      e.target.textContent = show ? 'Ukryj klasyczny panel si?owni & statystyki ACL' : 'Poka? klasyczny panel si?owni & statystyki ACL';
+    };
+
     STUDIO.rootEl = studio;
-
-    // Ukryj domyślnie stary formularz siłowni z możliwością jego przełączenia jednym przyciskiem
-    const legacyCard = gymList ? gymList.closest('.card, form, .panel') : null;
-    if (legacyCard && legacyCard !== studio) {
-      legacyCard.style.display = 'none';
-      const toggleRow = document.createElement('div');
-      toggleRow.style.cssText = 'text-align:center;margin:-10px 0 22px;';
-      toggleRow.innerHTML = '<button type="button" id="btd-toggle-legacy-gym" class="st-btn-ghost" style="font-size:12px;padding:8px 14px;">Pokaż klasyczny formularz siłowni</button>';
-      studio.insertAdjacentElement('afterend', toggleRow);
-      toggleRow.querySelector('#btd-toggle-legacy-gym').onclick = e => {
-        const show = legacyCard.style.display === 'none';
-        legacyCard.style.display = show ? '' : 'none';
-        e.target.textContent = show ? 'Ukryj klasyczny formularz siłowni' : 'Pokaż klasyczny formularz siłowni';
-      };
-    }
-
     renderStudio();
     loadMoveKitDB().then(() => renderStudio());
+    return true;
   }
 
   /* =========================================================================
-     BOOT V11.0
+     BOOT V11.1 ? SZYBKI VORTEX + PEWNY MONTAZ STRENGTH STUDIO
      ========================================================================= */
   function bootV11() {
     mountWelcomeVortex();
-    mountStrengthStudio();
+    if (!mountStrengthStudio()) {
+      [300, 1000, 2200].forEach(ms => setTimeout(mountStrengthStudio, ms));
+    }
+    document.addEventListener('click', e => {
+      const txt = (e.target && e.target.textContent ? e.target.textContent : '').trim();
+      if (/^Si?ownia$/i.test(txt)) {
+        setTimeout(mountStrengthStudio, 60);
+        setTimeout(mountStrengthStudio, 350);
+      }
+    });
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(bootV11, 1150));
+    document.addEventListener('DOMContentLoaded', bootV11);
   } else {
-    setTimeout(bootV11, 1150);
+    bootV11();
   }
 })();
 </script>
